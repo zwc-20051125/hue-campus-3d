@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html data-page-node-id="pkPvwCEHiDn1QrTrjs8YC4" lang="zh-CN">
+<head data-page-node-id="L4ufZCDZDUX3b6XEva1FX2">
+<meta data-page-node-id="e4NRoxjhrC4ZPNsfgHkIwr" charset="UTF-8">
+<meta data-page-node-id="75HpcNOi6HGV37eskEndAd" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="71oWVZEfBEdfENoUDdApNi" content="#F5F4F0" name="theme-color">
+<title data-page-node-id="bycVVta7MMowZNAhtE9BYL" data-pnid-children="kIyNIaoVduESQ6WD5GJZVA">东苑食堂 · 数据采集工具</title>
+<style data-page-node-id="Q2YGBWehZx7f39M2NiRkwO" data-pnid-children="izgKq0JCijIBPXXVTiHle9">
+:root{
+  --bg:#F5F4F0;
+  --surface:#FFFFFF;
+  --surface-2:#FAF9F5;
+  --ink:#1B1A17;
+  --ink-2:#57554E;
+  --ink-3:#8C897F;
+  --line:#E4E1D7;
+  --line-2:#D2CEC0;
+  --accent:#1E5645;
+  --accent-soft:#E6EFEB;
+  --clay:#B5652A;
+  --clay-soft:#F8EDE2;
+  --danger:#A8402F;
+  --danger-soft:#F9E9E6;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(27,26,23,.05), 0 8px 24px -12px rgba(27,26,23,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+h1,h2,h3{margin:0;font-weight:500}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+
+.side{
+  min-width:0;
+  border-right:1px solid var(--line);
+  background:var(--surface-2);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:22px 18px 18px}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 34px;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Songti SC",serif;font-size:17px;
+}
+.brand-title{font-family:Georgia,"Songti SC",serif;font-size:15px;line-height:1.3;letter-spacing:.02em}
+.brand-sub{font-size:11px;color:var(--ink-3);letter-spacing:.16em;text-transform:uppercase}
+
+.nav{padding:6px 10px;flex:1;overflow-y:auto;min-width:0}
+.nav-item{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:8px 10px;border-radius:7px;margin-bottom:1px;
+  color:var(--ink-2);text-align:left;transition:background .12s,color .12s;
+}
+.nav-item:hover{background:#EFEDE6;color:var(--ink)}
+.nav-item.on{background:var(--accent);color:#fff}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:var(--line-2);flex:0 0 5px}
+.nav-item.on .nav-dot{background:rgba(255,255,255,.75)}
+.nav-label{flex:1;font-size:13px}
+.nav-count{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.nav-item.on .nav-count{color:rgba(255,255,255,.7)}
+.nav-sep{height:1px;background:var(--line);margin:8px 10px}
+
+.side-foot{padding:12px 18px 16px;border-top:1px solid var(--line)}
+.save-state{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.save-state::before{content:"";width:5px;height:5px;border-radius:50%;background:#6E9E7E}
+.save-state.busy::before{background:var(--clay)}
+.ver{font-size:10px;color:#B4B1A6;margin-top:3px;letter-spacing:.05em}
+
+.main{padding:28px 34px 80px;max-width:1180px;min-width:0}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px}
+.page-title{font-family:Georgia,"Songti SC",serif;font-size:24px;letter-spacing:.01em;line-height:1.25}
+.page-desc{color:var(--ink-3);font-size:12.5px;margin:5px 0 0}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:7px;font-size:13px;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+  transition:all .12s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--ink-3);color:var(--ink)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#17453A;border-color:#17453A;color:#fff}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-ghost:hover{background:#EFEDE6}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-danger{color:var(--danger);border-color:#EBCFC9}
+.btn-danger:hover{background:var(--danger-soft);border-color:var(--danger)}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+.stat-k{font-size:11.5px;color:var(--ink-3);letter-spacing:.03em}
+.stat-v{font-family:Georgia,"Songti SC",serif;font-size:27px;line-height:1.2;margin-top:5px;letter-spacing:-.01em}
+.stat-v small{font-size:12px;color:var(--ink-3);font-family:inherit;margin-left:3px;letter-spacing:0}
+
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 12px}
+.sec-h h2{font-size:13px;letter-spacing:.06em;color:var(--ink-2)}
+.sec-h .hint{font-size:11.5px;color:var(--ink-3)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.row{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;
+  border-bottom:1px solid var(--line);
+}
+.row:last-child{border-bottom:0}
+.row-name{flex:1;min-width:0}
+.row-name b{font-weight:500;font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-name span{font-size:11.5px;color:var(--ink-3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.bar{height:4px;background:#EDEAE2;border-radius:2px;overflow:hidden;width:100px;flex:0 0 100px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.bar.low i{background:var(--clay)}
+.bar.vlow i{background:var(--danger)}
+.pct{width:38px;text-align:right;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;flex:0 0 38px}
+
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:0 12px;height:36px;
+}
+.search input{flex:1;border:0;outline:0;background:none;padding:0}
+.search svg{flex:0 0 15px;opacity:.4}
+select.f{
+  height:36px;border:1px solid var(--line);border-radius:7px;background:var(--surface);
+  padding:0 10px;outline:0;color:var(--ink-2);font-size:13px;
+}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;cursor:pointer;transition:border-color .12s,transform .12s;
+  display:flex;flex-direction:column;gap:9px;position:relative;
+}
+.card:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.card-thumb{
+  width:44px;height:44px;border-radius:8px;flex:0 0 44px;object-fit:cover;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.card-thumb.empty{background:#F3F1EB;border:1px dashed #DCD8CB}
+.card-t{font-weight:500;font-size:14px;line-height:1.35;flex:1;min-width:0}
+.card-t em{font-style:normal;color:var(--ink-3);font-weight:400;font-size:11.5px;display:block;margin-top:1px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-meta{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+  font-size:11px;padding:2px 7px;border-radius:4px;
+  background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);
+  white-space:nowrap;
+}
+.tag.accent{background:var(--accent-soft);color:var(--accent);border-color:#CFE0D8}
+.tag.clay{background:var(--clay-soft);color:var(--clay);border-color:#EFD9C4}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:2px}
+.card-price{font-family:Georgia,serif;font-size:15px}
+.card-price small{font-size:11px;color:var(--ink-3);margin-left:2px}
+
+.empty-state{
+  padding:64px 24px;text-align:center;color:var(--ink-3);
+  border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--surface-2);
+}
+.empty-state .es-t{font-size:14px;color:var(--ink-2);margin-bottom:5px}
+.empty-state .es-d{font-size:12.5px;margin-bottom:16px}
+
+.drawer{position:fixed;inset:0;z-index:60;pointer-events:none}
+.drawer-mask{position:absolute;inset:0;background:rgba(27,26,23,.42);opacity:0;transition:opacity .2s;backdrop-filter:blur(1px)}
+.drawer.on .drawer-mask{opacity:1}
+.drawer-panel{
+  position:absolute;top:0;right:0;bottom:0;width:min(580px,100%);
+  background:var(--surface);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .24s cubic-bezier(.32,.72,0,1);
+  box-shadow:-24px 0 48px -24px rgba(27,26,23,.28);
+}
+.drawer.on{pointer-events:auto}
+.drawer.on .drawer-panel{transform:translateX(0)}
+.drawer-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 20px;border-bottom:1px solid var(--line);flex:0 0 auto;
+}
+.drawer-hd h3{font-size:15px}
+.drawer-hd .sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.drawer-bd{flex:1;overflow-y:auto;padding:18px 20px 24px}
+.drawer-ft{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  padding:12px 20px;border-top:1px solid var(--line);background:var(--surface-2);
+}
+.drawer-ft .spacer{flex:1}
+
+.fg{margin-bottom:20px}
+.fg-h{
+  font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  padding-bottom:7px;margin-bottom:12px;border-bottom:1px solid var(--line);
+}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:5px}
+.field label .req{color:var(--clay);margin-left:2px}
+.field label .unit{color:var(--ink-3);font-size:11px;margin-left:4px}
+.field .hintline{font-size:11px;color:var(--ink-3);margin-top:4px}
+.inp{
+  width:100%;height:38px;padding:0 11px;
+  border:1px solid var(--line-2);border-radius:7px;background:var(--surface);
+  outline:0;transition:border-color .12s,box-shadow .12s;
+}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.inp{height:auto;min-height:74px;padding:9px 11px;resize:vertical;line-height:1.6}
+select.inp{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238C897F' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.inp.err{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:5px 11px;border-radius:6px;border:1px solid var(--line-2);
+  background:var(--surface);font-size:12.5px;color:var(--ink-2);transition:all .1s;
+}
+.chip:hover{border-color:var(--ink-3)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.danger.on{background:var(--danger);border-color:var(--danger)}
+
+.scale{display:flex;gap:6px}
+.scale button{
+  flex:1;height:36px;border-radius:6px;border:1px solid var(--line-2);
+  background:var(--surface);font-size:13px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;transition:all .1s;
+}
+.scale button:hover{border-color:var(--ink-3)}
+.scale button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.imgbox{
+  border:1px dashed var(--line-2);border-radius:8px;background:var(--surface-2);
+  padding:16px;text-align:center;color:var(--ink-3);font-size:12.5px;cursor:pointer;
+  transition:border-color .12s;
+}
+.imgbox:hover{border-color:var(--ink-3)}
+.imgprev{position:relative;display:inline-block;max-width:100%}
+.imgprev img{display:block;max-width:100%;max-height:210px;border-radius:8px;border:1px solid var(--line)}
+.imgprev .del{
+  position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+  background:rgba(27,26,23,.68);color:#fff;font-size:14px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+  background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;
+  font-size:13px;opacity:0;pointer-events:none;transition:all .2s;z-index:90;
+  max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{
+  text-align:left;font-weight:500;color:var(--ink-3);font-size:11px;
+  letter-spacing:.06em;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num{font-variant-numeric:tabular-nums;text-align:right}
+.tbl .tname{font-weight:500;color:var(--ink)}
+.tbl .req-y{color:var(--clay);font-size:11px}
+.tbl .req-n{color:#BEBBAF;font-size:11px}
+.tier{font-size:10.5px;padding:1px 5px;border-radius:3px;font-weight:500}
+.tier-A{background:var(--accent-soft);color:var(--accent)}
+.tier-B{background:var(--clay-soft);color:var(--clay)}
+.tier-C{background:#EDEAE2;color:var(--ink-2)}
+.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:11.5px;color:var(--ink-2)}
+
+.plan-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.plan-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
+.plan-bar .lbl{font-size:11.5px;color:var(--ink-3)}
+.plan-stage{overflow:auto;max-height:74vh;background:#fff;padding:10px;text-align:center}
+.plan-stage img{display:block;margin:0 auto;max-width:none;transform-origin:top left}
+.plan-legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-2)}
+.plan-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+.todo{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start}
+.todo:last-child{border-bottom:0}
+.todo-i{
+  width:17px;height:17px;border-radius:50%;flex:0 0 17px;margin-top:2px;
+  border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--ink-3);
+}
+.todo-i.warn{border-color:var(--clay);color:var(--clay)}
+.todo-b{flex:1;font-size:13px;color:var(--ink-2)}
+.todo-b b{font-weight:500;color:var(--ink)}
+.todo-go{font-size:12px;color:var(--accent);white-space:nowrap}
+
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:22px}
+.exp-card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--surface);
+  text-align:left;transition:border-color .12s;
+}
+.exp-card:hover{border-color:var(--accent)}
+.exp-card .ec-t{font-size:13.5px;font-weight:500;margin-bottom:4px}
+.exp-card .ec-d{font-size:11.5px;color:var(--ink-3);line-height:1.55}
+
+@media (max-width:920px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{
+    position:sticky;top:0;height:auto;z-index:40;
+    border-right:0;border-bottom:1px solid var(--line);
+    flex-direction:row;align-items:center;gap:0;padding:0;
+  }
+  .brand{padding:12px 14px;flex:0 0 auto}
+  .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:14px;border-radius:7px}
+  .brand-title{font-size:13px}
+  .brand-sub{display:none}
+  .nav{display:flex;overflow-x:auto;padding:8px 10px;gap:2px;flex:1}
+  .nav-item{width:auto;padding:6px 11px;margin:0;white-space:nowrap;border-radius:6px}
+  .nav-label{font-size:12.5px;flex:0 0 auto}
+  .nav-count,.nav-dot,.nav-sep{display:none}
+  .side-foot{display:none}
+  .main{padding:18px 16px 80px;max-width:100%}
+  .page-title{font-size:20px}
+  .grid{grid-template-columns:1fr}
+  .drawer-panel{width:100%}
+  .bar{width:64px;flex-basis:64px}
+}
+</style>
+</head>
+<body data-page-node-id="MN2EA3I6xCRKLY03KR90UQ">
+<div data-page-node-id="n4pzEidcVa7RMVVkJZscGi" class="app">
+  <aside data-page-node-id="frHcSV5BvBWWsuUw4s7ckL" class="side">
+    <div data-page-node-id="vWhzWcJS2qimaMma7BpfkY" class="brand">
+      <div data-page-node-id="TDOaUVMEh0kjewlNRn599h" class="brand-mark"><!--pnid:wS26oHbEgnF22nK9YoC5dB-->东</div>
+      <div data-page-node-id="5EVa0RSHKIjJDvzLs6ZnQz">
+        <div data-page-node-id="2E1R0yLAbSDwhVZF9J7ZZy" class="brand-title"><!--pnid:FPLdSM8XcMEpVFBywOqpWf-->东苑食堂</div>
+        <div data-page-node-id="DIB0S0WjiSKvFDBEXXbPMO" class="brand-sub"><!--pnid:yuGyU6P50n9X6VQi8mPeEU-->Survey Kit</div>
+      </div>
+    </div>
+    <nav data-page-node-id="OLboTp0rNGeBRKzpsapjJV" class="nav" id="nav"></nav>
+    <div data-page-node-id="nR2dHQvA44uQyN8vwhBrQt" class="side-foot">
+      <div data-page-node-id="UtOkFiYjZkCWVq4gFQ0kzx" class="save-state" id="saveState"><!--pnid:lAmv8DzZBs5r7PS7eS20Kf-->已保存在本机</div>
+      <div data-page-node-id="POULc9b03p7aYfOfwLCR7Q" class="ver" id="storeMode"><!--pnid:NHACwcMljJ0YU0l4ZL5F07-->v1.0 · 离线可用</div>
+    </div>
+  </aside>
+  <main data-page-node-id="ulUFNawkD4a548GD5SKEYp" class="main">
+    <header data-page-node-id="kiMjpplMY2WgbR7Znw8NpD" class="topbar">
+      <div data-page-node-id="Xv2CpSMCQdM0utGM0bhF82">
+        <h1 data-page-node-id="3jcinTsEy9NtzvRtCPQypj" class="page-title" id="pageTitle"><!--pnid:zYIlnZDYiI4Nq7qLuj6BKw-->概览</h1>
+        <p data-page-node-id="gSekdSQ6L6MTU8BcSCJTPo" class="page-desc" id="pageDesc"></p>
+      </div>
+      <div data-page-node-id="n81Zfi8iICYlfiX38u41oe" class="topbar-actions" id="topActions"></div>
+    </header>
+    <div data-page-node-id="qJHAzKd9nJ1MR4toH9lNmU" id="view"></div>
+  </main>
+</div>
+
+<div data-page-node-id="VQysetnDUs7mSJN3ugmFdd" class="drawer" id="drawer">
+  <div data-page-node-id="VlnMHRShlcXdyGvzNKUhuD" class="drawer-mask" data-close></div>
+  <div data-page-node-id="j69RXbJ2u8gi5jFUTIyu3i" class="drawer-panel">
+    <div data-page-node-id="s9Ad4XbqM8zvSplQ4BS9ry" class="drawer-hd">
+      <div data-page-node-id="SXBtiID8ZJJRNMcfpkPXmm">
+        <h3 data-page-node-id="96RZLirVcdfmv8pBixfOzS" id="drTitle"><!--pnid:gS3sxUnJyGbsdYhpg00pnh-->编辑</h3>
+        <div data-page-node-id="LpflybjaO8uMYW8sqBRcw9" class="sub" id="drSub"></div>
+      </div>
+      <button data-page-node-id="QyQUgKTcvLTUhhDRaaNCAO" class="btn btn-ghost btn-sm" data-close><!--pnid:2FVv50bWc2qUc31SclE71c-->关闭</button>
+    </div>
+    <div data-page-node-id="0h2Li6tDrZTTScp31JeNtl" class="drawer-bd" id="drBody"></div>
+    <div data-page-node-id="k6GUw2lnUsDokJIOt1zdn6" class="drawer-ft" id="drFoot"></div>
+  </div>
+</div>
+
+<div data-page-node-id="ahb5gG2LPeg0qhDhlyCLtq" class="toast" id="toast"></div>
+
+<script data-page-node-id="QnsNddUs5wGD6p8Eg6Wt6W" src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script data-page-node-id="tDkPp8e1IgwK0noaUXNRA9" data-pnid-children="xNHuXCP3Ze6PnrGoa0G9c6">
+"use strict";
+
+/* ============================================================
+   1. 数据模型定义
+   tier: A=现场可采  B=需授权/访谈  C=需自行组织
+   ============================================================ */
+
+const TABLES = {
+  venue: {
+    name: "食堂本体", one: "食堂", group: "空间",
+    desc: "建筑、位置、面积、营业时间等一次性基础信息",
+    fields: [
+      { k:"name", label:"食堂名称", type:"text", req:1, g:"基本信息", ph:"东苑食堂" },
+      { k:"campus", label:"所属校区", type:"text", g:"基本信息" },
+      { k:"operator", label:"经营方", type:"text", g:"基本信息", ph:"学校后勤 / 外包餐饮公司" },
+      { k:"year_built", label:"建成年份", type:"number", g:"基本信息", ph:"2015" },
+      { k:"address", label:"地址", type:"text", g:"位置" },
+      { k:"lng", label:"经度", type:"number", g:"位置", ph:"110.3xxxxx" },
+      { k:"lat", label:"纬度", type:"number", g:"位置", ph:"20.0xxxxx" },
+      { k:"floors", label:"楼层数", type:"number", unit:"层", g:"空间" },
+      { k:"area", label:"建筑面积", type:"number", unit:"㎡", g:"空间" },
+      { k:"seat_total", label:"总座位数", type:"number", unit:"个", g:"空间" },
+      { k:"entrances", label:"出入口数量", type:"number", unit:"个", g:"空间" },
+      { k:"has_elevator", label:"是否有电梯", type:"select", options:["有","无"], g:"空间" },
+      { k:"accessibility", label:"无障碍设施", type:"text", g:"空间", ph:"坡道 / 电梯 / 无障碍卫生间" },
+      { k:"open_breakfast", label:"早餐时段", type:"text", g:"运营", ph:"06:30-09:00，无则留空" },
+      { k:"open_lunch", label:"午餐时段", type:"text", g:"运营", ph:"11:00-13:30" },
+      { k:"open_dinner", label:"晚餐时段", type:"text", g:"运营", ph:"17:00-19:30" },
+      { k:"open_night", label:"夜宵时段", type:"text", g:"运营", ph:"21:00-23:00，无则留空" },
+      { k:"pay_methods", label:"支持支付方式", type:"multi", options:["校园卡","微信","支付宝","现金","人脸"], g:"运营" },
+      { k:"note", label:"备注", type:"textarea", g:"运营" }
+    ]
+  },
+
+  zone: {
+    name: "楼层分区", one: "分区", group: "空间",
+    desc: "按楼层和功能区划分的就餐空间单元",
+    fields: [
+      { k:"venue_id", label:"所属食堂", type:"ref", ref:"venue", req:1, g:"归属" },
+      { k:"name", label:"区域名称", type:"text", req:1, g:"归属", ph:"一层 A 区 / 二层清真区" },
+      { k:"floor", label:"楼层", type:"text", req:1, g:"归属", ph:"1 / 2 / B1" },
+      { k:"function", label:"空间功能", type:"select", options:["就餐区","取餐区","洗碗区","仓储","办公","卫生间","通道","其他"], g:"空间" },
+      { k:"area", label:"面积", type:"number", unit:"㎡", g:"空间" },
+      { k:"seat_count", label:"座位数", type:"number", unit:"个", g:"空间" },
+      { k:"table_count", label:"桌数", type:"number", unit:"张", g:"空间" },
+      { k:"has_window", label:"是否靠窗", type:"select", options:["是","否","部分"], g:"环境" },
+      { k:"has_power", label:"是否配插座", type:"select", options:["有","无","部分"], g:"环境" },
+      { k:"noise", label:"环境噪音", type:"select", options:["安静","一般","嘈杂"], g:"环境" },
+      { k:"note", label:"备注", type:"textarea", g:"环境" }
+    ]
+  },
+
+  stall: {
+    name: "档口", one: "档口", group: "经营",
+    desc: "食堂数据的枢纽，菜品、交易、评价都挂在这一层",
+    fields: [
+      { k:"code", label:"档口编号", type:"text", req:1, g:"标识", ph:"DY-F01-W01", hint:"沿用采集表的空间编号，全库唯一" },
+      { k:"name", label:"档口名称", type:"text", req:1, g:"标识", ph:"兰州牛肉面" },
+      { k:"brand", label:"品牌名", type:"text", g:"标识", ph:"有连锁品牌时填写" },
+      { k:"zone_id", label:"所属分区", type:"ref", ref:"zone", req:1, g:"标识" },
+      { k:"space_type", label:"空间类型", type:"select", options:["档口","餐厅","通道","卫生间","库房","办公区","其他"], g:"标识" },
+      { k:"position", label:"相对位置", type:"text", g:"标识", ph:"西侧入口第一家", hint:"照抄采集表原文，方便现场对照" },
+      { k:"category", label:"经营品类", type:"select", options:["快餐","面食","砂锅","烧烤","饮品","水果","面包烘焙","清真","地方菜","小吃","其他"], g:"经营" },
+      { k:"cuisine", label:"风味菜系", type:"select", options:["海南本地","川","粤","湘","东北","西北","江浙","东南亚","其他"], g:"经营" },
+      { k:"business_model", label:"经营模式", type:"select", options:["学校自营","个体承包","连锁加盟"], g:"经营" },
+      { k:"open_period", label:"营业餐段", type:"multi", options:["早","午","晚","夜宵"], g:"经营" },
+      { k:"avg_price", label:"人均客单价", type:"number", unit:"元", g:"经营" },
+      { k:"queue_time", label:"高峰排队时长", type:"number", unit:"分钟", g:"经营", hint:"现场实测，取中午高峰值" },
+      { k:"status", label:"经营状态", type:"select", options:["营业","装修","停业","空置"], g:"经营" },
+      { k:"area", label:"档口面积", type:"number", unit:"㎡", g:"硬件" },
+      { k:"staff_count", label:"员工人数", type:"number", unit:"人", g:"硬件" },
+      { k:"seat_count", label:"附属座位", type:"number", unit:"个", g:"硬件" },
+      { k:"has_gas", label:"是否通燃气", type:"select", options:["有","无"], g:"硬件" },
+      { k:"exhaust", label:"排烟设施", type:"select", options:["有","无","共用"], g:"硬件" },
+      { k:"contractor", label:"承包方", type:"text", g:"合作信息", tier:"B", ph:"需访谈获取" },
+      { k:"contact", label:"联系电话", type:"text", g:"合作信息", tier:"B" },
+      { k:"rent", label:"月租金/管理费", type:"number", unit:"元", g:"合作信息", tier:"B" },
+      { k:"contract_end", label:"合同到期", type:"date", g:"合作信息", tier:"B" },
+      { k:"collector", label:"采集人", type:"text", g:"采集信息" },
+      { k:"reviewer", label:"复核人", type:"text", g:"采集信息" },
+      { k:"survey_date", label:"采集日期", type:"date", g:"采集信息" },
+      { k:"survey_method", label:"采集方式", type:"select", options:["实地采集","电话访谈","线上补充","其他"], g:"采集信息" },
+      { k:"photo", label:"档口照片", type:"image", g:"影像" },
+      { k:"note", label:"备注", type:"textarea", g:"备注" }
+    ]
+  },
+
+  dish: {
+    name: "菜品", one: "菜品", group: "经营",
+    desc: "最有复用价值的一张表，价格、规格、营养、口味都在这里",
+    fields: [
+      { k:"stall_id", label:"所属档口", type:"ref", ref:"stall", req:1, g:"标识" },
+      { k:"name", label:"标准菜名", type:"text", req:1, g:"标识", ph:"番茄炒蛋", hint:"写规范名，别名单独填下一栏" },
+      { k:"alias", label:"别名 / 叫法", type:"text", g:"标识", ph:"西红柿炒鸡蛋" },
+      { k:"category", label:"品类", type:"select", options:["主食","荤菜","素菜","汤","粥","饮品","小吃","水果","套餐","其他"], g:"标识", hint:"采集表未提供时留空，后续统一分类" },
+      { k:"price", label:"售价", type:"number", unit:"元", req:1, g:"价格规格" },
+      { k:"spec", label:"规格与份量", type:"text", g:"价格规格", ph:"约 350g / 份", hint:"必须写清售卖单位：份 / 两 / 勺" },
+      { k:"serving", label:"售卖餐段", type:"multi", options:["早","午","晚","夜宵"], g:"价格规格" },
+      { k:"availability", label:"供应状态", type:"select", options:["常态","新品","限时","停售"], g:"价格规格" },
+      { k:"taste_tags", label:"口味标签", type:"multi", options:["辣","麻","甜","酸","清淡","咸鲜","香","鲜"], g:"口味" },
+      { k:"spicy_level", label:"辣度", type:"scale", options:["不辣","微辣","中辣","特辣"], g:"口味" },
+      { k:"cooking", label:"烹饪方式", type:"select", options:["炒","蒸","煮","炸","烤","炖","凉拌","其他"], g:"口味" },
+      { k:"is_veg", label:"是否素食", type:"select", options:["是","否"], g:"口味" },
+      { k:"is_halal", label:"是否清真", type:"select", options:["是","否"], g:"口味" },
+      { k:"allergen", label:"过敏原", type:"multi", options:["花生","海鲜","麸质","蛋","奶","坚果","大豆","无"], g:"口味" },
+      { k:"kcal", label:"热量", type:"number", unit:"kcal", g:"营养", hint:"按标准份估算，可参考食物成分表" },
+      { k:"protein", label:"蛋白质", type:"number", unit:"g", g:"营养" },
+      { k:"fat", label:"脂肪", type:"number", unit:"g", g:"营养" },
+      { k:"carb", label:"碳水", type:"number", unit:"g", g:"营养" },
+      { k:"sodium", label:"钠", type:"number", unit:"mg", g:"营养" },
+      { k:"cost", label:"成本价", type:"number", unit:"元", g:"成本", tier:"B", hint:"需授权，没有就留空" },
+      { k:"is_local", label:"本地特色", type:"select", options:["是","否"], g:"其他" },
+      { k:"photo", label:"菜品照片", type:"image", g:"其他" },
+      { k:"note", label:"备注", type:"textarea", g:"其他" }
+    ]
+  },
+
+  seat: {
+    name: "座位抽测", one: "座位", group: "空间",
+    desc: "抽样记录桌位与实时使用状况，用于验证座位表",
+    fields: [
+      { k:"zone_id", label:"所属分区", type:"ref", ref:"zone", req:1, g:"标识" },
+      { k:"table_id", label:"桌位编号", type:"text", req:1, g:"标识", ph:"A-12" },
+      { k:"seats", label:"座位数", type:"number", unit:"个", g:"硬件" },
+      { k:"type", label:"桌型", type:"select", options:["两人桌","四人桌","六人桌","圆桌","吧台","长条桌"], g:"硬件" },
+      { k:"near_window", label:"靠窗", type:"select", options:["是","否"], g:"硬件" },
+      { k:"has_power", label:"有插座", type:"select", options:["是","否"], g:"硬件" },
+      { k:"observed_status", label:"观察状态", type:"select", options:["空闲","半满","占满"], g:"观察" },
+      { k:"note", label:"备注", type:"textarea", g:"观察" }
+    ]
+  },
+
+  equip: {
+    name: "设备", one: "设备", group: "空间",
+    desc: "影响食安与能耗评估的关键设备台账",
+    fields: [
+      { k:"name", label:"设备名称", type:"text", req:1, g:"标识", ph:"四门冷柜" },
+      { k:"type", label:"设备类型", type:"select", options:["冰箱","冷柜","蒸柜","油烟机","洗碗机","收银机","消毒柜","灶具","留样柜","其他"], req:1, g:"标识" },
+      { k:"stall_id", label:"所属档口", type:"ref", ref:"stall", g:"标识" },
+      { k:"brand", label:"品牌型号", type:"text", g:"台账" },
+      { k:"purchase_date", label:"购置日期", type:"date", g:"台账" },
+      { k:"maintenance_date", label:"最近维保", type:"date", g:"台账" },
+      { k:"status", label:"运行状态", type:"select", options:["正常","待修","停用"], g:"台账" },
+      { k:"note", label:"备注", type:"textarea", g:"台账" }
+    ]
+  },
+
+  obs: {
+    name: "现场观察", one: "观察记录", group: "动态",
+    desc: "按时段记录客流、排队、座位使用率——现场最值钱的数据",
+    fields: [
+      { k:"ts", label:"观察时间", type:"datetime", req:1, g:"时点" },
+      { k:"meal_period", label:"餐段", type:"select", options:["早","午","晚","夜宵"], req:1, g:"时点" },
+      { k:"zone_id", label:"观察位置", type:"ref", ref:"zone", g:"时点" },
+      { k:"crowd", label:"拥挤度", type:"select", options:["空旷","舒适","较挤","爆满"], req:1, g:"客流" },
+      { k:"seat_usage", label:"座位使用率", type:"number", unit:"%", g:"客流", hint:"目测或数空位折算" },
+      { k:"queue_len", label:"排队人数", type:"number", unit:"人", g:"客流" },
+      { k:"queue_time", label:"等待时长", type:"number", unit:"分钟", g:"客流" },
+      { k:"packaging_ratio", label:"打包比例", type:"number", unit:"%", g:"客流" },
+      { k:"cleanliness", label:"卫生观感", type:"select", options:["好","一般","差"], g:"环境" },
+      { k:"issue", label:"发现的问题", type:"textarea", g:"环境", ph:"桌面残留、垃圾桶溢出、地面积水…" },
+      { k:"photo", label:"现场照片", type:"image", g:"环境" }
+    ]
+  },
+
+  review: {
+    name: "评价与访谈", one: "记录", group: "动态",
+    desc: "现场口访记录，主观数据也能进资产包",
+    fields: [
+      { k:"ts", label:"记录时间", type:"datetime", req:1, g:"对象" },
+      { k:"target_type", label:"评价对象", type:"select", options:["食堂","档口","菜品"], req:1, g:"对象" },
+      { k:"stall_id", label:"关联档口", type:"ref", ref:"stall", g:"对象" },
+      { k:"dish_name", label:"关联菜品", type:"text", g:"对象" },
+      { k:"respondent", label:"受访者", type:"select", options:["学生","教职工","其他"], g:"受访者", hint:"不记姓名，只记类型" },
+      { k:"grade", label:"年级/身份", type:"select", options:["大一","大二","大三","大四","研究生","教职工","其他"], g:"受访者" },
+      { k:"score_overall", label:"总体评分", type:"scale", options:["1","2","3","4","5"], g:"评分" },
+      { k:"score_taste", label:"口味", type:"scale", options:["1","2","3","4","5"], g:"评分" },
+      { k:"score_portion", label:"分量", type:"scale", options:["1","2","3","4","5"], g:"评分" },
+      { k:"score_price", label:"价格", type:"scale", options:["1","2","3","4","5"], g:"评分" },
+      { k:"score_hygiene", label:"卫生", type:"scale", options:["1","2","3","4","5"], g:"评分" },
+      { k:"score_service", label:"服务", type:"scale", options:["1","2","3","4","5"], g:"评分" },
+      { k:"content", label:"原话记录", type:"textarea", g:"内容", ph:"尽量逐字记，不要转述" },
+      { k:"suggestion", label:"改进建议", type:"textarea", g:"内容" },
+      { k:"channel", label:"收集方式", type:"select", options:["现场访谈","问卷","线上","意见箱"], g:"内容" }
+    ]
+  }
+};
+
+const NAV = [
+  { id:"overview", label:"概览",        desc:"采集进度、数据完整度与待补项" },
+  { id:"venue",    label:"食堂本体",    desc:"建筑、位置、营业时间" },
+  { id:"zone",     label:"楼层分区",    desc:"按功能区划分的空间单元" },
+  { id:"stall",    label:"档口",        desc:"数据枢纽，一切从这里挂接" },
+  { id:"dish",     label:"菜品",        desc:"价格·规格·营养·口味" },
+  { id:"seat",     label:"座位抽测",    desc:"桌位与实时使用状况" },
+  { id:"equip",    label:"设备台账",    desc:"食安与能耗相关设备" },
+  { id:"obs",      label:"现场观察",    desc:"客流、排队、座位使用率" },
+  { id:"review",   label:"评价访谈",    desc:"口访记录与主观评分" },
+  { id:"plan",     label:"一层平面图",  desc:"铺位对照图，现场找位置用" },
+  { id:"-",        label:"" },
+  { id:"export",   label:"导出资产包",  desc:"生成可交付的数据包" },
+  { id:"schema",   label:"字段字典",    desc:"全部字段定义与采集层级" }
+];
+
+/* ============================================================
+   2. 本地存储（IndexedDB 优先，localStorage 兜底）
+   ============================================================ */
+
+const Store = {
+  mode: "ls",
+  KEY: "dongyuan_survey_v1",
+  _db: null,
+
+  open(){
+    if(this._db) return Promise.resolve(this._db);
+    return new Promise((res, rej) => {
+      let rq;
+      try{ rq = indexedDB.open("dongyuan_survey", 1); }catch(e){ return rej(e); }
+      const t = setTimeout(() => rej(new Error("timeout")), 3000);
+      rq.onupgradeneeded = () => { try{ rq.result.createObjectStore("kv"); }catch(e){} };
+      rq.onsuccess = () => { clearTimeout(t); this._db = rq.result; res(rq.result); };
+      rq.onerror     = () => { clearTimeout(t); rej(rq.error || new Error("idb error")); };
+      rq.onblocked   = () => { clearTimeout(t); rej(new Error("blocked")); };
+    });
+  },
+
+  async idbGet(){
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction("kv", "readonly");
+      const rq = tx.objectStore("kv").get("state");
+      rq.onsuccess = () => res(rq.result || null);
+      rq.onerror = () => rej(rq.error);
+    });
+  },
+
+  async idbSet(s){
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction("kv", "readwrite");
+      tx.objectStore("kv").put(s, "state");
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  },
+
+  lsGet(){
+    try{ return JSON.parse(localStorage.getItem(this.KEY) || "null"); }catch(e){ return null; }
+  },
+
+  // 首访时两个存储都是空的，取不到东西就判不出 IndexedDB 是否可用，
+  // 老逻辑会一律退回本地存储，于是照片只能撑 5MB。这里真正写一次再判定。
+  async probe(){
+    try{
+      const db = await this.open();
+      await new Promise((res, rej) => {
+        const tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put({ probe: 1 }, "__probe__");
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+      return true;
+    }catch(e){
+      return false;
+    }
+  },
+
+  async load(){
+    let a = null, b = null;
+    try{ a = await this.idbGet(); }catch(e){ a = null; }
+    b = this.lsGet();
+
+    const stamp = x => (x && x.meta && x.meta.updated) ? Date.parse(x.meta.updated) || 0 : 0;
+
+    if(a && a.data && b && b.data){
+      if(stamp(b) > stamp(a)){ this.mode = "ls"; return b; }
+      this.mode = "idb"; return a;
+    }
+    if(a && a.data){ this.mode = "idb"; return a; }
+    if(b && b.data){
+      // 早前版本存进 localStorage 的数据，能升级就搬到 IndexedDB，容量才算放开
+      if(await this.probe()){
+        this.mode = "idb";
+        try{ await this.idbSet(b); }catch(e){ this.mode = "ls"; }
+      }else{
+        this.mode = "ls";
+      }
+      return b;
+    }
+    this.mode = (await this.probe()) ? "idb" : "ls";
+    return null;
+  },
+
+  async save(s){
+    if(this.mode === "idb"){
+      try{ await this.idbSet(s); return; }
+      catch(e){ this.mode = "ls"; }
+    }
+    try{
+      localStorage.setItem(this.KEY, JSON.stringify(s));
+    }catch(e){
+      toast("本机存储已满，请先导出 JSON 备份，再删掉一些照片");
+    }
+  }
+};
+
+/* ============================================================
+   3. 状态与工具函数
+   ============================================================ */
+
+let state = { data:{}, meta:{ created:null, updated:null } };
+
+function uid(prefix){
+  return (prefix || "r") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+}
+
+function tableRows(t){
+  return state.data[t] || (state.data[t] = []);
+}
+
+function has(v){
+  if(v === undefined || v === null) return false;
+  if(typeof v === "string") return v.trim() !== "";
+  if(Array.isArray(v)) return v.length > 0;
+  return true;
+}
+
+function completeness(t, rec){
+  const fs = TABLES[t].fields;
+  let w = 0, got = 0;
+  for(const f of fs){
+    const weight = f.req ? 3 : 1;
+    w += weight;
+    if(has(rec[f.k])) got += weight;
+  }
+  return w ? got / w : 0;
+}
+
+function overallCompleteness(){
+  let sum = 0, n = 0;
+  for(const t of Object.keys(TABLES)){
+    for(const r of tableRows(t)){
+      sum += completeness(t, r); n++;
+    }
+  }
+  return n ? sum / n : 0;
+}
+
+function refLabel(t, id){
+  const r = tableRows(t).find(x => x.id === id);
+  if(!r) return "";
+  return r.name || r.code || r.label || "(未命名)";
+}
+
+function fmtTime(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d)) return iso;
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+let saveTimer = null;
+let dirty = false;
+function persist(){
+  dirty = true;
+  state.meta.updated = new Date().toISOString();
+  const el = document.getElementById("saveState");
+  if(el){ el.classList.add("busy"); el.textContent = "保存中…"; }
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    await Store.save(state);
+    if(el){ el.classList.remove("busy"); el.textContent = "已保存在本机"; }
+  }, 220);
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 2200);
+}
+
+/* ============================================================
+   4. 导航与路由
+   ============================================================ */
+
+let currentView = "overview";
+let query = {};
+let filterBy = {};
+
+const TYPE_LABEL = {
+  text:"文本", number:"数字", textarea:"长文本", select:"单选",
+  multi:"多选", scale:"评分", ref:"关联", date:"日期",
+  datetime:"日期时间", image:"图片"
+};
+
+function renderNav(){
+  const nav = document.getElementById("nav");
+  nav.innerHTML = NAV.map(n => {
+    if(n.id === "-") return '<div class="nav-sep"></div>';
+    const c = TABLES[n.id] ? tableRows(n.id).length : "";
+    return '<button class="nav-item' + (currentView === n.id ? " on" : "") + '" data-go="' + n.id + '">'
+      + '<span class="nav-dot"></span>'
+      + '<span class="nav-label">' + n.label + '</span>'
+      + (c !== "" ? '<span class="nav-count">' + c + '</span>' : "")
+      + '</button>';
+  }).join("");
+}
+
+function go(id){
+  currentView = id;
+  document.querySelectorAll(".nav-item").forEach(b => {
+    b.classList.toggle("on", b.getAttribute("data-go") === id);
+  });
+  render();
+  window.scrollTo({ top:0, behavior:"instant" });
+}
+
+function render(){
+  const navItem = NAV.find(n => n.id === currentView) || NAV[0];
+  document.getElementById("pageTitle").textContent = navItem.label;
+  document.getElementById("pageDesc").textContent = navItem.desc || "";
+
+  const ta = document.getElementById("topActions");
+  if(TABLES[currentView]){
+    ta.innerHTML = '<button class="btn btn-primary" data-new="' + currentView + '">+ 新增' + TABLES[currentView].one + '</button>';
+  }else if(currentView === "overview"){
+    ta.innerHTML = '<button class="btn" data-go="obs">记录一次现场观察</button>';
+  }else{
+    ta.innerHTML = "";
+  }
+
+  const v = document.getElementById("view");
+  if(currentView === "overview") v.innerHTML = viewOverview();
+  else if(currentView === "export") v.innerHTML = viewExport();
+  else if(currentView === "schema") v.innerHTML = viewSchema();
+  else if(currentView === "plan") v.innerHTML = viewPlan();
+  else if(TABLES[currentView]) v.innerHTML = viewList(currentView);
+  renderNav();
+}
+
+/* ============================================================
+   5. 概览
+   ============================================================ */
+
+function viewOverview(){
+  const venue = tableRows("venue")[0];
+  const stalls = tableRows("stall");
+  const dishes = tableRows("dish");
+  const obs = tableRows("obs");
+  const reviews = tableRows("review");
+  const oc = overallCompleteness();
+
+  const stallWithDish = new Set(dishes.map(d => d.stall_id).filter(Boolean));
+  const bizStalls = stalls.filter(s => !s.space_type || s.space_type === "档口" || s.space_type === "餐厅");
+  const noDish = bizStalls.filter(s => !stallWithDish.has(s.id));
+
+  const todo = [];
+  if(!venue) todo.push({ t:'还没有录入<b>食堂本体</b>信息', go:"venue", w:1 });
+  tableRows("zone").length === 0 && todo.push({ t:'<b>楼层分区</b>为空，档口将没有归属', go:"zone", w:1 });
+  if(stalls.length === 0) todo.push({ t:'还没有<b>档口</b>，这是整个数据包的枢纽', go:"stall", w:1 });
+  if(noDish.length) todo.push({ t:'有 <b>' + noDish.length + ' 个档口</b>还没录菜品', go:"dish", w:1 });
+  if(obs.length === 0) todo.push({ t:'还没有<b>现场观察</b>记录，客流数据是空的', go:"obs", w:1 });
+  if(reviews.length === 0 && stalls.length) todo.push({ t:'还没有<b>评价访谈</b>，主观评价维度缺失', go:"review", w:0 });
+
+  const weak = [];
+  Object.keys(TABLES).forEach(t => {
+    tableRows(t).forEach(r => {
+      const c = completeness(t, r);
+      if(c < 0.6) weak.push({ t, r, c });
+    });
+  });
+  weak.sort((a,b) => a.c - b.c);
+
+  const statCard = (k, v, unit) =>
+    '<div class="stat"><div class="stat-k">' + k + '</div><div class="stat-v">' + v
+    + (unit ? '<small>' + unit + '</small>' : '') + '</div></div>';
+
+  const totalRecords = Object.keys(TABLES).reduce((s, t) => s + tableRows(t).length, 0);
+  const intro = totalRecords === 0
+    ? '<div class="panel" style="padding:22px 20px;margin-bottom:24px;border-color:#CFE0D8;background:#F4F9F6">'
+      + '<div style="font-size:14px;font-weight:500;margin-bottom:6px">还没有采集数据</div>'
+      + '<div style="font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-bottom:14px">'
+      + '如果有已经整理好的采集表，可以直接导入 JSON 数据包；也可以从食堂本体开始一条条录。</div>'
+      + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
+      + '<button class="btn btn-primary" data-action="import">导入采集数据（JSON）</button>'
+      + '<button class="btn" data-go="venue">从食堂本体开始</button>'
+      + '</div></div>'
+    : '';
+
+  return intro
+    + '<div class="cards">'
+    +   statCard("档口", bizStalls.length, "家")
+    +   statCard("菜品", dishes.length, "道")
+    +   statCard("现场观察", obs.length, "次")
+    +   statCard("平均完整度", Math.round(oc * 100), "%")
+    + '</div>'
+
+    + '<div class="sec-h"><h2>采集进度</h2><span class="hint">完整度 = 必填项权重 3 · 选填项权重 1</span></div>'
+    + '<div class="panel" style="margin-bottom:26px">'
+    + Object.keys(TABLES).map(t => {
+        const rows = tableRows(t);
+        const avg = rows.length ? rows.reduce((s,r) => s + completeness(t,r), 0) / rows.length : 0;
+        const lvl = avg >= 0.7 ? "" : (avg >= 0.45 ? " low" : " vlow");
+        return '<div class="row">'
+          + '<div class="row-name"><b>' + TABLES[t].name + '</b><span>' + TABLES[t].desc + '</span></div>'
+          + '<span class="tag">' + rows.length + ' 条</span>'
+          + '<div class="bar' + lvl + '"><i style="width:' + Math.round(avg*100) + '%"></i></div>'
+          + '<span class="pct">' + (rows.length ? Math.round(avg*100) + "%" : "—") + '</span>'
+          + '</div>';
+      }).join("")
+    + '</div>'
+
+    + '<div class="sec-h"><h2>待办</h2></div>'
+    + '<div class="panel" style="margin-bottom:26px">'
+    + (todo.length
+        ? todo.map(x => '<div class="todo" data-go="' + x.go + '" style="cursor:pointer">'
+            + '<span class="todo-i' + (x.w ? " warn" : "") + '">' + (x.w ? "!" : "·") + '</span>'
+            + '<span class="todo-b">' + x.t + '</span>'
+            + '<span class="todo-go">去补 →</span></div>').join("")
+        : '<div class="todo"><span class="todo-i">✓</span><span class="todo-b">基础数据已经齐了，可以去补细节字段。</span></div>')
+    + '</div>'
+
+    + '<div class="sec-h"><h2>完整度偏低</h2><span class="hint">低于 60%，建议优先回填</span></div>'
+    + '<div class="panel">'
+    + (weak.length
+        ? weak.slice(0, 8).map(x => '<div class="row" data-edit="' + x.t + ':' + x.r.id + '" style="cursor:pointer">'
+            + '<div class="row-name"><b>' + esc(recTitle(x.t, x.r)) + '</b><span>' + TABLES[x.t].one + '</span></div>'
+            + '<div class="bar vlow"><i style="width:' + Math.round(x.c*100) + '%"></i></div>'
+            + '<span class="pct">' + Math.round(x.c*100) + '%</span>'
+            + '</div>').join("")
+        : '<div class="row"><div class="row-name"><b>暂无</b><span>所有记录完整度均在 60% 以上</span></div></div>')
+    + '</div>';
+}
+
+function recTitle(t, r){
+  return r.name || r.code || r.table_id || r.dish_name || (r.ts ? fmtTime(r.ts) : "") || TABLES[t].one;
+}
+
+/* ============================================================
+   6. 列表页
+   ============================================================ */
+
+function searchText(t, r){
+  return TABLES[t].fields.map(f => {
+    const v = r[f.k];
+    if(Array.isArray(v)) return v.join(" ");
+    if(f.type === "ref") return refLabel(f.ref, v);
+    if(f.type === "image") return "";
+    return v == null ? "" : String(v);
+  }).join(" ").toLowerCase();
+}
+
+function viewList(t){
+  const T = TABLES[t];
+  const rows = tableRows(t);
+  const refs = T.fields.filter(f => f.type === "ref");
+
+  let head = '<div class="toolbar">'
+    + '<div class="search">'
+    + '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14" stroke-linecap="round"/></svg>'
+    + '<input id="q" placeholder="搜索' + T.one + '…" value="' + esc(query[t] || "") + '">'
+    + '</div>'
+    + (refs.length
+        ? '<select class="f" id="flt">'
+          + '<option value="">全部' + (refs[0].label.replace("所属","")) + '</option>'
+          + tableRows(refs[0].ref).map(x => '<option value="' + x.id + '"' + (filterBy[t] === x.id ? " selected":"") + '>'
+              + esc(refLabel(refs[0].ref, x.id)) + '</option>').join("")
+          + '</select>'
+        : "")
+    + '<span class="hint" id="cnt" style="font-size:12px;color:var(--ink-3)"></span>'
+    + '</div>';
+
+  if(rows.length === 0){
+    return head + '<div class="empty-state">'
+      + '<div class="es-t">还没有' + T.one + '记录</div>'
+      + '<div class="es-d">' + T.desc + '</div>'
+      + '<button class="btn btn-primary" data-new="' + t + '">+ 新增第一条</button>'
+      + '</div>';
+  }
+
+  return head + '<div class="grid" id="gridWrap">' + cardsHTML(t) + '</div>';
+}
+
+function cardsHTML(t){
+  const T = TABLES[t];
+  const q = (query[t] || "").trim().toLowerCase();
+  const flt = filterBy[t];
+  const refKey = (T.fields.find(f => f.type === "ref") || {}).k;
+
+  let rows = tableRows(t);
+  if(q) rows = rows.filter(r => searchText(t, r).includes(q));
+  if(flt && refKey) rows = rows.filter(r => r[refKey] === flt);
+
+  const cnt = document.getElementById("cnt");
+  if(cnt) cnt.textContent = rows.length + " / " + tableRows(t).length + " 条";
+
+  if(!rows.length) return '<div class="empty-state" style="grid-column:1/-1"><div class="es-t">没有匹配的记录</div></div>';
+
+  return rows.map(r => {
+    const c = completeness(t, r);
+    const lvl = c >= 0.7 ? "" : (c >= 0.45 ? " low" : " vlow");
+    return '<div class="card" data-edit="' + t + ':' + r.id + '">'
+      + '<div class="card-top">'
+      + (r.photo
+          ? '<img class="card-thumb" src="' + r.photo + '" alt="">'
+          : '<div class="card-thumb empty"></div>')
+      + '<div class="card-t">' + esc(recTitle(t, r))
+      +   '<em>' + esc(cardSub(t, r)) + '</em></div>'
+      + '</div>'
+      + '<div class="card-meta">' + cardTags(t, r) + '</div>'
+      + '<div class="card-foot">'
+      +   '<span class="card-price">' + cardPrice(t, r) + '</span>'
+      +   (c < 0.45
+            ? '<span class="tag clay">待补</span>'
+            : '<div class="bar' + lvl + '" style="width:56px;flex-basis:56px"><i style="width:' + Math.round(c*100) + '%"></i></div>')
+      + '</div>'
+      + '</div>';
+  }).join("");
+}
+
+function cardSub(t, r){
+  switch(t){
+    case "venue":  return [r.campus, r.address].filter(Boolean).join(" · ") || "未填位置";
+    case "zone":   return (r.floor ? r.floor + " 层" : "") + (r.function ? " · " + r.function : "");
+    case "stall":  return [r.code, r.position || refLabel("zone", r.zone_id)].filter(Boolean).join(" · ");
+    case "dish":   return refLabel("stall", r.stall_id);
+    case "seat":   return refLabel("zone", r.zone_id);
+    case "equip":  return [r.type, refLabel("stall", r.stall_id)].filter(Boolean).join(" · ");
+    case "obs":    return fmtTime(r.ts) + (r.zone_id ? " · " + refLabel("zone", r.zone_id) : "");
+    case "review": return fmtTime(r.ts);
+    default:       return "";
+  }
+}
+
+function dishCountOf(stallId){
+  if(!stallId) return 0;
+  return tableRows("dish").filter(d => d.stall_id === stallId).length;
+}
+
+function cardTags(t, r){
+  const out = [];
+  const add = (v, cls) => { if(has(v)) out.push('<span class="tag' + (cls ? " " + cls : "") + '">' + esc(v) + '</span>'); };
+  switch(t){
+    case "venue":  add(r.seat_total ? r.seat_total + " 座" : "", "accent"); add(r.operator); break;
+    case "zone":   add(r.seat_count ? r.seat_count + " 座" : "", "accent"); add(r.has_power === "有" ? "有插座" : ""); break;
+    case "stall":
+      add(r.category, "accent");
+      if(!r.category && r.space_type) add(r.space_type, "accent");
+      add(r.business_model);
+      if(dishCountOf(r.id)) add(dishCountOf(r.id) + " 道菜");
+      if(r.status && r.status !== "营业") add(r.status, "clay");
+      break;
+    case "dish":
+      add(r.category, "accent");
+      if(Array.isArray(r.taste_tags)) r.taste_tags.slice(0,3).forEach(x => add(x));
+      if(r.is_halal === "是") add("清真");
+      if(r.is_local === "是") add("本地", "clay");
+      break;
+    case "seat":   add(r.type); add(r.seats ? r.seats + " 座" : ""); add(r.observed_status); break;
+    case "equip":  add(r.status === "正常" ? "" : r.status, "clay"); break;
+    case "obs":
+      add(r.meal_period, "accent");
+      add(r.crowd);
+      add(r.queue_len ? "排队 " + r.queue_len + " 人" : "");
+      break;
+    case "review":
+      add(r.target_type, "accent");
+      add(r.score_overall ? "★ " + r.score_overall : "");
+      add(r.grade);
+      break;
+  }
+  return out.join("");
+}
+
+function cardPrice(t, r){
+  if(t === "dish" && has(r.price)) return "¥" + r.price;
+  if(t === "stall" && has(r.avg_price)) return "¥" + r.avg_price + "<small>人均</small>";
+  if(t === "review" && has(r.score_overall)) return r.score_overall + "<small>/5</small>";
+  if(t === "obs" && has(r.seat_usage)) return r.seat_usage + "<small>% 占用</small>";
+  return "";
+}
+
+/* ============================================================
+   7. 表单抽屉
+   ============================================================ */
+
+let editing = { table:null, id:null, rec:null };
+let imgBuf = {};
+
+function openForm(t, id, defaults){
+  const T = TABLES[t];
+  let rec;
+  if(id){
+    rec = tableRows(t).find(r => r.id === id);
+    if(!rec) return;
+    rec = JSON.parse(JSON.stringify(rec));
+  }else{
+    rec = { id: uid(t.slice(0,2)) };
+    if(t === "obs" || t === "review") rec.ts = new Date().toISOString();
+    if(t === "stall") rec.status = "营业";
+    if(defaults) Object.assign(rec, defaults);
+  }
+  editing = { table:t, id:id || null, rec };
+  imgBuf = {};
+
+  document.getElementById("drTitle").textContent = (id ? "编辑" : "新增") + T.one;
+  document.getElementById("drSub").textContent = T.desc;
+
+  const groups = [];
+  T.fields.forEach(f => {
+    const g = f.g || "其他";
+    if(!groups.includes(g)) groups.push(g);
+  });
+
+  let html = groups.map(g => {
+    const fs = T.fields.filter(f => (f.g || "其他") === g);
+    return '<div class="fg"><div class="fg-h">' + g + '</div>'
+      + fs.map(f => fieldHTML(t, f, rec)).join("")
+      + '</div>';
+  }).join("");
+
+  document.getElementById("drBody").innerHTML = html;
+  document.getElementById("drFoot").innerHTML =
+    (id ? '<button class="btn btn-danger btn-sm" data-del>删除</button>' : "")
+    + '<span class="spacer"></span>'
+    + (t === "stall" && id ? '<button class="btn btn-sm" data-adddish="' + id + '">+ 给该档口录菜品</button>' : '')
+    + '<button class="btn" data-close>取消</button>'
+    + '<button class="btn btn-primary" data-save>保存</button>';
+
+  bindFormEvents(t);
+  const d = document.getElementById("drawer");
+  d.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("on");
+  document.body.style.overflow = "";
+  editing = { table:null, id:null, rec:null };
+}
+
+function fieldHTML(t, f, rec){
+  const v = rec[f.k];
+  const req = f.req ? '<span class="req">*</span>' : "";
+  const unit = f.unit ? '<span class="unit">' + f.unit + '</span>' : "";
+  const tier = f.tier === "B" ? ' <span class="tag clay" style="font-size:10px">需授权</span>' : "";
+  const hint = f.hint ? '<div class="hintline">' + f.hint + '</div>' : "";
+  const wid = "f_" + t + "_" + f.k;
+
+  let input = "";
+  if(f.type === "text" || f.type === "number" || f.type === "date" || f.type === "datetime"){
+    let type = "text";
+    if(f.type === "number") type = "number";
+    if(f.type === "date") type = "date";
+    if(f.type === "datetime") type = "datetime-local";
+    let val = v == null ? "" : v;
+    if(f.type === "datetime") val = toLocalInput(v);
+    if(f.type === "date" && v) val = String(v).slice(0,10);
+    const step = f.type === "number" ? ' step="any" inputmode="decimal"' : '';
+    input = '<input class="inp" id="' + wid + '" type="' + type + '" data-k="' + f.k + '"'
+      + ' data-ft="' + f.type + '" value="' + esc(val) + '"'
+      + ' placeholder="' + esc(f.ph || "") + '"' + step + '>';
+  }
+  else if(f.type === "textarea"){
+    input = '<textarea class="inp" id="' + wid + '" data-k="' + f.k + '" data-ft="textarea"'
+      + ' placeholder="' + esc(f.ph || "") + '">' + esc(v || "") + '</textarea>';
+  }
+  else if(f.type === "select"){
+    input = '<select class="inp" id="' + wid + '" data-k="' + f.k + '" data-ft="select">'
+      + '<option value="">请选择</option>'
+      + f.options.map(o => '<option value="' + esc(o) + '"' + (v === o ? " selected" : "") + '>' + esc(o) + '</option>').join("")
+      + '</select>';
+  }
+  else if(f.type === "ref"){
+    const opts = tableRows(f.ref);
+    const auto = (!v && opts.length === 1) ? opts[0].id : v;
+    input = '<select class="inp" id="' + wid + '" data-k="' + f.k + '" data-ft="ref">'
+      + '<option value="">请选择</option>'
+      + (opts.length
+          ? opts.map(o => '<option value="' + o.id + '"' + (auto === o.id ? " selected" : "") + '>'
+              + esc(recTitle(f.ref, o)) + '</option>').join("")
+          : '<option value="" disabled>（还没有' + TABLES[f.ref].one + '，先去新建）</option>')
+      + '</select>';
+  }
+  else if(f.type === "multi"){
+    const arr = Array.isArray(v) ? v : [];
+    input = '<div class="chips" data-k="' + f.k + '" data-ft="multi">'
+      + f.options.map(o => '<button type="button" class="chip' + (arr.includes(o) ? " on" : "") + '" data-v="' + esc(o) + '">' + esc(o) + '</button>').join("")
+      + '</div>';
+  }
+  else if(f.type === "scale"){
+    input = '<div class="scale" data-k="' + f.k + '" data-ft="scale">'
+      + f.options.map(o => '<button type="button" class="' + (String(v) === o ? "on" : "") + '" data-v="' + esc(o) + '">' + esc(o) + '</button>').join("")
+      + '</div>';
+  }
+  else if(f.type === "image"){
+    input = v
+      ? '<div class="imgprev" data-k="' + f.k + '" data-ft="image">'
+        + '<img src="' + v + '" alt="">'
+        + '<button type="button" class="del" data-imgdel>×</button></div>'
+      : '<div class="imgbox" data-k="' + f.k + '" data-ft="image" data-imgpick>点击拍照或选择图片</div>'
+        + '<input type="file" accept="image/*" capture="environment" style="display:none" data-imgfile="' + f.k + '">';
+  }
+
+  return '<div class="field"><label for="' + wid + '">' + f.label + req + unit + tier + '</label>'
+    + input + hint + '</div>';
+}
+
+function toLocalInput(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+    + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+function bindFormEvents(t){
+  const body = document.getElementById("drBody");
+
+  body.querySelectorAll("[data-ft='multi'] .chip").forEach(c => {
+    c.onclick = () => c.classList.toggle("on");
+  });
+  body.querySelectorAll("[data-ft='scale'] button").forEach(c => {
+    c.onclick = () => {
+      const on = c.classList.contains("on");
+      c.parentNode.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+      if(!on) c.classList.add("on");
+    };
+  });
+  body.querySelectorAll("[data-imgpick]").forEach(box => {
+    box.onclick = () => {
+      const k = box.getAttribute("data-k");
+      const inp = body.querySelector('[data-imgfile="' + k + '"]');
+      if(inp) inp.click();
+    };
+  });
+  body.querySelectorAll("[data-imgfile]").forEach(inp => {
+    inp.onchange = async () => {
+      const file = inp.files && inp.files[0];
+      if(!file) return;
+      try{
+        const url = await compressImage(file);
+        imgBuf[inp.getAttribute("data-imgfile")] = url;
+        const k = inp.getAttribute("data-imgfile");
+        const box = body.querySelector('[data-imgpick][data-k="' + k + '"]');
+        if(box){
+          const wrap = document.createElement("div");
+          wrap.className = "imgprev";
+          wrap.setAttribute("data-k", k);
+          wrap.setAttribute("data-ft", "image");
+          wrap.innerHTML = '<img src="' + url + '" alt=""><button type="button" class="del" data-imgdel>×</button>';
+          box.replaceWith(wrap);
+          wrap.querySelector("[data-imgdel]").onclick = () => {
+            imgBuf[k] = "";
+            const b2 = document.createElement("div");
+            b2.className = "imgbox"; b2.setAttribute("data-k", k);
+            b2.setAttribute("data-ft", "image"); b2.setAttribute("data-imgpick", "");
+            b2.textContent = "点击拍照或选择图片";
+            wrap.replaceWith(b2);
+            bindFormEvents(t);
+          };
+        }
+      }catch(e){ toast("图片处理失败"); }
+    };
+  });
+  body.querySelectorAll("[data-imgdel]").forEach(b => {
+    b.onclick = () => {
+      const k = b.closest(".imgprev").getAttribute("data-k");
+      imgBuf[k] = "";
+      const box = document.createElement("div");
+      box.className = "imgbox"; box.setAttribute("data-k", k);
+      box.setAttribute("data-ft", "image"); box.setAttribute("data-imgpick", "");
+      box.textContent = "点击拍照或选择图片";
+      b.closest(".imgprev").replaceWith(box);
+      bindFormEvents(t);
+    };
+  });
+}
+
+function compressImage(file, maxSide, quality){
+  maxSide = maxSide || 900; quality = quality || 0.68;
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const s = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.round(w * s); h = Math.round(h * s);
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        res(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = rej;
+      img.src = reader.result;
+    };
+    reader.onerror = rej;
+    reader.readAsDataURL(file);
+  });
+}
+
+function collectForm(t){
+  const T = TABLES[t];
+  const rec = Object.assign({}, editing.rec);
+  const errs = [];
+
+  T.fields.forEach(f => {
+    const key = f.k;
+    if(f.type === "multi"){
+      const box = document.querySelector('[data-ft="multi"][data-k="' + key + '"]');
+      rec[key] = box ? [...box.querySelectorAll(".chip.on")].map(c => c.getAttribute("data-v")) : [];
+    }
+    else if(f.type === "scale"){
+      const box = document.querySelector('[data-ft="scale"][data-k="' + key + '"]');
+      const on = box ? box.querySelector("button.on") : null;
+      rec[key] = on ? on.getAttribute("data-v") : "";
+    }
+    else if(f.type === "image"){
+      const prev = document.querySelector('.imgprev[data-k="' + key + '"] img');
+      if(key in imgBuf) rec[key] = imgBuf[key];
+      else if(prev) rec[key] = prev.getAttribute("src");
+      else rec[key] = "";
+    }
+    else{
+      const el = document.querySelector('[data-k="' + key + '"][data-ft="' + f.type + '"]');
+      if(el){
+        el.classList.remove("err");
+        let v = el.value;
+        if(f.type === "number"){
+          v = v === "" ? "" : Number(v);
+          if(v !== "" && isNaN(v)){ errs.push(f.label); el.classList.add("err"); }
+        }
+        if(f.type === "datetime" && v) v = new Date(v).toISOString();
+        rec[key] = v;
+      }
+    }
+    if(f.req && !has(rec[key])){
+      errs.push(f.label);
+      const el = document.querySelector('[data-k="' + key + '"]');
+      if(el && el.classList.contains("inp")) el.classList.add("err");
+    }
+  });
+
+  if(errs.length){
+    const uniq = [...new Set(errs)];
+    toast("请填写：" + uniq.slice(0,3).join("、") + (uniq.length > 3 ? " 等" : ""));
+    return null;
+  }
+  rec._updated = new Date().toISOString();
+  return rec;
+}
+
+function saveForm(){
+  const t = editing.table;
+  const rec = collectForm(t);
+  if(!rec) return;
+  const rows = tableRows(t);
+  const idx = rows.findIndex(r => r.id === rec.id);
+  if(idx >= 0) rows[idx] = rec;
+  else rows.push(rec);
+  persist();
+  closeDrawer();
+  render();
+  toast("已保存");
+}
+
+function deleteRecord(){
+  const t = editing.table;
+  const id = editing.id;
+  if(!id) return;
+  const rows = tableRows(t);
+  const i = rows.findIndex(r => r.id === id);
+  if(i < 0) return;
+  rows.splice(i, 1);
+  // 清理引用
+  Object.keys(TABLES).forEach(tt => {
+    TABLES[tt].fields.filter(f => f.type === "ref" && f.ref === t).forEach(f => {
+      tableRows(tt).forEach(r => { if(r[f.k] === id) r[f.k] = ""; });
+    });
+  });
+  persist();
+  closeDrawer();
+  render();
+  toast("已删除");
+}
+
+/* ============================================================
+   8. 导出
+   ============================================================ */
+
+function viewExport(){
+  const total = Object.keys(TABLES).reduce((s,t) => s + tableRows(t).length, 0);
+  return ''
+    + '<div class="panel" style="padding:18px 20px;margin-bottom:22px">'
+    +   '<div style="display:flex;gap:26px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)">'
+    +     '<span>共 <b style="font-family:Georgia,serif;font-size:16px;color:var(--ink)">' + total + '</b> 条记录</span>'
+    +     '<span>覆盖 <b style="font-family:Georgia,serif;font-size:16px;color:var(--ink)">' + Object.keys(TABLES).length + '</b> 张表</span>'
+    +     '<span>平均完整度 <b style="font-family:Georgia,serif;font-size:16px;color:var(--ink)">' + Math.round(overallCompleteness()*100) + '</b>%</span>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="exp-grid">'
+    +   expCard("导出 Excel 资产包", "每张表各占一个 sheet，另附字段字典与采集元信息。适合直接交付与二次分析。", 'xlsx')
+    +   expCard("导出 JSON 全量", "保留完整数据结构与图片，用于备份或在其他程序里继续开发。", 'json')
+    +   expCard("导出 CSV 分表", "每张表一个 CSV，UTF-8 带 BOM，Excel 打开不乱码。", 'csv')
+    +   expCard("导入 JSON 恢复", "从之前导出的 JSON 文件恢复全部数据，会覆盖当前内容。", 'import')
+    + '</div>'
+    + '<div class="sec-h"><h2>资产包会包含什么</h2></div>'
+    + '<div class="panel">'
+    + Object.keys(TABLES).map(t => {
+        const rows = tableRows(t);
+        return '<div class="row">'
+          + '<div class="row-name"><b>' + TABLES[t].name + '</b><span>' + TABLES[t].desc + '</span></div>'
+          + '<span class="tag' + (rows.length ? " accent" : "") + '">' + rows.length + ' 条</span>'
+          + '</div>';
+      }).join("")
+    + '</div>'
+    + '<p style="font-size:12px;color:var(--ink-3);margin-top:16px;line-height:1.7">'
+    + '提示：图片以 base64 内嵌在 JSON 里，文件会偏大；Excel 导出只含图片链接标记不含原图。'
+    + '正式对外使用前，请确认「需授权」字段已获得食堂管理方许可，并已抹除个人信息。</p>';
+}
+
+function expCard(title, desc, action){
+  return '<button class="exp-card" data-action="' + action + '">'
+    + '<div class="ec-t">' + title + '</div>'
+    + '<div class="ec-d">' + desc + '</div></button>';
+}
+
+function rowsToObjects(t){
+  return tableRows(t).map(r => {
+    const o = {};
+    TABLES[t].fields.forEach(f => {
+      let v = r[f.k];
+      if(f.type === "ref") v = refLabel(f.ref, v);
+      if(Array.isArray(v)) v = v.join(" / ");
+      if(f.type === "image") v = v ? "有图" : "";
+      if(f.type === "datetime" && v) v = fmtTime(v);
+      o[f.label + (f.unit ? "(" + f.unit + ")" : "")] = v == null ? "" : v;
+    });
+    o["记录ID"] = r.id;
+    o["完整度"] = Math.round(completeness(t, r) * 100) + "%";
+    return o;
+  });
+}
+
+function exportXlsx(){
+  if(typeof XLSX === "undefined"){
+    toast("Excel 组件未加载，改用 CSV 导出");
+    exportCsv();
+    return;
+  }
+  const wb = XLSX.utils.book_new();
+
+  const info = [
+    ["东苑食堂数据资产包", ""],
+    ["导出时间", fmtTime(new Date().toISOString())],
+    ["记录总数", Object.keys(TABLES).reduce((s,t) => s + tableRows(t).length, 0)],
+    ["平均完整度", Math.round(overallCompleteness()*100) + "%"],
+    ["采集工具", "Dongyuan Survey Kit v1.0"],
+    ["", ""],
+    ["说明", "「需授权」字段应经食堂管理方许可后使用；个人信息字段已按要求不采集"]
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(info), "00_采集信息");
+
+  Object.keys(TABLES).forEach((t, i) => {
+    const rows = rowsToObjects(t);
+    const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{}]);
+    ws["!cols"] = Object.keys(rows[0] || {}).map(k => ({ wch: Math.min(Math.max(k.length * 2, 10), 28) }));
+    XLSX.utils.book_append_sheet(wb, ws, String(i+1).padStart(2,"0") + "_" + TABLES[t].name);
+  });
+
+  const dict = [];
+  Object.keys(TABLES).forEach(t => {
+    TABLES[t].fields.forEach(f => {
+      dict.push({
+        "表": TABLES[t].name, "字段名": f.k, "中文名": f.label,
+        "类型": TYPE_LABEL[f.type] || f.type,
+        "单位": f.unit || "",
+        "必填": f.req ? "是" : "否",
+        "采集层级": f.tier || "A",
+        "可选值": f.options ? f.options.join(" / ") : "",
+        "关联表": f.ref ? TABLES[f.ref].name : "",
+        "说明": f.hint || ""
+      });
+    });
+  });
+  const wsD = XLSX.utils.json_to_sheet(dict);
+  wsD["!cols"] = [{wch:12},{wch:16},{wch:16},{wch:10},{wch:8},{wch:6},{wch:10},{wch:40},{wch:12},{wch:34}];
+  XLSX.utils.book_append_sheet(wb, wsD, "99_字段字典");
+
+  const d = new Date();
+  const name = "东苑食堂数据资产包_" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + ".xlsx";
+  XLSX.writeFile(wb, name);
+  toast("已导出 " + name);
+}
+
+function exportJson(){
+  const pack = {
+    schema: "dongyuan-survey/v1",
+    exported_at: new Date().toISOString(),
+    meta: state.meta,
+    tables: {},
+    dictionary: {}
+  };
+  Object.keys(TABLES).forEach(t => {
+    pack.tables[t] = tableRows(t);
+    pack.dictionary[t] = {
+      name: TABLES[t].name,
+      fields: TABLES[t].fields.map(f => ({
+        key: f.k, label: f.label, type: f.type, unit: f.unit || "",
+        required: !!f.req, tier: f.tier || "A",
+        options: f.options || null, ref: f.ref || null
+      }))
+    };
+  });
+  const blob = new Blob([JSON.stringify(pack, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "dongyuan_survey_" + Date.now() + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast("已导出 JSON 备份");
+}
+
+function exportCsv(){
+  const tables = Object.keys(TABLES);
+  let i = 0;
+  const next = () => {
+    if(i >= tables.length){ toast("CSV 已全部导出"); return; }
+    const t = tables[i++];
+    const rows = rowsToObjects(t);
+    if(!rows.length){ next(); return; }
+    const heads = Object.keys(rows[0]);
+    const lines = [heads.join(",")].concat(rows.map(r =>
+      heads.map(h => {
+        const v = r[h] == null ? "" : String(r[h]);
+        return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+      }).join(",")
+    ));
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = TABLES[t].name + ".csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setTimeout(next, 350);
+  };
+  next();
+}
+
+function importJson(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const pack = JSON.parse(reader.result);
+      if(!pack.tables) throw new Error("格式不对");
+      Object.keys(TABLES).forEach(t => {
+        state.data[t] = Array.isArray(pack.tables[t]) ? pack.tables[t] : [];
+      });
+      state.meta.updated = new Date().toISOString();
+      persist();
+      render();
+      toast("导入成功");
+    }catch(e){ toast("导入失败：文件格式不正确"); }
+  };
+  reader.readAsText(file);
+}
+
+/* ============================================================
+   9. 字段字典
+   ============================================================ */
+
+function viewSchema(){
+  return Object.keys(TABLES).map(t => {
+    const T = TABLES[t];
+    return '<div class="sec-h"><h2>' + T.name + '</h2><span class="hint">' + T.fields.length + ' 个字段</span></div>'
+      + '<div class="panel" style="margin-bottom:22px;overflow-x:auto">'
+      + '<table class="tbl"><thead><tr>'
+      + '<th>字段</th><th>中文名</th><th>类型</th><th>必填</th><th>层级</th><th>说明 / 可选值</th>'
+      + '</tr></thead><tbody>'
+      + T.fields.map(f => '<tr>'
+          + '<td class="mono">' + f.k + '</td>'
+          + '<td class="tname">' + f.label + (f.unit ? ' <span style="color:var(--ink-3);font-size:11px">(' + f.unit + ')</span>' : '') + '</td>'
+          + '<td>' + (TYPE_LABEL[f.type] || f.type) + '</td>'
+          + '<td>' + (f.req ? '<span class="req-y">必填</span>' : '<span class="req-n">—</span>') + '</td>'
+          + '<td><span class="tier tier-' + (f.tier || "A") + '">' + (f.tier || "A") + '</span></td>'
+          + '<td style="color:var(--ink-2)">' + esc(f.hint || (f.options ? f.options.join(" / ") : (f.ref ? "关联「" + TABLES[f.ref].name + "」" : ""))) + '</td>'
+        + '</tr>').join("")
+      + '</tbody></table></div>';
+  }).join("")
+  + '<p style="font-size:12px;color:var(--ink-3);line-height:1.7">'
+  + '层级说明：<span class="tier tier-A">A</span> 现场可采，带个表单进去就能填；'
+  + '<span class="tier tier-B">B</span> 需授权或访谈获取，拿不到可留空，不影响其他字段使用；'
+  + '<span class="tier tier-C">C</span> 需自行组织（问卷、意见收集）。</p>';
+}
+
+/* ============================================================
+   9.5 一层平面图
+   ============================================================ */
+
+let planZoom = 1;
+
+function viewPlan(){
+  const f1 = tableRows("stall").filter(s => (s.zone_id || "") === "F1");
+  const dirs = [["W","西侧","#1F3F5A"], ["S","南侧","#B5813F"], ["N","北侧","#2B7A9B"], ["E","东侧","#C0392B"]];
+
+  const list = dirs.map(([k, name, color]) => {
+    const items = f1.filter(s => (s.code || "").charAt(7) === k);
+    if(!items.length) return "";
+    return '<div class="row"><div class="row-name"><b>' + name + '</b><span>' + items.length + ' 个空间</span></div>'
+      + '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">'
+      + items.map(s => '<button class="chip" style="font-size:11.5px;padding:3px 8px" data-edit="stall:' + s.id + '">'
+          + esc(s.name && s.name !== "(未填)" ? s.name : s.code.replace("DY-F01-","")) + '</button>').join("")
+      + '</div></div>';
+  }).join("");
+
+  return ''
+    + '<div class="plan-wrap" style="margin-bottom:20px">'
+    +   '<div class="plan-bar">'
+    +     '<button class="btn btn-sm" data-action="plan-out">−</button>'
+    +     '<span class="lbl" id="planPct">' + Math.round(planZoom*100) + '%</span>'
+    +     '<button class="btn btn-sm" data-action="plan-in">＋</button>'
+    +     '<button class="btn btn-sm" data-action="plan-fit">适应宽度</button>'
+    +     '<span class="lbl" style="margin-left:auto">圆点为档口位置，可放大查看</span>'
+    +   '</div>'
+    +   '<div class="plan-stage"><img id="planImg" src="plan-1f.png" alt="东苑食堂一层铺位对照图"'
+    +     ' style="width:' + Math.round(planZoom*100) + '%"></div>'
+    +   '<div class="plan-legend">'
+    +     dirs.map(([k, n, c]) => '<span><i style="background:' + c + '"></i>' + n + '</span>').join("")
+    +   '</div>'
+    + '</div>'
+    + '<div class="sec-h"><h2>一层空间索引</h2><span class="hint">点名称可直接打开该档口</span></div>'
+    + '<div class="panel">' + (list || '<div class="row"><div class="row-name"><b>还没有一层数据</b><span>先导入采集数据或在档口页新建</span></div></div>') + '</div>';
+}
+
+function applyPlanZoom(){
+  const img = document.getElementById("planImg");
+  const pct = document.getElementById("planPct");
+  if(img) img.style.width = Math.round(planZoom * 100) + "%";
+  if(pct) pct.textContent = Math.round(planZoom * 100) + "%";
+}
+
+/* ============================================================
+   10. 事件绑定与初始化
+   ============================================================ */
+
+document.addEventListener("click", e => {
+  const goEl = e.target.closest("[data-go]");
+  if(goEl){ go(goEl.getAttribute("data-go")); return; }
+
+  const newEl = e.target.closest("[data-new]");
+  if(newEl){ openForm(newEl.getAttribute("data-new")); return; }
+
+  const editEl = e.target.closest("[data-edit]");
+  if(editEl){
+    const [t, id] = editEl.getAttribute("data-edit").split(":");
+    openForm(t, id);
+    return;
+  }
+
+  const closeEl = e.target.closest("[data-close]");
+  if(closeEl){ closeDrawer(); return; }
+
+  const saveEl = e.target.closest("[data-save]");
+  if(saveEl){ saveForm(); return; }
+
+  const addDishEl = e.target.closest("[data-adddish]");
+  if(addDishEl){
+    const sid = addDishEl.getAttribute("data-adddish");
+    closeDrawer();
+    openForm("dish", null, { stall_id: sid });
+    return;
+  }
+
+  const delEl = e.target.closest("[data-del]");
+  if(delEl){
+    if(confirm("删除后无法恢复，确定删除这条记录吗？")) deleteRecord();
+    return;
+  }
+
+  const actEl = e.target.closest("[data-action]");
+  if(actEl){
+    const a = actEl.getAttribute("data-action");
+    if(a === "xlsx") exportXlsx();
+    if(a === "json") exportJson();
+    if(a === "csv") exportCsv();
+    if(a === "import") document.getElementById("importFile").click();
+    if(a === "plan-in"){ planZoom = Math.min(4, planZoom + 0.25); applyPlanZoom(); }
+    if(a === "plan-out"){ planZoom = Math.max(0.5, planZoom - 0.25); applyPlanZoom(); }
+    if(a === "plan-fit"){ planZoom = 1; applyPlanZoom(); }
+  }
+});
+
+document.addEventListener("input", e => {
+  if(e.target.id === "q"){
+    query[currentView] = e.target.value;
+    const g = document.getElementById("gridWrap");
+    if(g) g.innerHTML = cardsHTML(currentView);
+  }
+});
+
+document.addEventListener("change", e => {
+  if(e.target.id === "flt"){
+    filterBy[currentView] = e.target.value;
+    const g = document.getElementById("gridWrap");
+    if(g) g.innerHTML = cardsHTML(currentView);
+  }
+  if(e.target.id === "importFile" && e.target.files[0]){
+    importJson(e.target.files[0]);
+    e.target.value = "";
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeDrawer();
+  if((e.metaKey || e.ctrlKey) && e.key === "s"){
+    e.preventDefault();
+    if(document.getElementById("drawer").classList.contains("on")) saveForm();
+  }
+});
+
+window.addEventListener("beforeunload", () => { Store.save(state); });
+
+function totalRows(){
+  return Object.keys(TABLES).reduce((n, t) => n + (Array.isArray(state.data[t]) ? state.data[t].length : 0), 0);
+}
+
+// 第一次打开（本机没有任何数据）时，把内置的东苑食堂基础数据铺进去，
+// 分享链接给同事时对方直接看到 75 个空间，不必再找 JSON 文件。
+function applySeed(){
+  const el = document.getElementById("seedData");
+  if(!el) return;
+  try{
+    const pack = JSON.parse(el.textContent);
+    if(pack.meta) state.meta = Object.assign(state.meta, pack.meta);
+    Object.keys(pack.tables || {}).forEach(t => {
+      if(TABLES[t] && Array.isArray(pack.tables[t])) state.data[t] = pack.tables[t];
+    });
+    state.meta.seeded = new Date().toISOString();
+    dirty = true;
+    Store.save(state);
+    render();
+    toast("已载入东苑食堂基础数据，可直接补充");
+  }catch(e){
+    console.warn("seed failed", e);
+  }
+}
+
+(async function init(){
+  Object.keys(TABLES).forEach(t => { if(!Array.isArray(state.data[t])) state.data[t] = []; });
+  if(!state.meta.created) state.meta.created = new Date().toISOString();
+
+  const imp = document.createElement("input");
+  imp.type = "file"; imp.accept = ".json,application/json";
+  imp.id = "importFile"; imp.style.display = "none";
+  document.body.appendChild(imp);
+
+  render();
+
+  const saved = await Store.load();
+  if(saved && saved.data && !dirty){
+    state = saved;
+    Object.keys(TABLES).forEach(t => { if(!Array.isArray(state.data[t])) state.data[t] = []; });
+    render();
+  }else if(!dirty && totalRows() === 0){
+    applySeed();
+  }
+
+  const sm = document.getElementById("storeMode");
+  if(sm) sm.textContent = "v1.0 · " + (Store.mode === "idb" ? "IndexedDB" : "本地存储");
+})();
+</script>
+<script data-page-node-id="aKuNHtX6XVEOfGWg4FkIqh" data-pnid-children="Zy44ZHR0BYUvY1XKUiIkR5" id="seedData" type="application/json">{"schema":"dongyuan-survey/v1","exported_at":"2026-12-02T00:00:00.000Z","meta":{"created":"2026-11-16T00:00:00.000Z","updated":"2026-12-02T00:00:00.000Z"},"source":"东苑食堂数据采集表（2026-11-16 实地采集）","tables":{"venue":[{"id":"v1","name":"东苑食堂","note":"数据来源：2026-11-16 实地采集表"}],"zone":[{"id":"F1","venue_id":"v1","name":"一层","floor":"1","function":"就餐区"},{"id":"F2","venue_id":"v1","name":"二层","floor":"2","function":"就餐区"},{"id":"F3","venue_id":"v1","name":"三层","floor":"3","function":"就餐区"}],"stall":[{"id":"DY-F01-W01","code":"DY-F01-W01","name":"正宗武汉热干面","zone_id":"F1","space_type":"档口","position":"西侧入口第一家","status":"营业","collector":"黄宇顺","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：浏阳蒸菜"},{"id":"DY-F01-W02","code":"DY-F01-W02","name":"鲜烫鸡汤米线·鸡汤饭","zone_id":"F1","space_type":"档口","position":"西侧入口右手第三个","status":"营业","collector":"宇磊","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：铁板炒饭"},{"id":"DY-F01-W03","code":"DY-F01-W03","name":"大内脆皮鸭","zone_id":"F1","space_type":"档口","position":"西侧第三家","status":"营业","collector":"耿义焜","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：热卤"},{"id":"DY-F01-W04","code":"DY-F01-W04","name":"许鲜包子","zone_id":"F1","space_type":"档口","position":"西侧第四家","status":"营业","collector":"董凯佳","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：广府烧腊"},{"id":"DY-F01-W05","code":"DY-F01-W05","name":"乔记香兰州牛肉面","zone_id":"F1","space_type":"档口","position":"西侧入口左手第一家","status":"营业","collector":"李岩松","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：F+牛肉粉"},{"id":"DY-F01-E01","code":"DY-F01-E01","name":"(未填)","zone_id":"F1","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F01-E06","code":"DY-F01-E06","name":"座位","zone_id":"F1","space_type":"档口","position":"","status":"空置","collector":"徐守轩","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F01-E02","code":"DY-F01-E02","name":"老成都卤肉饭","zone_id":"F1","space_type":"餐厅","position":"1，2楼北边连接处","status":"营业","collector":"李慧茹","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F01-E03","code":"DY-F01-E03","name":"豆蔻蛋糕","zone_id":"F1","space_type":"餐厅","position":"食堂东南口","status":"营业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F01-E04","code":"DY-F01-E04","name":"门","zone_id":"F1","space_type":"通道","position":"食堂东门","status":"营业","collector":"李慧茹","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F01-E05","code":"DY-F01-E05","name":"(未填)","zone_id":"F1","space_type":"通道","position":"","status":"营业","collector":"李慧茹","reviewer":"董凯佳","survey_date":"","survey_method":"","note":""},{"id":"DY-F01-E07","code":"DY-F01-E07","name":"(未填)","zone_id":"F1","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F01-N01","code":"DY-F01-N01","name":"重庆小面","zone_id":"F1","space_type":"档口","position":"靠近食堂东面第一间","status":"营业","collector":"梁大锦","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：饭堂超市"},{"id":"DY-F01-N02","code":"DY-F01-N02","name":"极上鲜茶","zone_id":"F1","space_type":"档口","position":"东苑前门进来右手边","status":"营业","collector":"李志远","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：饭堂超市"},{"id":"DY-F01-N03","code":"DY-F01-N03","name":"十七档 黔味蘸水牛肉","zone_id":"F1","space_type":"档口","position":"左侧是多翼点便利店，右侧是极上鲜茶","status":"营业","collector":"刘孜哲","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：饭堂超市"},{"id":"DY-F01-N04","code":"DY-F01-N04","name":"多翼点便利店","zone_id":"F1","space_type":"其他","position":"左侧是佳乐水吧，右侧是17档黔味蘸水牛肉","status":"营业","collector":"刘冉楠","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口16"},{"id":"DY-F01-N05","code":"DY-F01-N05","name":"佳乐水吧","zone_id":"F1","space_type":"其他","position":"左侧是炖肉饭，右侧是多翼点便利店","status":"营业","collector":"刘冉楠","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：茶饮"},{"id":"DY-F01-N06","code":"DY-F01-N06","name":"炖肉饭","zone_id":"F1","space_type":"档口","position":"右边是佳乐水吧，左侧楼梯","status":"营业","collector":"刘东杨","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口14；核对：没问题"},{"id":"DY-F01-N07","code":"DY-F01-N07","name":"水果捞鸭货","zone_id":"F1","space_type":"档口","position":"东苑食堂正门口","status":"营业","collector":"李志远","reviewer":"曾文超","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F01-N08","code":"DY-F01-N08","name":"(未填)","zone_id":"F1","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F01-N09","code":"DY-F01-N09","name":"(未填)","zone_id":"F1","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F01-S01","code":"DY-F01-S01","name":"安庆馄饨","zone_id":"F1","space_type":"档口","position":"左侧紧邻（正宗）武汉热干面 后安粉，右侧紧邻邹记大碗麻辣烫","status":"营业","collector":"罗威","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F01-S02","code":"DY-F01-S02","name":"邹记大碗麻辣烫","zone_id":"F1","space_type":"档口","position":"左边是饭搭子现炒下饭菜，右边是安庆混沌","status":"营业","collector":"曾文超","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：每日优选；核对：没问题"},{"id":"DY-F01-S03","code":"DY-F01-S03","name":"饭搭子现炒下饭菜","zone_id":"F1","space_type":"档口","position":"左侧自选套餐右侧邹记大碗麻辣烫","status":"营业","collector":"李伊骏","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F01-S04","code":"DY-F01-S04","name":"自选套餐","zone_id":"F1","space_type":"档口","position":"江西小炒右侧，饭搭子左侧","status":"停业","collector":"谢江涛","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：每日优选；核对：没问题"},{"id":"DY-F01-S05","code":"DY-F01-S05","name":"洗碗间","zone_id":"F1","space_type":"其他","position":"江西小炒左侧","status":"营业","collector":"许延皓","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F01-S06","code":"DY-F01-S06","name":"江西小炒","zone_id":"F1","space_type":"档口","position":"左侧为洗碗间右侧为自选套餐","status":"营业","collector":"马晓东","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F01-S07","code":"DY-F01-S07","name":"豆蔻蛋糕店","zone_id":"F1","space_type":"档口","position":"紧邻洗碗处","status":"营业","collector":"胡云亮","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F01-S08","code":"DY-F01-S08","name":"卷个凉皮","zone_id":"F1","space_type":"档口","position":"餐具回收放在左手边，北方烧饼放于右边","status":"营业","collector":"陈冠廷","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口14；核对：没问题"},{"id":"DY-F02-W01","code":"DY-F02-W01","name":"妙姐顺德干蒸菜","zone_id":"F2","space_type":"档口","position":"西侧第一家","status":"营业","collector":"黄宇顺","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-W02","code":"DY-F02-W02","name":"潮牛坊","zone_id":"F2","space_type":"档口","position":"西侧楼梯右手第二家","status":"营业","collector":"宇磊","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-W03","code":"DY-F02-W03","name":"猛男的炒饭","zone_id":"F2","space_type":"档口","position":"西侧二楼","status":"停业","collector":"李岩松","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-W04","code":"DY-F02-W04","name":"禧罗门","zone_id":"F2","space_type":"档口","position":"西侧第四家","status":"空置","collector":"董凯佳","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-W05","code":"DY-F02-W05","name":"一碗面里的山城江湖","zone_id":"F2","space_type":"档口","position":"西侧第五家","status":"空置","collector":"耿义焜","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-E01","code":"DY-F02-E01","name":"北方烧饼夹菜","zone_id":"F2","space_type":"档口","position":"2楼入口处左边","status":"停业","collector":"李慧茹","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：北方烧饼夹菜"},{"id":"DY-F02-E02","code":"DY-F02-E02","name":"百泽手打柠檬茶","zone_id":"F2","space_type":"档口","position":"2楼入口处左边","status":"停业","collector":"李慧茹","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：百泽手打柠檬茶"},{"id":"DY-F02-E03","code":"DY-F02-E03","name":"通道","zone_id":"F2","space_type":"通道","position":"东苑食堂2楼门口","status":"营业","collector":"李慧茹","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：通道"},{"id":"DY-F02-E04","code":"DY-F02-E04","name":"飞叔生炸","zone_id":"F2","space_type":"档口","position":"2楼电梯上来左手边","status":"营业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：石板菜"},{"id":"DY-F02-E05","code":"DY-F02-E05","name":"卫生间","zone_id":"F2","space_type":"卫生间","position":"飞叔生炸后面","status":"营业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：卫生间"},{"id":"DY-F02-E06","code":"DY-F02-E06","name":"库房","zone_id":"F2","space_type":"库房","position":"飞叔生炸后面","status":"营业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：库房"},{"id":"DY-F02-E07","code":"DY-F02-E07","name":"(未填)","zone_id":"F2","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F02-N01","code":"DY-F02-N01","name":"笼王现蒸焖面","zone_id":"F2","space_type":"档口","position":"东苑食堂二楼步梯入口西面第一间","status":"空置","collector":"梁大锦","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-N02","code":"DY-F02-N02","name":"鲜烫单锅米线","zone_id":"F2","space_type":"档口","position":"东苑食堂二楼步梯入口西面第二间","status":"空置","collector":"梁大锦","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-N03","code":"DY-F02-N03","name":"王记砂锅米粉砂锅粥","zone_id":"F2","space_type":"档口","position":"二楼入口右手边","status":"停业","collector":"李志远","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-N04","code":"DY-F02-N04","name":"海南腌粉（汤）","zone_id":"F2","space_type":"档口","position":"左边穆伊轩兰州牛肉面，右边是王记砂锅米粉 砂锅粥","status":"停业","collector":"刘孜哲","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-N05","code":"DY-F02-N05","name":"穆伊轩兰州牛肉面","zone_id":"F2","space_type":"档口","position":"左侧是Cw自选餐，右侧是海南腌粉（面）","status":"装修","collector":"刘冉楠","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F02-N06","code":"DY-F02-N06","name":"c自选","zone_id":"F2","space_type":"餐厅","position":"电梯左边楼梯右边","status":"营业","collector":"刘东杨","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F02-S01","code":"DY-F02-S01","name":"嗨牛公社","zone_id":"F2","space_type":"档口","position":"左侧紧邻妙姐顺德干蒸菜，右侧紧靠隆江猪脚饭","status":"营业","collector":"罗威","reviewer":"刘冉楠","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F02-S02","code":"DY-F02-S02","name":"隆江猪脚饭","zone_id":"F2","space_type":"档口","position":"左边沈阳鸡架，右边嗨牛公社","status":"营业","collector":"曾文超","reviewer":"刘冉楠","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F02-S03","code":"DY-F02-S03","name":"随心自选","zone_id":"F2","space_type":"档口","position":"二楼海南粉和手撕鸡架中间","status":"营业","collector":"胡云亮","reviewer":"刘冉楠","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F02-S05","code":"DY-F02-S05","name":"海南粉 抱罗粉 海鲜焖面","zone_id":"F2","space_type":"档口","position":"李记随心辣汤饭","status":"营业","collector":"谢江涛","reviewer":"刘冉楠","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F02-S06","code":"DY-F02-S06","name":"沈阳鸡架","zone_id":"F2","space_type":"档口","position":"左侧随心自选右侧隆江猪脚饭","status":"停业","collector":"马晓东","reviewer":"刘冉楠","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F02-S07","code":"DY-F02-S07","name":"(未填)","zone_id":"F2","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F02-S08","code":"DY-F02-S08","name":"(未填)","zone_id":"F2","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"","survey_method":"","note":""},{"id":"DY-F03-W01","code":"DY-F03-W01","name":"峰垚语晗暄","zone_id":"F3","space_type":"档口","position":"西侧第一家","status":"停业","collector":"黄宇顺","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口7"},{"id":"DY-F03-W02","code":"DY-F03-W02","name":"三汁里焖锅","zone_id":"F3","space_type":"档口","position":"西侧楼梯口右边第四家","status":"停业","collector":"宇磊","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口9"},{"id":"DY-F03-W03","code":"DY-F03-W03","name":"陈氏广味烧腊","zone_id":"F3","space_type":"档口","position":"西侧三楼","status":"营业","collector":"李岩松","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口10"},{"id":"DY-F03-W04","code":"DY-F03-W04","name":"小锅猪肚鸡","zone_id":"F3","space_type":"档口","position":"西侧第四家","status":"停业","collector":"董凯佳","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口11"},{"id":"DY-F03-W05","code":"DY-F03-W05","name":"正宗东北老盒饭","zone_id":"F3","space_type":"档口","position":"西侧三楼第五家","status":"营业","collector":"耿义焜","reviewer":"李鑫漩","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F03-E01","code":"DY-F03-E01","name":"KYB","zone_id":"F3","space_type":"档口","position":"电梯上来右手边","status":"空置","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口16"},{"id":"DY-F03-E03","code":"DY-F03-E03","name":"语涵麻辣香锅","zone_id":"F3","space_type":"档口","position":"3楼电梯上来右手边","status":"营业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口15"},{"id":"DY-F03-E04","code":"DY-F03-E04","name":"永久水吧","zone_id":"F3","space_type":"档口","position":"3楼进门左手第二家","status":"营业","collector":"李鑫漩","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口17"},{"id":"DY-F03-E06","code":"DY-F03-E06","name":"三月美学美甲美睫","zone_id":"F3","space_type":"其他","position":"3楼电梯上来左手边","status":"停业","collector":"李鑫漩","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F03-E07","code":"DY-F03-E07","name":"食品原材料检测室","zone_id":"F3","space_type":"办公区","position":"3楼电梯上来左手边","status":"停业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F03-N01","code":"DY-F03-N01","name":"餐具回收","zone_id":"F3","space_type":"通道","position":"卷个凉皮右边","status":"营业","collector":"刘东杨","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：餐具回收，洗碗间；核对：没问题"},{"id":"DY-F03-E05","code":"DY-F03-E05","name":"食堂3楼大门","zone_id":"F3","space_type":"通道","position":"东苑食堂3楼大门","status":"营业","collector":"麦世茜","reviewer":"董凯佳","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：大门"},{"id":"DY-F03-N02","code":"DY-F03-N02","name":"卷个凉皮","zone_id":"F3","space_type":"档口","position":"左侧是北方烧饼夹菜，右侧是餐具回收","status":"营业","collector":"刘冉楠","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口14"},{"id":"DY-F03-N03","code":"DY-F03-N03","name":"北方烧饼夹菜","zone_id":"F3","space_type":"档口","position":"左边是电梯，右边是卷个凉皮","status":"营业","collector":"刘孜哲","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口13"},{"id":"DY-F03-N04","code":"DY-F03-N04","name":"烽圭美食","zone_id":"F3","space_type":"档口","position":"左侧是楼梯间，右侧是北方烧饼夹菜","status":"营业","collector":"刘冉楠","reviewer":"","survey_date":"2026-11-16","survey_method":"实地采集","note":""},{"id":"DY-F03-S04","code":"DY-F03-S04","name":"洗手间","zone_id":"F3","space_type":"卫生间","position":"临近通道","status":"营业","collector":"罗威","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F03-S04-2","code":"DY-F03-S04","name":"柏记水饺","zone_id":"F3","space_type":"档口","position":"左邻老式麻辣烫右邻自选称重餐厅","status":"营业","collector":"李伊骏","reviewer":"李志远","survey_date":"","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F03-S05","code":"DY-F03-S05","name":"烽垚自选称重餐厅","zone_id":"F3","space_type":"档口","position":"三楼入口右转L位","status":"停业","collector":"许延皓","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F03-S06","code":"DY-F03-S06","name":"老式麻辣拌","zone_id":"F3","space_type":"档口","position":"右边柏记水饺","status":"停业","collector":"曾文超","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"补充：特色档口13；核对：没问题"},{"id":"DY-F03-S03","code":"DY-F03-S03","name":"仓库过道","zone_id":"F3","space_type":"通道","position":"洗手间右侧、老式麻辣拌左侧","status":"营业","collector":"谢江涛","reviewer":"李志远","survey_date":"2026-11-16","survey_method":"实地采集","note":"核对：没问题"},{"id":"DY-F03-S07","code":"DY-F03-S07","name":"(未填)","zone_id":"F3","space_type":"档口","position":"","status":"营业","collector":"","reviewer":"","survey_date":"2026-11-16","survey_method":"","note":""}],"dish":[{"id":"DY-F01-W01#001","stall_id":"DY-F01-W01","name":"正宗热干面","price":7},{"id":"DY-F01-W01#002","stall_id":"DY-F01-W01","name":"炸酱热干面","price":12},{"id":"DY-F01-W01#003","stall_id":"DY-F01-W01","name":"卤肉热干面","price":12},{"id":"DY-F01-W01#004","stall_id":"DY-F01-W01","name":"鸡杂热干面","price":12},{"id":"DY-F01-W01#005","stall_id":"DY-F01-W01","name":"牛肉热干面","price":15},{"id":"DY-F01-W01#006","stall_id":"DY-F01-W01","name":"炸酱面","price":10},{"id":"DY-F01-W01#007","stall_id":"DY-F01-W01","name":"口水凉面","price":7},{"id":"DY-F01-W01#008","stall_id":"DY-F01-W01","name":"凉面 + 凉皮","price":8},{"id":"DY-F01-W01#009","stall_id":"DY-F01-W01","name":"炸酱凉面 / 凉皮","price":12},{"id":"DY-F01-W01#010","stall_id":"DY-F01-W01","name":"鸡丝凉面 / 凉皮","price":10},{"id":"DY-F01-W01#011","stall_id":"DY-F01-W01","name":"鸡杂凉面 / 凉皮","price":12},{"id":"DY-F01-W01#012","stall_id":"DY-F01-W01","name":"牛肉凉面 / 凉皮","price":15},{"id":"DY-F01-W01#013","stall_id":"DY-F01-W01","name":"素汤面 / 拌面 / 刀削 / 米粉","price":8},{"id":"DY-F01-W01#014","stall_id":"DY-F01-W01","name":"肉汤汤面 / 拌面 / 刀削 / 米粉","price":12},{"id":"DY-F01-W01#015","stall_id":"DY-F01-W01","name":"卤肉汤面 / 拌面 / 刀削 / 米粉","price":12},{"id":"DY-F01-W01#016","stall_id":"DY-F01-W01","name":"鸡杂汤面 / 拌面 / 刀削 / 米粉","price":12},{"id":"DY-F01-W01#017","stall_id":"DY-F01-W01","name":"牛肉汤面 / 拌面 / 刀削 / 米粉","price":15},{"id":"DY-F01-W01#018","stall_id":"DY-F01-W01","name":"万宁后安粉","price":10},{"id":"DY-F01-W01#019","stall_id":"DY-F01-W01","name":"方便面","price":10},{"id":"DY-F01-W01#020","stall_id":"DY-F01-W01","name":"伊面汤","price":10},{"id":"DY-F01-W01#021","stall_id":"DY-F01-W01","name":"海南粉","price":10},{"id":"DY-F01-W01#022","stall_id":"DY-F01-W01","name":"干腌海南粉","price":10},{"id":"DY-F01-W01#023","stall_id":"DY-F01-W01","name":"鸡蛋炒饭","price":9},{"id":"DY-F01-W01#024","stall_id":"DY-F01-W01","name":"老干妈炒饭","price":11},{"id":"DY-F01-W01#025","stall_id":"DY-F01-W01","name":"鸡蛋火腿炒饭","price":11},{"id":"DY-F01-W01#026","stall_id":"DY-F01-W01","name":"鸡蛋肉丝炒饭","price":12},{"id":"DY-F01-W01#027","stall_id":"DY-F01-W01","name":"肉丝酸豆角炒饭","price":12},{"id":"DY-F01-W01#028","stall_id":"DY-F01-W01","name":"煎蛋","price":2},{"id":"DY-F01-W01#029","stall_id":"DY-F01-W01","name":"卤蛋","price":2},{"id":"DY-F01-W01#030","stall_id":"DY-F01-W01","name":"热狗","price":2.5},{"id":"DY-F01-W01#031","stall_id":"DY-F01-W01","name":"加热面","price":2},{"id":"DY-F01-W01#032","stall_id":"DY-F01-W01","name":"加粉","price":2},{"id":"DY-F01-W01#033","stall_id":"DY-F01-W01","name":"荷包蛋","price":2},{"id":"DY-F01-W01#034","stall_id":"DY-F01-W01","name":"加凉皮","price":3},{"id":"DY-F01-W02#001","stall_id":"DY-F01-W02","name":"酥肉番茄鸡汤饭","price":14},{"id":"DY-F01-W02#002","stall_id":"DY-F01-W02","name":"酥肉酸菜鸡汤饭","price":14},{"id":"DY-F01-W02#003","stall_id":"DY-F01-W02","name":"贵州红酸汤鸡汤饭","price":15},{"id":"DY-F01-W02#004","stall_id":"DY-F01-W02","name":"金汤肥牛鸡汤饭","price":15},{"id":"DY-F01-W02#005","stall_id":"DY-F01-W02","name":"鹿茸菌鸡汤饭","price":16},{"id":"DY-F01-W02#006","stall_id":"DY-F01-W02","name":"姬松茸鸡汤饭","price":18},{"id":"DY-F01-W02#007","stall_id":"DY-F01-W02","name":"> 单加料：鸡丝 5 元、肥牛 5 元、酥肉 5 元、烧肉 5 元、鸡块 5 元、牛肉 7 元、煎蛋 2 元、荷包蛋","price":2},{"id":"DY-F01-W02#008","stall_id":"DY-F01-W02","name":"鲜烫青菜米线 / 面","price":10},{"id":"DY-F01-W02#009","stall_id":"DY-F01-W02","name":"鲜烫鸡丝米线 / 面","price":13},{"id":"DY-F01-W02#010","stall_id":"DY-F01-W02","name":"鲜烫肥牛米线 / 面","price":14},{"id":"DY-F01-W02#011","stall_id":"DY-F01-W02","name":"鲜烫牛肉米线 / 面","price":15},{"id":"DY-F01-W02#012","stall_id":"DY-F01-W02","name":"川味藤椒米线 / 面","price":12},{"id":"DY-F01-W02#013","stall_id":"DY-F01-W02","name":"红油香辣米线 / 面","price":12},{"id":"DY-F01-W02#014","stall_id":"DY-F01-W02","name":"浓汤番茄米线 / 面","price":13},{"id":"DY-F01-W02#015","stall_id":"DY-F01-W02","name":"酥肉酸菜米线 / 面","price":14},{"id":"DY-F01-W02#016","stall_id":"DY-F01-W02","name":"花甲肉酱米线 / 面","price":13},{"id":"DY-F01-W02#017","stall_id":"DY-F01-W02","name":"香菇鸡块米线 / 面","price":14},{"id":"DY-F01-W02#018","stall_id":"DY-F01-W02","name":"卤味烧肉米线 / 面","price":14},{"id":"DY-F01-W02#019","stall_id":"DY-F01-W02","name":"金汤肥牛米线 / 面","price":15},{"id":"DY-F01-W02#020","stall_id":"DY-F01-W02","name":"贵州红酸汤米线 / 面","price":15},{"id":"DY-F01-W02#021","stall_id":"DY-F01-W02","name":"泰式冬阴功米线 / 面","price":15},{"id":"DY-F01-W02#022","stall_id":"DY-F01-W02","name":"糟粕醋米线 / 面","price":13},{"id":"DY-F01-W02#023","stall_id":"DY-F01-W02","name":"海鲜糟粕醋米线 / 面","price":18},{"id":"DY-F01-W02#024","stall_id":"DY-F01-W02","name":"火鸡辣酱拌粉 / 拌面","price":9},{"id":"DY-F01-W02#025","stall_id":"DY-F01-W02","name":"香浓肉酱拌粉 / 拌面","price":13},{"id":"DY-F01-W02#026","stall_id":"DY-F01-W02","name":"香菇鸡块拌粉 / 拌面","price":13},{"id":"DY-F01-W02#027","stall_id":"DY-F01-W02","name":"卤味烧肉拌粉 / 拌面","price":15},{"id":"DY-F01-W02#028","stall_id":"DY-F01-W02","name":"竹荪菌鸡汤饭","price":16},{"id":"DY-F01-W02#029","stall_id":"DY-F01-W02","name":"鲜肉丸子鸡汤饭","price":15},{"id":"DY-F01-W02#030","stall_id":"DY-F01-W02","name":"鲜肉丸子米线","price":13},{"id":"DY-F01-W03#001","stall_id":"DY-F01-W03","name":"招牌脆皮鸭","price":14},{"id":"DY-F01-W03#002","stall_id":"DY-F01-W03","name":"脆皮五花肉","price":14},{"id":"DY-F01-W03#003","stall_id":"DY-F01-W03","name":"蜜汁叉烧饭","price":14},{"id":"DY-F01-W03#004","stall_id":"DY-F01-W03","name":"秘制猪肘饭","price":15},{"id":"DY-F01-W03#005","stall_id":"DY-F01-W03","name":"潮汕卤肉卷饭","price":9},{"id":"DY-F01-W03#006","stall_id":"DY-F01-W03","name":"可乐鸡饭","price":14},{"id":"DY-F01-W03#007","stall_id":"DY-F01-W03","name":"麻辣香肠饭","price":13},{"id":"DY-F01-W03#008","stall_id":"DY-F01-W03","name":"黑椒鸡扒饭","price":14},{"id":"DY-F01-W03#009","stall_id":"DY-F01-W03","name":"烤肉饭","price":13},{"id":"DY-F01-W03#010","stall_id":"DY-F01-W03","name":"盐焗鸡饭","price":15},{"id":"DY-F01-W03#011","stall_id":"DY-F01-W03","name":"红烧肉饭","price":14},{"id":"DY-F01-W03#012","stall_id":"DY-F01-W03","name":"半只鸡饭","price":15},{"id":"DY-F01-W03#013","stall_id":"DY-F01-W03","name":"肉卷拼任意","price":13},{"id":"DY-F01-W03#014","stall_id":"DY-F01-W03","name":"其他任意拼","price":15},{"id":"DY-F01-W03#015","stall_id":"DY-F01-W03","name":"猪肘拼任意","price":16},{"id":"DY-F01-W04#001","stall_id":"DY-F01-W04","name":"招牌鲜肉包","price":2.5},{"id":"DY-F01-W04#002","stall_id":"DY-F01-W04","name":"香菇青菜包","price":2},{"id":"DY-F01-W04#003","stall_id":"DY-F01-W04","name":"香甜奶黄包","price":2},{"id":"DY-F01-W04#004","stall_id":"DY-F01-W04","name":"叉烧包","price":3.5},{"id":"DY-F01-W04#005","stall_id":"DY-F01-W04","name":"牛舌饼","price":5.5},{"id":"DY-F01-W04#006","stall_id":"DY-F01-W04","name":"油条","price":3},{"id":"DY-F01-W04#007","stall_id":"DY-F01-W04","name":"八宝粥","price":3.5},{"id":"DY-F01-W04#008","stall_id":"DY-F01-W04","name":"鲜豆浆","price":2.5},{"id":"DY-F01-W04#009","stall_id":"DY-F01-W04","name":"梅干菜肉包","price":2.5},{"id":"DY-F01-W04#010","stall_id":"DY-F01-W04","name":"香辣粉丝包","price":2},{"id":"DY-F01-W04#011","stall_id":"DY-F01-W04","name":"玫瑰豆沙包","price":2},{"id":"DY-F01-W04#012","stall_id":"DY-F01-W04","name":"肉丁烧麦","price":2},{"id":"DY-F01-W04#013","stall_id":"DY-F01-W04","name":"鸡肉饼","price":5},{"id":"DY-F01-W04#014","stall_id":"DY-F01-W04","name":"红糖糕","price":3},{"id":"DY-F01-W04#015","stall_id":"DY-F01-W04","name":"黑米粥","price":3.5},{"id":"DY-F01-W04#016","stall_id":"DY-F01-W04","name":"豆奶","price":3},{"id":"DY-F01-W04#017","stall_id":"DY-F01-W04","name":"鲜虾仁肉包","price":3},{"id":"DY-F01-W04#018","stall_id":"DY-F01-W04","name":"酸菜豆角包","price":2},{"id":"DY-F01-W04#019","stall_id":"DY-F01-W04","name":"营养紫薯包","price":3.5},{"id":"DY-F01-W04#020","stall_id":"DY-F01-W04","name":"蒸饺","price":5},{"id":"DY-F01-W04#021","stall_id":"DY-F01-W04","name":"葱油饼","price":3},{"id":"DY-F01-W04#022","stall_id":"DY-F01-W04","name":"紫薯糕","price":3},{"id":"DY-F01-W04#023","stall_id":"DY-F01-W04","name":"小米粥","price":3.5},{"id":"DY-F01-W04#024","stall_id":"DY-F01-W04","name":"茶叶蛋","price":2},{"id":"DY-F01-W04#025","stall_id":"DY-F01-W04","name":"香菇鸡肉包","price":3},{"id":"DY-F01-W04#026","stall_id":"DY-F01-W04","name":"辣味酸菜包","price":2},{"id":"DY-F01-W04#027","stall_id":"DY-F01-W04","name":"流沙包","price":3.5},{"id":"DY-F01-W04#028","stall_id":"DY-F01-W04","name":"小笼包","price":6},{"id":"DY-F01-W04#029","stall_id":"DY-F01-W04","name":"韭菜盒子","price":4},{"id":"DY-F01-W04#030","stall_id":"DY-F01-W04","name":"斑斓糕","price":3},{"id":"DY-F01-W04#031","stall_id":"DY-F01-W04","name":"燕麦粥","price":3.5},{"id":"DY-F01-W04#032","stall_id":"DY-F01-W04","name":"玉米","price":5.5},{"id":"DY-F01-W04#033","stall_id":"DY-F01-W04","name":"牛肉包","price":3},{"id":"DY-F01-W04#034","stall_id":"DY-F01-W04","name":"麻辣豆腐包","price":2},{"id":"DY-F01-W04#035","stall_id":"DY-F01-W04","name":"香芋包","price":3.5},{"id":"DY-F01-W04#036","stall_id":"DY-F01-W04","name":"糯米鸡","price":5},{"id":"DY-F01-W04#037","stall_id":"DY-F01-W04","name":"大麻球","price":3},{"id":"DY-F01-W04#038","stall_id":"DY-F01-W04","name":"黑米糕","price":3},{"id":"DY-F01-W04#039","stall_id":"DY-F01-W04","name":"银耳羹","price":3.5},{"id":"DY-F01-W04#040","stall_id":"DY-F01-W04","name":"白馒头/红糖馒头","price":2},{"id":"DY-F01-W04#041","stall_id":"DY-F01-W04","name":"胡辣汤","price":5},{"id":"DY-F01-W04#042","stall_id":"DY-F01-W04","name":"鸡肉包","price":3},{"id":"DY-F01-W04#043","stall_id":"DY-F01-W04","name":"小炒肉包","price":2.5},{"id":"DY-F01-W04#044","stall_id":"DY-F01-W04","name":"冰豆浆","price":2.5},{"id":"DY-F01-W05#001","stall_id":"DY-F01-W05","name":"传统牛肉面","price":15},{"id":"DY-F01-W05#002","stall_id":"DY-F01-W05","name":"酸菜牛肉面","price":16},{"id":"DY-F01-W05#003","stall_id":"DY-F01-W05","name":"兰州凉面","price":15},{"id":"DY-F01-W05#004","stall_id":"DY-F01-W05","name":"炸酱面","price":15},{"id":"DY-F01-W05#005","stall_id":"DY-F01-W05","name":"秘制拌面","price":15},{"id":"DY-F01-W05#006","stall_id":"DY-F01-W05","name":"油泼面","price":13},{"id":"DY-F01-W05#007","stall_id":"DY-F01-W05","name":"酸汤牛肉水饺","price":16},{"id":"DY-F01-W05#008","stall_id":"DY-F01-W05","name":"牛肉干饺","price":16},{"id":"DY-F01-W05#009","stall_id":"DY-F01-W05","name":"炒拉条","price":20},{"id":"DY-F01-W05#010","stall_id":"DY-F01-W05","name":"酸辣鸡杂盖面/盖饭","price":18},{"id":"DY-F01-W05#011","stall_id":"DY-F01-W05","name":"爆炒牛肉盖面/盖饭","price":20},{"id":"DY-F01-W05#012","stall_id":"DY-F01-W05","name":"葱爆羊肉盖面/盖饭","price":20},{"id":"DY-F01-W05#013","stall_id":"DY-F01-W05","name":"孜然羊肉盖面/盖饭","price":20},{"id":"DY-F01-W05#014","stall_id":"DY-F01-W05","name":"大盘鸡盖面/盖饭","price":18},{"id":"DY-F01-W05#015","stall_id":"DY-F01-W05","name":"番茄鸡蛋盖面/盖饭","price":15},{"id":"DY-F01-W05#016","stall_id":"DY-F01-W05","name":"回锅肉盖面/盖饭","price":18},{"id":"DY-F01-W05#017","stall_id":"DY-F01-W05","name":"青椒肉丝盖面/盖饭","price":16},{"id":"DY-F01-W05#018","stall_id":"DY-F01-W05","name":"鱼香肉丝盖面/盖饭","price":16},{"id":"DY-F01-W05#019","stall_id":"DY-F01-W05","name":"鱼香茄子盖面/盖饭","price":15},{"id":"DY-F01-W05#020","stall_id":"DY-F01-W05","name":"酸辣土豆丝盖面/盖饭","price":13},{"id":"DY-F01-W05#021","stall_id":"DY-F01-W05","name":"鸡蛋2元/个  牛肉","price":10},{"id":"DY-F01-E02#001","stall_id":"DY-F01-E02","name":"万春卤肉红油凉拌套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#002","stall_id":"DY-F01-E02","name":"万春卤肉卤香原味套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#003","stall_id":"DY-F01-E02","name":"上海葱油捞鸡套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#004","stall_id":"DY-F01-E02","name":"荣昌卤鹅套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#005","stall_id":"DY-F01-E02","name":"白切农家黑猪肉套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#006","stall_id":"DY-F01-E02","name":"红油凉拌素菜套饭","price":9.8},{"id":"DY-F01-E02#007","stall_id":"DY-F01-E02","name":"万春卤鸡套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#008","stall_id":"DY-F01-E02","name":"凉拌麻辣鸡套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#009","stall_id":"DY-F01-E02","name":"万春卤排骨套饭 20 元 加大份","price":25},{"id":"DY-F01-E02#010","stall_id":"DY-F01-E02","name":"盐焗跑山鸡套饭 15 元 加大份","price":17},{"id":"DY-F01-E02#011","stall_id":"DY-F01-E02","name":"打包加收","price":1.5},{"id":"DY-F01-E02#012","stall_id":"DY-F01-E02","name":"不要套餐单点肉类减","price":3},{"id":"DY-F01-N01#001","stall_id":"DY-F01-N01","name":"凉面","price":8},{"id":"DY-F01-N01#002","stall_id":"DY-F01-N01","name":"重庆小面 / 粉","price":9},{"id":"DY-F01-N01#003","stall_id":"DY-F01-N01","name":"刀削小面 / 素","price":9},{"id":"DY-F01-N01#004","stall_id":"DY-F01-N01","name":"酸辣粉 / 素","price":9},{"id":"DY-F01-N01#005","stall_id":"DY-F01-N01","name":"拉面 / 素","price":9},{"id":"DY-F01-N01#006","stall_id":"DY-F01-N01","name":"西红柿鸡蛋面 / 粉","price":11},{"id":"DY-F01-N01#007","stall_id":"DY-F01-N01","name":"老麻抄手","price":11},{"id":"DY-F01-N01#008","stall_id":"DY-F01-N01","name":"炸酱面 / 粉","price":12},{"id":"DY-F01-N01#009","stall_id":"DY-F01-N01","name":"榨菜肉丝面 / 粉","price":12},{"id":"DY-F01-N01#010","stall_id":"DY-F01-N01","name":"酸菜肉丝面 / 粉","price":12},{"id":"DY-F01-N01#011","stall_id":"DY-F01-N01","name":"泡椒肉丝面 / 粉","price":12},{"id":"DY-F01-N01#012","stall_id":"DY-F01-N01","name":"泡椒鸡杂面 / 粉","price":12},{"id":"DY-F01-N01#013","stall_id":"DY-F01-N01","name":"豌杂面 / 粉","price":13},{"id":"DY-F01-N01#014","stall_id":"DY-F01-N01","name":"红烧牛肉面 / 粉","price":15},{"id":"DY-F01-N01#015","stall_id":"DY-F01-N01","name":"红烧肥肠面 / 粉","price":15},{"id":"DY-F01-N01#016","stall_id":"DY-F01-N01","name":"加煎蛋","price":2},{"id":"DY-F01-N01#017","stall_id":"DY-F01-N01","name":"加豌豆","price":2},{"id":"DY-F01-N01#018","stall_id":"DY-F01-N01","name":"加肉丝","price":4},{"id":"DY-F01-N01#019","stall_id":"DY-F01-N01","name":"加鸡杂","price":4},{"id":"DY-F01-N01#020","stall_id":"DY-F01-N01","name":"加炸酱","price":4},{"id":"DY-F01-N01#021","stall_id":"DY-F01-N01","name":"加牛肉","price":6},{"id":"DY-F01-N01#022","stall_id":"DY-F01-N01","name":"加肥肠","price":6},{"id":"DY-F01-N02#001","stall_id":"DY-F01-N02","name":"葡萄冰椰奶","price":9.9},{"id":"DY-F01-N02#002","stall_id":"DY-F01-N02","name":"茉莉鲜奶茶","price":10},{"id":"DY-F01-N02#003","stall_id":"DY-F01-N02","name":"茉莉奶绿","price":7},{"id":"DY-F01-N02#004","stall_id":"DY-F01-N02","name":"薄荷奶绿","price":8},{"id":"DY-F01-N02#005","stall_id":"DY-F01-N02","name":"招牌奶茶","price":7},{"id":"DY-F01-N02#006","stall_id":"DY-F01-N02","name":"乌龙烤奶","price":8},{"id":"DY-F01-N02#007","stall_id":"DY-F01-N02","name":"波霸珍珠奶茶","price":8},{"id":"DY-F01-N02#008","stall_id":"DY-F01-N02","name":"椰果奶茶","price":8},{"id":"DY-F01-N02#009","stall_id":"DY-F01-N02","name":"红豆奶茶","price":8},{"id":"DY-F01-N02#010","stall_id":"DY-F01-N02","name":"奶茶烧仙草","price":9},{"id":"DY-F01-N02#011","stall_id":"DY-F01-N02","name":"芋圆奶茶","price":9},{"id":"DY-F01-N02#012","stall_id":"DY-F01-N02","name":"芋圆奶绿","price":9},{"id":"DY-F01-N02#013","stall_id":"DY-F01-N02","name":"香醇可可","price":9},{"id":"DY-F01-N02#014","stall_id":"DY-F01-N02","name":"老盐柠檬","price":8},{"id":"DY-F01-N02#015","stall_id":"DY-F01-N02","name":"老盐百香果","price":9},{"id":"DY-F01-N02#016","stall_id":"DY-F01-N02","name":"招牌水果茶 (霸王桶)","price":13.8},{"id":"DY-F01-N02#017","stall_id":"DY-F01-N02","name":"泰椰芒芒","price":12},{"id":"DY-F01-N02#018","stall_id":"DY-F01-N02","name":"翡翠青提","price":9},{"id":"DY-F01-N02#019","stall_id":"DY-F01-N02","name":"生椰草莓","price":13},{"id":"DY-F01-N02#020","stall_id":"DY-F01-N02","name":"杨枝甘露","price":13},{"id":"DY-F01-N02#021","stall_id":"DY-F01-N02","name":"青柠凤梨","price":10},{"id":"DY-F01-N02#022","stall_id":"DY-F01-N02","name":"西瓜椰椰","price":10},{"id":"DY-F01-N02#023","stall_id":"DY-F01-N02","name":"霸气鲜橙","price":8},{"id":"DY-F01-N02#024","stall_id":"DY-F01-N02","name":"鲜百香双响炮","price":9},{"id":"DY-F01-N02#025","stall_id":"DY-F01-N02","name":"香柠芭乐","price":10},{"id":"DY-F01-N02#026","stall_id":"DY-F01-N02","name":"香柠百香果","price":9},{"id":"DY-F01-N02#027","stall_id":"DY-F01-N02","name":"手打香柠茉绿","price":8},{"id":"DY-F01-N02#028","stall_id":"DY-F01-N02","name":"柠檬红茶","price":7},{"id":"DY-F01-N02#029","stall_id":"DY-F01-N02","name":"柠檬绿茶","price":7},{"id":"DY-F01-N02#030","stall_id":"DY-F01-N02","name":"鲜桔柠檬","price":5},{"id":"DY-F01-N02#031","stall_id":"DY-F01-N02","name":"西瓜汁","price":8},{"id":"DY-F01-N02#032","stall_id":"DY-F01-N02","name":"芭乐益菌多","price":12},{"id":"DY-F01-N02#033","stall_id":"DY-F01-N02","name":"芒果益菌多","price":11},{"id":"DY-F01-N02#034","stall_id":"DY-F01-N02","name":"柠檬椰果益菌多","price":10},{"id":"DY-F01-N02#035","stall_id":"DY-F01-N02","name":"金香茉绿","price":5},{"id":"DY-F01-N02#036","stall_id":"DY-F01-N02","name":"高香红茶","price":5},{"id":"DY-F01-N02#037","stall_id":"DY-F01-N02","name":"清凉菊花","price":5},{"id":"DY-F01-N02#038","stall_id":"DY-F01-N02","name":"酸梅汤","price":5},{"id":"DY-F01-N02#039","stall_id":"DY-F01-N02","name":"四季春茶","price":6},{"id":"DY-F01-N02#040","stall_id":"DY-F01-N02","name":"桂花乌龙","price":6},{"id":"DY-F01-N02#041","stall_id":"DY-F01-N02","name":"珍珠 / 椰果 / 仙草 / 脆啵啵","price":1},{"id":"DY-F01-N02#042","stall_id":"DY-F01-N02","name":"布丁 / 红豆","price":1},{"id":"DY-F01-N02#043","stall_id":"DY-F01-N02","name":"芋圆","price":2},{"id":"DY-F01-N03#001","stall_id":"DY-F01-N03","name":"山珍时蔬","price":10},{"id":"DY-F01-N03#002","stall_id":"DY-F01-N03","name":"低卡鸡胸肉","price":4},{"id":"DY-F01-N03#003","stall_id":"DY-F01-N03","name":"轻膳手撕鸡腿","price":5},{"id":"DY-F01-N03#004","stall_id":"DY-F01-N03","name":"跳跳大虾","price":8},{"id":"DY-F01-N03#005","stall_id":"DY-F01-N03","name":"鲜嫩猪肉片","price":6},{"id":"DY-F01-N03#006","stall_id":"DY-F01-N03","name":"鲜嫩大刀牛肉","price":7},{"id":"DY-F01-N03#007","stall_id":"DY-F01-N03","name":"牛肉拼大虾","price":8},{"id":"DY-F01-N03#008","stall_id":"DY-F01-N03","name":"牛肉拼鸡腿","price":7},{"id":"DY-F01-N03#009","stall_id":"DY-F01-N03","name":"牛肉拼鸡胸","price":6},{"id":"DY-F01-N06#001","stall_id":"DY-F01-N06","name":"荤菜价格6元7元","price":8},{"id":"DY-F01-N06#002","stall_id":"DY-F01-N06","name":"素菜统一","price":4},{"id":"DY-F01-S01#001","stall_id":"DY-F01-S01","name":"酱香饼","price":15},{"id":"DY-F01-S01#002","stall_id":"DY-F01-S01","name":"葱花鸡蛋饼","price":15},{"id":"DY-F01-S01#003","stall_id":"DY-F01-S01","name":"青椒鸡蛋饼","price":5},{"id":"DY-F01-S01#004","stall_id":"DY-F01-S01","name":"土豆丝饼","price":4},{"id":"DY-F01-S01#005","stall_id":"DY-F01-S01","name":"韭菜饼","price":3},{"id":"DY-F01-S01#006","stall_id":"DY-F01-S01","name":"酸菜饼","price":3},{"id":"DY-F01-S01#007","stall_id":"DY-F01-S01","name":"手抓饼","price":8},{"id":"DY-F01-S01#008","stall_id":"DY-F01-S01","name":"汉堡","price":6},{"id":"DY-F01-S01#009","stall_id":"DY-F01-S01","name":"香酥饼","price":4},{"id":"DY-F01-S01#010","stall_id":"DY-F01-S01","name":"香脆大油条","price":3},{"id":"DY-F01-S01#011","stall_id":"DY-F01-S01","name":"芝麻球","price":2},{"id":"DY-F01-S01#012","stall_id":"DY-F01-S01","name":"油球","price":2},{"id":"DY-F01-S01#013","stall_id":"DY-F01-S01","name":"烧麦","price":2},{"id":"DY-F01-S01#014","stall_id":"DY-F01-S01","name":"五香蛋","price":2},{"id":"DY-F01-S01#015","stall_id":"DY-F01-S01","name":"白米粥","price":2},{"id":"DY-F01-S01#016","stall_id":"DY-F01-S01","name":"现磨豆浆","price":2.5},{"id":"DY-F01-S01#017","stall_id":"DY-F01-S01","name":"小米粥","price":5},{"id":"DY-F01-S01#018","stall_id":"DY-F01-S01","name":"八宝粥","price":5},{"id":"DY-F01-S01#019","stall_id":"DY-F01-S01","name":"皮蛋瘦肉粥","price":5},{"id":"DY-F01-S01#020","stall_id":"DY-F01-S01","name":"梅干菜饼","price":5},{"id":"DY-F01-S01#021","stall_id":"DY-F01-S01","name":"南瓜饼","price":2},{"id":"DY-F01-S01#022","stall_id":"DY-F01-S01","name":"奶黄包","price":2},{"id":"DY-F01-S01#023","stall_id":"DY-F01-S01","name":"青菜包","price":2},{"id":"DY-F01-S01#024","stall_id":"DY-F01-S01","name":"流沙包","price":2.5},{"id":"DY-F01-S01#025","stall_id":"DY-F01-S01","name":"鲜肉包","price":2.5},{"id":"DY-F01-S01#026","stall_id":"DY-F01-S01","name":"菜煎包","price":3},{"id":"DY-F01-S01#027","stall_id":"DY-F01-S01","name":"海南叉烧大包","price":3.5},{"id":"DY-F01-S01#028","stall_id":"DY-F01-S01","name":"肉煎包","price":4},{"id":"DY-F01-S01#029","stall_id":"DY-F01-S01","name":"花卷","price":2},{"id":"DY-F01-S01#030","stall_id":"DY-F01-S01","name":"水煮蛋","price":2},{"id":"DY-F01-S01#031","stall_id":"DY-F01-S01","name":"白馒头","price":2},{"id":"DY-F01-S01#032","stall_id":"DY-F01-S01","name":"蛋挞","price":3},{"id":"DY-F01-S01#033","stall_id":"DY-F01-S01","name":"糯米鸡","price":4},{"id":"DY-F01-S01#034","stall_id":"DY-F01-S01","name":"蒸饺","price":6},{"id":"DY-F01-S01#035","stall_id":"DY-F01-S01","name":"手工灌汤包","price":7},{"id":"DY-F01-S01#036","stall_id":"DY-F01-S01","name":"手工南京小笼包","price":7},{"id":"DY-F01-S01#037","stall_id":"DY-F01-S01","name":"荠菜馄饨（小份）","price":10},{"id":"DY-F01-S01#038","stall_id":"DY-F01-S01","name":"荠菜馄饨（大份）","price":15},{"id":"DY-F01-S01#039","stall_id":"DY-F01-S01","name":"鲜肉馄饨（小份）","price":10},{"id":"DY-F01-S01#040","stall_id":"DY-F01-S01","name":"鲜肉馄饨（大份）","price":15},{"id":"DY-F01-S01#041","stall_id":"DY-F01-S01","name":"馄饨面汤（小份）","price":10},{"id":"DY-F01-S01#042","stall_id":"DY-F01-S01","name":"馄饨面汤（大份）","price":15},{"id":"DY-F01-S02#001","stall_id":"DY-F01-S02","name":"大碗麻辣烫","price":15},{"id":"DY-F01-S03#001","stall_id":"DY-F01-S03","name":"老坛辣椒肉","price":14},{"id":"DY-F01-S03#002","stall_id":"DY-F01-S03","name":"椒麻小炒鸡","price":14},{"id":"DY-F01-S03#003","stall_id":"DY-F01-S03","name":"农家一碗香","price":15},{"id":"DY-F01-S03#004","stall_id":"DY-F01-S03","name":"地三鲜","price":15},{"id":"DY-F01-S03#005","stall_id":"DY-F01-S03","name":"油焖土豆鸡","price":15},{"id":"DY-F01-S03#006","stall_id":"DY-F01-S03","name":"包菜炒粉丝","price":11},{"id":"DY-F01-S03#007","stall_id":"DY-F01-S03","name":"藤椒肉丝","price":13},{"id":"DY-F01-S03#008","stall_id":"DY-F01-S03","name":"黑椒煎肉","price":15},{"id":"DY-F01-S03#009","stall_id":"DY-F01-S03","name":"鱼香茄子","price":13},{"id":"DY-F01-S03#010","stall_id":"DY-F01-S03","name":"孜然炒肉","price":13},{"id":"DY-F01-S03#011","stall_id":"DY-F01-S03","name":"一荤一素","price":12},{"id":"DY-F01-S03#012","stall_id":"DY-F01-S03","name":"两荤","price":13},{"id":"DY-F01-S03#013","stall_id":"DY-F01-S03","name":"两荤一素","price":15},{"id":"DY-F01-S06#001","stall_id":"DY-F01-S06","name":"水蒸蛋","price":3},{"id":"DY-F01-S06#002","stall_id":"DY-F01-S06","name":"豆芽韭菜","price":3},{"id":"DY-F01-S06#003","stall_id":"DY-F01-S06","name":"手撕包菜","price":3},{"id":"DY-F01-S06#004","stall_id":"DY-F01-S06","name":"酸辣土豆丝","price":3},{"id":"DY-F01-S06#005","stall_id":"DY-F01-S06","name":"红烧冬瓜","price":4},{"id":"DY-F01-S06#006","stall_id":"DY-F01-S06","name":"麻婆豆腐","price":4},{"id":"DY-F01-S06#007","stall_id":"DY-F01-S06","name":"剁椒黄芽白","price":4},{"id":"DY-F01-S06#008","stall_id":"DY-F01-S06","name":"西红柿炒蛋","price":4},{"id":"DY-F01-S06#009","stall_id":"DY-F01-S06","name":"香干炒肉","price":5},{"id":"DY-F01-S06#010","stall_id":"DY-F01-S06","name":"蒸香芋丝","price":5},{"id":"DY-F01-S06#011","stall_id":"DY-F01-S06","name":"咸鱼茄子","price":5},{"id":"DY-F01-S06#012","stall_id":"DY-F01-S06","name":"葱花煎蛋","price":5},{"id":"DY-F01-S06#013","stall_id":"DY-F01-S06","name":"孜然花菜","price":5},{"id":"DY-F01-S06#014","stall_id":"DY-F01-S06","name":"酸辣鸡胗","price":6},{"id":"DY-F01-S06#015","stall_id":"DY-F01-S06","name":"农家小炒肉","price":7},{"id":"DY-F01-S06#016","stall_id":"DY-F01-S06","name":"小炒鸡肉","price":7},{"id":"DY-F01-S06#017","stall_id":"DY-F01-S06","name":"口味鸭","price":7},{"id":"DY-F01-S06#018","stall_id":"DY-F01-S06","name":"剁椒鱼","price":7},{"id":"DY-F01-S06#019","stall_id":"DY-F01-S06","name":"回锅肉","price":8},{"id":"DY-F01-S06#020","stall_id":"DY-F01-S06","name":"梅菜扣肉","price":8},{"id":"DY-F01-S06#021","stall_id":"DY-F01-S06","name":"香辣基围虾","price":8},{"id":"DY-F01-S08#001","stall_id":"DY-F01-S08","name":"经典卷凉皮","price":10},{"id":"DY-F01-S08#002","stall_id":"DY-F01-S08","name":"辣条卷凉皮","price":12},{"id":"DY-F01-S08#003","stall_id":"DY-F01-S08","name":"香肠卷凉皮","price":12},{"id":"DY-F02-W02#001","stall_id":"DY-F02-W02","name":"鲜切牛肉粿汤","price":13},{"id":"DY-F02-W02#002","stall_id":"DY-F02-W02","name":"鲜切牛肉粉汤","price":13},{"id":"DY-F02-W02#003","stall_id":"DY-F02-W02","name":"鲜切牛肉面汤","price":13},{"id":"DY-F02-W02#004","stall_id":"DY-F02-W02","name":"鲜牛肉丸粿汤","price":13},{"id":"DY-F02-W02#005","stall_id":"DY-F02-W02","name":"鲜牛肉丸粉汤","price":13},{"id":"DY-F02-W02#006","stall_id":"DY-F02-W02","name":"鲜牛肉丸面汤","price":13},{"id":"DY-F02-W02#007","stall_id":"DY-F02-W02","name":"沙茶牛腩粉汤","price":13},{"id":"DY-F02-W02#008","stall_id":"DY-F02-W02","name":"沙茶牛腩面汤","price":13},{"id":"DY-F02-W02#009","stall_id":"DY-F02-W02","name":"红烧牛杂粿汤","price":13},{"id":"DY-F02-W02#010","stall_id":"DY-F02-W02","name":"红烧牛杂粉汤","price":13},{"id":"DY-F02-W02#011","stall_id":"DY-F02-W02","name":"红烧牛杂面汤","price":13},{"id":"DY-F02-W02#012","stall_id":"DY-F02-W02","name":"糟粕醋牛肉粉汤","price":18},{"id":"DY-F02-W02#013","stall_id":"DY-F02-W02","name":"牛肉牛丸汤粉","price":18},{"id":"DY-F02-E04#001","stall_id":"DY-F02-E04","name":"龙骨鸡块","price":17.9},{"id":"DY-F02-E04#002","stall_id":"DY-F02-E04","name":"焦香鸡脆肉","price":19.9},{"id":"DY-F02-E04#003","stall_id":"DY-F02-E04","name":"香辣鸡拐","price":17.9},{"id":"DY-F02-E04#004","stall_id":"DY-F02-E04","name":"弹牙鸡胗","price":19.9},{"id":"DY-F02-E04#005","stall_id":"DY-F02-E04","name":"藤椒翅尖","price":17.9},{"id":"DY-F02-E04#006","stall_id":"DY-F02-E04","name":"香嫩大里脊","price":15.9},{"id":"DY-F02-E04#007","stall_id":"DY-F02-E04","name":"裹粉杏鲍菇","price":15.9},{"id":"DY-F02-E04#008","stall_id":"DY-F02-E04","name":"香脆薯条","price":12.9},{"id":"DY-F02-E04#009","stall_id":"DY-F02-E04","name":"空气年糕","price":6.8},{"id":"DY-F02-E04#010","stall_id":"DY-F02-E04","name":"脆骨肠","price":3},{"id":"DY-F02-E04#011","stall_id":"DY-F02-E04","name":"生炸大鸡腿","price":6.8},{"id":"DY-F02-E04#012","stall_id":"DY-F02-E04","name":"> 手写备注：鸡架 400g","price":20.5},{"id":"DY-F02-S03#001","stall_id":"DY-F02-S03","name":"红烧肉","price":10},{"id":"DY-F02-S03#002","stall_id":"DY-F02-S03","name":"锅包肉","price":8},{"id":"DY-F02-S03#003","stall_id":"DY-F02-S03","name":"土豆炖牛腩","price":10},{"id":"DY-F02-S03#004","stall_id":"DY-F02-S03","name":"爆炒猪肝","price":7},{"id":"DY-F02-S03#005","stall_id":"DY-F02-S03","name":"花生炖猪脚","price":8},{"id":"DY-F02-S03#006","stall_id":"DY-F02-S03","name":"手工猪肉丸","price":6},{"id":"DY-F02-S03#007","stall_id":"DY-F02-S03","name":"卤鸭","price":6},{"id":"DY-F02-S03#008","stall_id":"DY-F02-S03","name":"奥尔良炸鸡排","price":8},{"id":"DY-F02-S03#009","stall_id":"DY-F02-S03","name":"广式烧鸭","price":7},{"id":"DY-F02-S03#010","stall_id":"DY-F02-S03","name":"脆皮鸡","price":8},{"id":"DY-F02-S03#011","stall_id":"DY-F02-S03","name":"卤鸡腿","price":5},{"id":"DY-F02-S03#012","stall_id":"DY-F02-S03","name":"香菇鸡","price":7},{"id":"DY-F02-S03#013","stall_id":"DY-F02-S03","name":"香辣大鸭腿","price":8},{"id":"DY-F02-S03#014","stall_id":"DY-F02-S03","name":"卤味手撕鸡","price":7},{"id":"DY-F02-S03#015","stall_id":"DY-F02-S03","name":"香辣鸡翅根(2个)","price":7},{"id":"DY-F02-S03#016","stall_id":"DY-F02-S03","name":"梅菜扣肉","price":9},{"id":"DY-F02-S03#017","stall_id":"DY-F02-S03","name":"酸菜炒小肠","price":7},{"id":"DY-F02-S03#018","stall_id":"DY-F02-S03","name":"尖椒大肠","price":7},{"id":"DY-F02-S03#019","stall_id":"DY-F02-S03","name":"狼牙土豆","price":4},{"id":"DY-F02-S03#020","stall_id":"DY-F02-S03","name":"红烧肉豆泡","price":5},{"id":"DY-F02-S03#021","stall_id":"DY-F02-S03","name":"莴笋炒肉","price":5},{"id":"DY-F02-S03#022","stall_id":"DY-F02-S03","name":"韭菜炒蛋","price":5},{"id":"DY-F02-S03#023","stall_id":"DY-F02-S03","name":"苦瓜炒蛋","price":5},{"id":"DY-F02-S03#024","stall_id":"DY-F02-S03","name":"西红柿炒蛋","price":4},{"id":"DY-F02-S03#025","stall_id":"DY-F02-S03","name":"茄子炒豆角","price":4},{"id":"DY-F02-S03#026","stall_id":"DY-F02-S03","name":"西兰花炒火腿","price":5},{"id":"DY-F02-S03#027","stall_id":"DY-F02-S03","name":"蒜苔炒肉","price":6},{"id":"DY-F02-S03#028","stall_id":"DY-F02-S03","name":"韭菜鸭血","price":5},{"id":"DY-F02-S03#029","stall_id":"DY-F02-S03","name":"杏鲍菇炒肉片","price":5},{"id":"DY-F02-S03#030","stall_id":"DY-F02-S03","name":"肉沫日本豆腐","price":5},{"id":"DY-F02-S03#031","stall_id":"DY-F02-S03","name":"鱼香肉丝","price":5},{"id":"DY-F02-S03#032","stall_id":"DY-F02-S03","name":"肉沫豆腐","price":4},{"id":"DY-F02-S03#033","stall_id":"DY-F02-S03","name":"培根蒸金针菇","price":4},{"id":"DY-F02-S03#034","stall_id":"DY-F02-S03","name":"娃娃菜卷肉","price":5},{"id":"DY-F02-S03#035","stall_id":"DY-F02-S03","name":"干锅土豆片","price":5},{"id":"DY-F02-S03#036","stall_id":"DY-F02-S03","name":"玉米粒炒香肠","price":4},{"id":"DY-F02-S03#037","stall_id":"DY-F02-S03","name":"地三鲜","price":5},{"id":"DY-F02-S03#038","stall_id":"DY-F02-S03","name":"尖椒干豆皮","price":4},{"id":"DY-F02-S03#039","stall_id":"DY-F02-S03","name":"青瓜炒蛋","price":4},{"id":"DY-F02-S03#040","stall_id":"DY-F02-S03","name":"蚝油生菜","price":4},{"id":"DY-F02-S03#041","stall_id":"DY-F02-S03","name":"包菜粉丝","price":2},{"id":"DY-F02-S03#042","stall_id":"DY-F02-S03","name":"炒时蔬","price":3},{"id":"DY-F02-S03#043","stall_id":"DY-F02-S03","name":"炒土豆丝","price":3},{"id":"DY-F02-S03#044","stall_id":"DY-F02-S03","name":"炒豆芽","price":2},{"id":"DY-F02-S03#045","stall_id":"DY-F02-S03","name":"凉拌猪耳丝","price":6},{"id":"DY-F02-S03#046","stall_id":"DY-F02-S03","name":"凉拌猪心","price":6},{"id":"DY-F02-S03#047","stall_id":"DY-F02-S03","name":"凉拌皮蛋","price":4},{"id":"DY-F02-S03#048","stall_id":"DY-F02-S03","name":"凉拌豆皮","price":3},{"id":"DY-F02-S03#049","stall_id":"DY-F02-S03","name":"凉拌海带丝","price":3},{"id":"DY-F02-S03#050","stall_id":"DY-F02-S03","name":"凉拌木耳","price":3},{"id":"DY-F02-S03#051","stall_id":"DY-F02-S03","name":"两素","price":8},{"id":"DY-F02-S03#052","stall_id":"DY-F02-S03","name":"一荤一素","price":11},{"id":"DY-F02-S03#053","stall_id":"DY-F02-S03","name":"一荤二素","price":14},{"id":"DY-F02-S03#054","stall_id":"DY-F02-S03","name":"两荤","price":15},{"id":"DY-F02-S03#055","stall_id":"DY-F02-S03","name":"两荤一素","price":16},{"id":"DY-F02-S03#056","stall_id":"DY-F02-S03","name":"两荤两素","price":18},{"id":"DY-F02-S05#001","stall_id":"DY-F02-S05","name":"瘦肉青菜粉/面","price":8},{"id":"DY-F02-S05#002","stall_id":"DY-F02-S05","name":"瘦肉猪杂粉/面10元  腌面","price":10},{"id":"DY-F03-W02#001","stall_id":"DY-F03-W02","name":"鸡块三汁焖锅","price":12},{"id":"DY-F03-W02#002","stall_id":"DY-F03-W02","name":"黑椒肉粒焖锅","price":13},{"id":"DY-F03-W02#003","stall_id":"DY-F03-W02","name":"小酥肉焖锅","price":14},{"id":"DY-F03-W02#004","stall_id":"DY-F03-W02","name":"排骨三汁焖锅","price":15},{"id":"DY-F03-W02#005","stall_id":"DY-F03-W02","name":"鲜虾三汁焖锅","price":16},{"id":"DY-F03-W02#006","stall_id":"DY-F03-W02","name":"肥牛三汁焖锅","price":17},{"id":"DY-F03-W02#007","stall_id":"DY-F03-W02","name":"小酥肉","price":5},{"id":"DY-F03-W02#008","stall_id":"DY-F03-W02","name":"鸡块","price":5},{"id":"DY-F03-W02#009","stall_id":"DY-F03-W02","name":"黑椒肉粒","price":5},{"id":"DY-F03-W02#010","stall_id":"DY-F03-W02","name":"排骨","price":7},{"id":"DY-F03-W02#011","stall_id":"DY-F03-W02","name":"肥牛","price":7},{"id":"DY-F03-W02#012","stall_id":"DY-F03-W02","name":"煎货","price":2},{"id":"DY-F03-W02#013","stall_id":"DY-F03-W02","name":"千叶豆腐","price":3},{"id":"DY-F03-W02#014","stall_id":"DY-F03-W02","name":"鱼豆腐","price":3},{"id":"DY-F03-W02#015","stall_id":"DY-F03-W02","name":"蟹排","price":3},{"id":"DY-F03-W02#016","stall_id":"DY-F03-W02","name":"土豆","price":3},{"id":"DY-F03-W02#017","stall_id":"DY-F03-W02","name":"藕片","price":3},{"id":"DY-F03-W02#018","stall_id":"DY-F03-W02","name":"洋葱","price":2},{"id":"DY-F03-W02#019","stall_id":"DY-F03-W02","name":"胡萝卜","price":2},{"id":"DY-F03-W02#020","stall_id":"DY-F03-W02","name":"包菜","price":2},{"id":"DY-F03-W03#001","stall_id":"DY-F03-W03","name":"脆皮鸡腿套餐","price":12},{"id":"DY-F03-W03#002","stall_id":"DY-F03-W03","name":"脆皮烧鸭套餐","price":12},{"id":"DY-F03-W03#003","stall_id":"DY-F03-W03","name":"炭烧酱鸭套餐","price":13},{"id":"DY-F03-W03#004","stall_id":"DY-F03-W03","name":"白切鸡套餐","price":13},{"id":"DY-F03-W03#005","stall_id":"DY-F03-W03","name":"吊烧鸡套餐","price":15},{"id":"DY-F03-W03#006","stall_id":"DY-F03-W03","name":"隆江猪脚套餐","price":15},{"id":"DY-F03-W03#007","stall_id":"DY-F03-W03","name":"招牌叉烧套餐","price":16},{"id":"DY-F03-W03#008","stall_id":"DY-F03-W03","name":"脆皮五花套餐","price":16},{"id":"DY-F03-W03#009","stall_id":"DY-F03-W03","name":"红油猪耳套餐","price":18},{"id":"DY-F03-W03#010","stall_id":"DY-F03-W03","name":"香辣猪舌套餐","price":18},{"id":"DY-F03-W03#011","stall_id":"DY-F03-W03","name":"土豆牛腩套餐","price":18},{"id":"DY-F03-W03#012","stall_id":"DY-F03-W03","name":"酸菜肥肠套餐","price":18},{"id":"DY-F03-W03#013","stall_id":"DY-F03-W03","name":"普通一荤两素套餐","price":12},{"id":"DY-F03-W03#014","stall_id":"DY-F03-W03","name":"精品一荤两素套餐","price":13},{"id":"DY-F03-W03#015","stall_id":"DY-F03-W03","name":"普通两荤一素套餐","price":15},{"id":"DY-F03-W03#016","stall_id":"DY-F03-W03","name":"精品两荤一素套餐","price":16},{"id":"DY-F03-W03#017","stall_id":"DY-F03-W03","name":"普通两荤两素套餐","price":16},{"id":"DY-F03-W03#018","stall_id":"DY-F03-W03","name":"精品两荤两素套餐","price":18},{"id":"DY-F03-N02#001","stall_id":"DY-F03-N02","name":"经典卷凉皮","price":10},{"id":"DY-F03-N02#002","stall_id":"DY-F03-N02","name":"辣条卷凉皮","price":12},{"id":"DY-F03-N02#003","stall_id":"DY-F03-N02","name":"香肠卷凉皮","price":12},{"id":"DY-F03-N02#004","stall_id":"DY-F03-N02","name":"火鸡面卷凉皮","price":13},{"id":"DY-F03-N02#005","stall_id":"DY-F03-N02","name":"鸡柳卷凉皮","price":13},{"id":"DY-F03-N02#006","stall_id":"DY-F03-N02","name":"里脊卷凉皮","price":13},{"id":"DY-F03-N02#007","stall_id":"DY-F03-N02","name":"秘制拌凉皮","price":10},{"id":"DY-F03-N02#008","stall_id":"DY-F03-N02","name":"麻辣面","price":10},{"id":"DY-F03-N02#009","stall_id":"DY-F03-N02","name":"牛筋面","price":10},{"id":"DY-F03-N02#010","stall_id":"DY-F03-N02","name":"特色馓子","price":2},{"id":"DY-F03-N02#011","stall_id":"DY-F03-N02","name":"卤 蛋","price":2},{"id":"DY-F03-N02#012","stall_id":"DY-F03-N02","name":"辣 条","price":3},{"id":"DY-F03-N02#013","stall_id":"DY-F03-N02","name":"香 肠","price":3},{"id":"DY-F03-N02#014","stall_id":"DY-F03-N02","name":"鸡 柳","price":4},{"id":"DY-F03-N02#015","stall_id":"DY-F03-N02","name":"里脊肉","price":4},{"id":"DY-F03-N02#016","stall_id":"DY-F03-N02","name":"火鸡面","price":4},{"id":"DY-F03-N03#001","stall_id":"DY-F03-N03","name":"青椒土豆丝烧饼 / 手抓饼","price":6},{"id":"DY-F03-N03#002","stall_id":"DY-F03-N03","name":"热卤菜灌汤烧饼 / 手抓饼","price":8},{"id":"DY-F03-N03#003","stall_id":"DY-F03-N03","name":"青椒鸡蛋火腿烧饼 / 手抓饼","price":10},{"id":"DY-F03-N03#004","stall_id":"DY-F03-N03","name":"培根煎蛋烧饼 / 手抓饼","price":10},{"id":"DY-F03-N03#005","stall_id":"DY-F03-N03","name":"火鸡面烧饼 / 手抓饼","price":10},{"id":"DY-F03-N03#006","stall_id":"DY-F03-N03","name":"土豆丝鸡柳烧饼 / 手抓饼","price":10},{"id":"DY-F03-N03#007","stall_id":"DY-F03-N03","name":"孜然肉筋烧饼 / 手抓饼","price":12},{"id":"DY-F03-N03#008","stall_id":"DY-F03-N03","name":"全家福烧饼 / 手抓饼","price":12},{"id":"DY-F03-N03#009","stall_id":"DY-F03-N03","name":"现炸纯鸡柳烧饼 / 手抓饼","price":12},{"id":"DY-F03-N03#010","stall_id":"DY-F03-N03","name":"辣椒炒肉烧饼 / 手抓饼","price":12},{"id":"DY-F03-N03#011","stall_id":"DY-F03-N03","name":"五香牛肉烧饼 / 手抓饼","price":18},{"id":"DY-F03-N03#012","stall_id":"DY-F03-N03","name":"孜然羊肉烧饼 / 手抓饼","price":18},{"id":"DY-F03-N03#013","stall_id":"DY-F03-N03","name":"肥瘦肉夹馍","price":10},{"id":"DY-F03-N03#014","stall_id":"DY-F03-N03","name":"纯瘦肉夹馍","price":12},{"id":"DY-F03-N03#015","stall_id":"DY-F03-N03","name":"肉夹馍（福利价）","price":6},{"id":"DY-F03-N03#016","stall_id":"DY-F03-N03","name":"手工烧饼","price":3},{"id":"DY-F03-N03#017","stall_id":"DY-F03-N03","name":"卤蛋","price":2},{"id":"DY-F03-N03#018","stall_id":"DY-F03-N03","name":"煎蛋","price":2},{"id":"DY-F03-N03#019","stall_id":"DY-F03-N03","name":"海带丝","price":2},{"id":"DY-F03-N03#020","stall_id":"DY-F03-N03","name":"豆腐丝","price":2},{"id":"DY-F03-N03#021","stall_id":"DY-F03-N03","name":"辣子馍（麻辣味 / 香辣味）","price":3},{"id":"DY-F03-S06#001","stall_id":"DY-F03-S06","name":"1. 香酥鸡排饼","price":8},{"id":"DY-F03-S06#002","stall_id":"DY-F03-S06","name":"> 单加：培根 2 元、烤肠 2 元、腊肠 2 元、肉枣 2 元、午餐肉 3 元、黑椒肠 3 元、小酥肉 4 元、炸鸡排","price":4},{"id":"DY-F03-S06#003","stall_id":"DY-F03-S06","name":"> 单加菜品：麻花 2 元、煎蛋 2 元、玉米 2 元、整糕 2 元、响铃卷 2 元、鹌鹑蛋 2 元、小鱼条 2 元、甜不辣 2 元、千页豆腐 2 元、芝士年糕","price":2},{"id":"DY-F03-S06#004","stall_id":"DY-F03-S06","name":"> 单加肉类：烤肠 2 元、腊肠 2 元、肉枣 2 元、培根 2 元、黑椒肠 3 元、午餐肉 3 元、小酥肉 4 元、炸鸡排","price":4}]}}</script>
+</body>
+</html>

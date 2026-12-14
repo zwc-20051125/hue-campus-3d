@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html data-page-node-id="3TuEQA1rDEjjdEtRWled55" lang="zh-CN">
+<head data-page-node-id="21tVno3M5MJHSdrI8x53bD">
+<meta data-page-node-id="kbrlSZnSXonr7aR3cHmAtX" charset="UTF-8">
+<meta data-page-node-id="eyyUpnTaghMZbMYZwtA7vM" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="EtGQ33AyW3YM2r9eCQDji9" data-pnid-children="0yty7eAKCISjTMKGIlIVSt">三维场景案例索引 · 校园 / 城市 / 村落</title>
+<style data-page-node-id="t76E71UAK6Vq0nxkBF67Vw" data-pnid-children="zdfQWBlkMnKLkgRpHkglze">
+:root{
+  --paper:#FBFAF7;
+  --card:#FFFFFF;
+  --ink:#17171A;
+  --ink-2:#4A4A52;
+  --muted:#8A8A93;
+  --line:#E7E3DB;
+  --line-soft:#F0ECE5;
+  --cn:#B5342A;
+  --intl:#2F6A6A;
+  --city:#44548A;
+  --plan:#8A6728;
+  --village:#5F7434;
+  --tool:#5A5A66;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+  line-height:1.7;
+  font-size:15px;
+  padding:0 0 80px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- header ---------- */
+header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:20px;
+}
+h1{
+  font-size:40px;line-height:1.25;font-weight:600;letter-spacing:-.01em;
+  margin-bottom:16px;
+}
+h1 em{font-style:normal;color:var(--cn)}
+.lede{
+  max-width:660px;color:var(--ink-2);font-size:15.5px;
+}
+.stats{
+  display:flex;gap:48px;margin-top:36px;flex-wrap:wrap;
+}
+.stat b{
+  display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.08em}
+
+/* ---------- filter ---------- */
+.bar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(251,250,247,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  margin-bottom:40px;
+}
+.bar-in{
+  max-width:1180px;margin:0 auto;padding:0 28px;
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.bar-in::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  border:none;background:none;cursor:pointer;
+  font-family:inherit;font-size:13.5px;color:var(--ink-2);
+  padding:16px 14px 14px;border-bottom:2px solid transparent;
+  transition:color .18s,border-color .18s;
+  white-space:nowrap;
+}
+.chip:hover{color:var(--ink)}
+.chip.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.chip .n{
+  font-size:11px;color:var(--muted);margin-left:5px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- section ---------- */
+section{margin-bottom:56px;scroll-margin-top:72px}
+.sec-head{
+  display:flex;align-items:baseline;gap:14px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+}
+.sec-head h2{font-size:19px;font-weight:600;letter-spacing:-.005em}
+.sec-head p{font-size:13px;color:var(--muted);flex:1}
+.sec-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;transform:translateY(-2px)}
+
+/* ---------- grid ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:14px;
+}
+.card{
+  display:flex;flex-direction:column;
+  text-decoration:none;color:inherit;
+  background:var(--card);border:1px solid var(--line);
+  padding:20px 22px 18px;position:relative;
+  transition:transform .2s cubic-bezier(.2,.7,.3,1),box-shadow .2s,border-color .2s;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--c);transform:scaleY(0);transform-origin:top;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1);
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px -12px rgba(23,23,26,.18);
+  border-color:#DAD5CB;
+}
+.card:hover::before{transform:scaleY(1)}
+.card .idx{
+  font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;
+  letter-spacing:.06em;margin-bottom:8px;display:block;
+}
+.card h3{
+  font-size:16px;font-weight:600;line-height:1.45;margin-bottom:7px;
+  letter-spacing:-.005em;
+}
+.card p{font-size:13.5px;color:var(--ink-2);line-height:1.65;margin-bottom:14px}
+.card .host{
+  margin-top:auto;
+  font-size:11.5px;color:var(--muted);
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px dashed var(--line-soft);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{
+  font-family:inherit;font-size:10.5px;letter-spacing:.04em;
+  padding:2px 7px;border-radius:2px;white-space:nowrap;
+  background:#F2F0EB;color:var(--ink-2);
+}
+.tag.hot{background:#FBECE9;color:#9A2C22}
+.tag.oss{background:#E8F0EA;color:#34643F}
+.tag.dl{background:#EBEEF6;color:#3C4B7D}
+
+/* ---------- note ---------- */
+.note{
+  border:1px solid var(--line);background:#FFFDF9;
+  padding:26px 28px;margin-top:12px;
+}
+.note h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:600}
+.note ul{list-style:none;display:grid;gap:11px}
+.note li{font-size:13.5px;color:var(--ink-2);padding-left:18px;position:relative}
+.note li::before{
+  content:"";position:absolute;left:0;top:.68em;
+  width:5px;height:5px;border-radius:50%;background:#CFC9BE;
+}
+.note li b{color:var(--ink);font-weight:600}
+
+footer{
+  border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
+  font-size:12px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+
+@media (max-width:640px){
+  .wrap,.bar-in{padding:0 18px}
+  header{padding:48px 0 30px}
+  h1{font-size:28px}
+  .stats{gap:28px}
+  .stat b{font-size:24px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-page-node-id="9KHCruHEKRoZPl1necAAZX">
+
+<div data-page-node-id="fxhx8D3phei4MujVO5KCd2" class="wrap">
+  <header data-page-node-id="0wCabN5S9lQj57dXog53wi">
+    <div data-page-node-id="3sCaAIqxMk8VHJrVNLgOM5" class="kicker"><!--pnid:dYhGhfkt8uiNumBOBEyGQY-->Reference Index / 三维场景</div>
+    <h1 data-page-node-id="q1Vc9pZgIZYN2E8l1cMUdi"><!--pnid:DiHmYl9juhcGzY9UKd4Gae-->能打开的三维场景<br data-page-node-id="BKpqJp6o80pc9Yk8p5w8Iq"><!--pnid:EtYJydSBMT5SvVmGEyRdWG-->与<em data-page-node-id="UnYWabxINFjBorOAqbnzw4"><!--pnid:Y9rmrbmldjsqyCLD7FgEro-->值得借鉴</em><!--pnid:ZiTzNQQRzSGA1Uq5RdjqZs-->的做法</h1>
+    <p data-page-node-id="6EPhzj3t8SIoPssdgNPnrW" class="lede"><!--pnid:jcOaqRuO96aJw9dHUg7I7N-->校园、城市、村落三条线的公开案例与开源项目。全部为可直接访问的在线场景、开放数据集或仓库，按类别可筛。标注「需本地」的没有线上版，需自行跑服务。</p>
+    <div data-page-node-id="GJpAUeI7bS7xotZ3SvWGES" class="stats">
+      <div data-page-node-id="BiI6ixPtRnUWvSIjelGPr1" class="stat"><b data-page-node-id="IutVHHF6Ngu184kkqMJYXY" id="s1"><!--pnid:VTQq3lsQYDAbOErCVJgP9R-->52</b><span data-page-node-id="2K4ydHMJ3zEMtgtAG0n0Nv"><!--pnid:AyHUCLVxBRI7TclLLsseOe-->个入口</span></div>
+      <div data-page-node-id="Kw8wiGlJcdgATAaREoqcxJ" class="stat"><b data-page-node-id="tLbys5X38HrlVk9OOTRuOM"><!--pnid:dAybTXzqgXYLL841kYsJY9-->6</b><span data-page-node-id="rEHv37etvD32BNZX8hT6e1"><!--pnid:hOcG3Np0QaoiMT4PhMzc1q-->类别</span></div>
+      <div data-page-node-id="bKO68hgcejHZRpAexeRgKS" class="stat"><b data-page-node-id="UO44guL3veS2RrUoMbea3m"><!--pnid:eMsE90doPdG1fRkY0plqic-->9</b><span data-page-node-id="p1vnFpUdAC8NcdvUgSsTHv"><!--pnid:Pyv6X19JUiig5jVYWv1nPg-->个国家 / 地区</span></div>
+      <div data-page-node-id="5piZl3URXlbLCqQ2UfRade" class="stat"><b data-page-node-id="301g2eRrrQwj7IRO1kZj4O" id="s2"><!--pnid:DmNYIhvIQbVUzFOamMtEV4-->15</b><span data-page-node-id="D4X5pjkmhuVfstHymtI44O"><!--pnid:cgkRLbep6SMP5tMmYqgWnv-->开源可复用</span></div>
+    </div>
+  </header>
+</div>
+
+<div data-page-node-id="Po4J6Qk0SMnjxWyJRd4IOF" class="bar">
+  <div data-page-node-id="KxvCIMOAPkHqvMS5P4mmV8" class="bar-in" id="bar"></div>
+</div>
+
+<div data-page-node-id="ZXwm18V6VZW4XIyHib7yqv" class="wrap" id="body"></div>
+
+<div data-page-node-id="U5Pz62HkhkI1qPvwK90L2Q" class="wrap">
+  <div data-page-node-id="0Mx5be8Hnsuxsk6stCZ0tB" class="note">
+    <h4 data-page-node-id="cST8toCZ0ArgVbiWHve65K"><!--pnid:yoOTzttVKRVBtT66tVtRZx-->打开之前</h4>
+    <ul data-page-node-id="FkBVnHtjuFUO4eYzK5qxId">
+      <li data-page-node-id="i2oQsHMPV6oGNe2KmHYKxh"><b data-page-node-id="6AIoYKtN0KT0wVCfRMObWW"><!--pnid:YYenRDhjpKKCp9ENrpcCyS-->白屏别急着关。</b><!--pnid:EQVDupcq4Nz2SiPwVPCVNE-->这类站点是流式加载，第一次要下地形和瓦片，等 5–10 秒属正常。</li>
+      <li data-page-node-id="xrOPVIaWRsxiWezK99AlzY"><b data-page-node-id="PWyW9siD9xmmKzdMW7kvyQ"><!--pnid:Tpu1fnaJaG4t14iEo1s58A-->需要 WebGL。</b><!--pnid:nH4XKDsll4OMdaahKDn8Oj-->浏览器地址栏输入 <code data-page-node-id="WEDcGFu3VSkbgFKhGnvcXS" data-pnid-children="anq5fwpxozIsuyY0qNboNG">chrome://gpu</code><!--pnid:eaEXfxGbhp3LGxbMEXp8ij-->，确认 WebGL 是 Hardware accelerated，否则会黑屏。</li>
+      <li data-page-node-id="HW5umYMBWTQYIAwERbDUZy"><b data-page-node-id="i3oWVEIUX8OS3vV0YEbC8D"><!--pnid:T5ZvfxtWPx9oE2edkhrcGF-->手机上大多能开</b><!--pnid:swekaccAqTKbjbE8VErO8Z-->，但手势是单指转、双指缩放，比桌面端少一半功能。</li>
+      <li data-page-node-id="cqZLjjC9s20CJVA0JkDj6k"><b data-page-node-id="wyso5Np56blBrou6RoqVnq"><!--pnid:IbxyaE1X1Qruonp9LMtgn0-->商用前看许可。</b><!--pnid:QSHM6kjnfwEEejURuu49fi-->赫尔辛基、3D BAG 是 CC BY 4.0，可下载可改；OSM 派生数据是 ODbL，必须署名 © OpenStreetMap contributors。</li>
+    </ul>
+  </div>
+
+  <footer data-page-node-id="TLAuInMgIPEoXLACgqGVIG">
+    <span data-page-node-id="nRcIkaJ3Al7RhZfzl0sMJg"><!--pnid:STt0MOVjlTMgP1dMWNHiOU-->整理于 2026-11-23 · 共 <b data-page-node-id="jGjngqvMO8wLYfTH8CeSTs" id="ft-count"><!--pnid:AOcBsh9CXtpOEOaEaAZgE2-->52</b><!--pnid:9emksHMnXqgPRy2TxPRUJL--> 个入口</span>
+    <span data-page-node-id="AA8cho27To90BFF1WnrICb"><!--pnid:wpgi46vWnSJvwUzc0c9cmR-->链接均为第三方公开资源，可用性随时间变化</span>
+  </footer>
+</div>
+
+<script data-page-node-id="TnNxShlKGIZ2QPEGTEykGp" data-pnid-children="5sdRVek3ehm5g4DdQtUhv3">
+const CATS = {
+  cn:      {name:"中国校园",   color:"#B5342A"},
+  intl:    {name:"海外校园",   color:"#2F6A6A"},
+  city:    {name:"城市级",     color:"#44548A"},
+  plan:    {name:"规划比选",   color:"#8A6728"},
+  village: {name:"乡村 · 古村", color:"#5F7434"},
+  tool:    {name:"工具 · 学术", color:"#5A5A66"}
+};
+
+const DATA = [
+  // ---------- 中国校园 ----------
+  {c:"cn", n:"清华大学 · Tsinghua World Model", d:"国内这一类里完成度最高的之一：体量准确、材质克制、镜头调度讲究。", u:"https://campusworldmodel.com/worlds/tsinghua/", t:["直接打开"]},
+  {c:"cn", n:"浙江大学 · 紫金港 ZJU-LAPUTA", d:"开源项目，可直接读源码看它怎么处理大校区的地形与建筑关系。", u:"https://campusworldmodel.com/worlds/zju-zijingang/", t:["直接打开","开源"]},
+  {c:"cn", n:"西湖大学 · 云谷 Campus Game", d:"游戏化漫游，带剧情和角色控制。想做出「愿意多逛一会儿」的感觉就看它。", u:"https://campusworldmodel.com/worlds/westlake-yungu/", t:["直接打开"]},
+  {c:"cn", n:"北京邮电大学 · 西土城四季", d:"四季光照切换是最大看点，同一场景四套天光，比换模型更有性价比。", u:"https://campusworldmodel.com/worlds/bupt-xitucheng/", t:["直接打开"]},
+  {c:"cn", n:"广东工业大学 · 大学城 广工漫游", d:"新校区尺度，路网与组团体量关系处理得干净。", u:"https://campusworldmodel.com/worlds/gdut-hemc/", t:["直接打开"]},
+  {c:"cn", n:"南京邮电大学 · StuDev", d:"偏学生自制的轻量方案，可看最低成本能做到什么程度。", u:"https://campusworldmodel.com/worlds/njupt/", t:["直接打开"]},
+  {c:"cn", n:"浙江树人学院 · 拱宸桥数字孪生", d:"明确命名为「数字孪生交互系统」，偏管理侧，带业务面板与指标。", u:"https://campusworldmodel.com/worlds/zjsru-gongchenqiao/", t:["直接打开"]},
+  {c:"cn", n:"广西大学 · 三维校园地图", d:"Three.js + Blender + OSM，四种光影，MIT 协议、中文文档。最值得抄结构的一个。", u:"https://wcqqq1214.github.io/gxu-campus-3d/", t:["直接打开","开源"]},
+  {c:"cn", n:"武汉大学 · 校园通", d:"地形起伏、东湖水面、四季×日夜、8 座经典建筑详情页。无线上版，需 npm run dev。", u:"https://github.com/tonycaixr-arch/whu-campus-map", t:["需本地","开源"]},
+
+  // ---------- 海外校园 ----------
+  {c:"intl", n:"奥克兰大学 · UoA World Model", d:"全场功能最全：能进楼层、进教室、有实时天气、有个小人真的在走。没有第二个开源项目做到这细度。", u:"https://campusworldmodel.com/uoa/", t:["直接打开","开源"]},
+  {c:"intl", n:"新西兰 7 校合集（AUT / VUW / Otago / UC / Massey / Waikato / Lincoln）", d:"同一套框架复制到七所大学，正是「能不能复用」的最好证明。", u:"https://campusworldmodel.com/", t:["直接打开","开源"]},
+  {c:"intl", n:"新加坡国立 · NUS Digital Twin", d:"CesiumJS 众包建模，配正式论文，学术规范性最好。glTF / 3D Tiles / Shapefile 三种加载方式都写了。", u:"https://www.nus-digital-twin.com/", t:["直接打开","开源"]},
+  {c:"intl", n:"德州大学奥斯汀 · Campus Explorer", d:"第一人称能走进去：WASD 移动、F 上滑板车、M 开地图、V 切俯瞰。含 Google 实景瓦片模式。", u:"https://gta40acres.pages.dev/", t:["直接打开","开源"]},
+  {c:"intl", n:"中佛罗里达 · UCF Digital Twin", d:"Cesium + React + TS，实时占用、应急响应覆盖、告警点位。做管理侧功课时看这个。", u:"https://github.com/bulentsoykan/campus-digital-twin", t:["开源"]},
+  {c:"intl", n:"立命馆大学 · 琵琶湖草津校区", d:"日本校园的克制做法，界面密度低、信息不吵。", u:"https://campusworldmodel.com/worlds/ritsumeikan-bkc/", t:["直接打开"]},
+  {c:"intl", n:"东京电机大学 · 千住校区", d:"Three.js Scene，紧凑城市型校区的解法，值得对照大体量校园看。", u:"https://campusworldmodel.com/worlds/tdu-senju/", t:["直接打开"]},
+  {c:"intl", n:"兰卡斯特大学", d:"纯 OSM 数据驱动的交互三维，展示「不用实景采集」的下限在哪。", u:"https://campusworldmodel.com/worlds/lancaster/", t:["直接打开"]},
+  {c:"intl", n:"多特蒙德应用科学大学 · Campus Compass", d:"德国做法，尺度精确、标注规范。", u:"https://campusworldmodel.com/worlds/fh-dortmund/", t:["直接打开"]},
+
+  // ---------- 城市级 ----------
+  {c:"city", n:"赫尔辛基 3D · 双轨模型", d:"实景三角网 + 语义 CityGML 两套并行：一套给人看，一套给机器查。OBJ 可下载，20cm 精度，CC BY 4.0。", u:"https://kartta.hel.fi/3d/", t:["直接打开","可下载"]},
+  {c:"city", n:"柏林 3D", d:"VirtualCityMap 平台，历史街区与战后肌理对比强烈，比新城区更有参考价值。", u:"https://berlin.virtualcitymap.de/", t:["直接打开"]},
+  {c:"city", n:"不来梅 3D", d:"同平台，中等城市尺度。", u:"https://bremen.virtualcitymap.de/", t:["直接打开"]},
+  {c:"city", n:"Soest 3D", d:"小城尺度，人口量级最接近一个镇 —— 做村庄/小镇三维时优先看这个。", u:"https://soest.virtualcitymap.de/", t:["直接打开"]},
+  {c:"city", n:"荷兰 3D BAG · 全国建筑三维", d:"激光点云重建，带屋顶形态、建造年代、能耗属性。数据质量公认最高的开放建筑模型。", u:"https://3dbag.nl/en/viewer", t:["直接打开","可下载"]},
+  {c:"city", n:"basemap.de · 德国官方三维底图", d:"国家级三维底图的 beta 版，看「官方底图该长什么样」。", u:"https://basemap.de/beta/", t:["直接打开"]},
+  {c:"city", n:"Cesium Sandcastle", d:"上百个能直接点开的三维示例：实景、点云、3DGS、地形、BIM，全部带源码。", u:"https://sandcastle.cesium.com/", t:["直接打开"]},
+  {c:"city", n:"实景三维 + 插入新建筑", d:"在真实城市里放一栋还没盖的楼。规划方案比选的标准演示，强烈建议看。", u:"https://sandcastle.cesium.com/?src=Google%20Photorealistic%203D%20Tiles%20with%20Building%20Insert.html", t:["直接打开"]},
+  {c:"city", n:"Google 全球实景三维", d:"可以飞到海口、北港岛看真实地形。做场地感知时几乎是作弊器。", u:"https://sandcastle.cesium.com/?src=Google%20Photorealistic%203D%20Tiles.html", t:["直接打开"]},
+  {c:"city", n:"城市点云 · 蒙特利尔", d:"20cm 精度城市级点云在浏览器里跑，看流式加载怎么扛住数据量。", u:"https://sandcastle.cesium.com/?src=Montreal%20Point%20Cloud.html", t:["直接打开"]},
+
+  // ---------- 规划比选 ----------
+  {c:"plan", n:"VU.CITY", d:"伦敦 1730 km²、15cm 精度、1100 万棵树带冠幅、290 个数据层。英国 85% 的伦敦自治市在用。有免费试用。", u:"https://www.vu.city/", t:["需注册"]},
+  {c:"plan", n:"VU.CITY · 伦敦模型数据层", d:"那一页 290 个数据层的清单，本身就是一份「三维规划平台该接什么数据」的目录。", u:"https://vu.city/cities/london", t:["直接打开"]},
+  {c:"plan", n:"VU.CITY · 地方规划部门版", d:"体量比选 Test Massing、日照分析、ZTV 视域、已批方案时间轴 —— 规划审批的完整工具链。", u:"https://www.vu.city/local-authorities", t:["直接打开"]},
+  {c:"plan", n:"同济大学 · 智慧校园驾驶舱", d:"4 校区 1 基地、220 栋建筑精细化建模，3278 棵树算固碳量。看它怎么把「树」纳入模型。", u:"https://nic.tongji.edu.cn/info/1126/1390.htm", t:["直接打开"]},
+  {c:"plan", n:"兰州理工大学 · 数智校园", d:"倾斜摄影 + 激光点云 + 3DGS 多模态建模，技术口径最接近「大场景 + 校园」的公开案例。", u:"https://gs.people.com.cn/n2/2026/1120/c400745-41756212.html", t:["直接打开"]},
+  {c:"plan", n:"浙江科技大学 IOC（51WORLD）", d:"倾斜摄影 + 图纸 + 实拍混合建模，四季昼夜天气切换，数字人第一人称漫游。", u:"https://www.toutiao.com/article/7431485389694665251/", t:["直接打开"]},
+
+  // ---------- 乡村古村 ----------
+  {c:"village", n:"中国传统村落数字博物馆", d:"住建部主办、中规院运营，400+ 个村一村一馆，720° 三维实景 + 八大版块结构。你要做的展示页框架，这就是标准答案。", u:"https://www.dmctv.cn/", t:["直接打开","官方"]},
+  {c:"village", n:"海南文昌 · 12 个古村入馆", d:"海南首个大规模数字化入馆的市县。做法是地面全景相机 + 无人机航拍 + LiDAR。同省案例，直接对标。", u:"https://wenchang.hainan.gov.cn/wenchang/lydt/202507/307c91698d0c4ed8ab433448f65c0d27.shtml", t:["直接打开"]},
+  {c:"village", n:"福建大田华兴镇 · 传统村落保护平台", d:"倾斜摄影 + 点云做 5 个连片村落，叠地质数据，带古建倾斜沉降监测。20–50 万级项目。", u:"https://fgw.fujian.gov.cn/qsmzq/yycj/publicity-detail?id=3356", t:["直接打开","官方"]},
+  {c:"village", n:"徽州古村落 HBIM", d:"合肥工大重点实验室，9650 处建筑录入，LOD.3 以上，毫米级。学院派最深的一条路。", u:"https://whw.hsu.edu.cn/2026/1029/c4146a218368/page.psp", t:["直接打开"]},
+  {c:"village", n:"沂蒙竹泉村 · 实景三维建档", d:"聊城大学实践队，无人机环绕 + 手持激光雷达，两天两村，4000 张影像 + 200GB 点云。学生可复制的作业范式。", u:"https://caijing.chinadaily.com.cn/a/202607/30/WS6a6ac97fa310d709c2fc083e.html", t:["直接打开"]},
+  {c:"village", n:"单县古村落 · 毫米级还原", d:"架站式激光扫描 0.05mm，模型与民国档案碑文互证。看「精度」这个词能做到多细。", u:"http://www.heze.cn/mdwb/pc/c/content_150894.html", t:["直接打开"]},
+
+  // ---------- 工具 · 学术 ----------
+  {c:"tool", n:"CesiumJS", d:"有真实经纬度、要地形和 3D Tiles 流式加载，就用它。三维地球的事实标准。", u:"https://github.com/CesiumGS/cesium", t:["开源"]},
+  {c:"tool", n:"3d-tiles-tools", d:"Cesium 官方命令行：3D Tiles 转换、优化、压缩、体检。数据管线必备。", u:"https://github.com/CesiumGS/3d-tiles-tools", t:["开源"]},
+  {c:"tool", n:"3dtiles（fanvanzh）", d:"OSGB → 3D Tiles，国内倾斜摄影数据几乎必用这一个。", u:"https://github.com/fanvanzh/3dtiles", t:["开源"]},
+  {c:"tool", n:"CityGaussian", d:"中科院自动化所，专门解决大场景 3DGS。它的 Upper Campus 基准数据集就是港中大校园。", u:"https://github.com/Linketic/CityGaussian", t:["开源"]},
+  {c:"tool", n:"OpenDroneMap / WebODM", d:"开源倾斜摄影全家桶：无人机照片进，带纹理 mesh + 正射 + DEM 出，一行 Docker 跑起来。", u:"https://github.com/OpenDroneMap/WebODM", t:["开源"]},
+  {c:"tool", n:"BlenderGIS", d:"在 Blender 里直接拉 DEM 地形 + OSM 建筑体块再手工修。村庄沙盘最省钱的起步方式。", u:"https://github.com/domlysz/BlenderGIS", t:["开源"]},
+  {c:"tool", n:"Potree", d:"超大点云网页渲染，能扛几十亿点。", u:"https://github.com/potree/potree", t:["开源"]},
+  {c:"tool", n:"UnrealEngineDigitalTwinLowerSaxony", d:"开源：把城市三维数据整套搬进 UE5 做数字孪生。游戏引擎路线的完整范本。", u:"https://github.com/JulianMuellerLgln/UnrealEngineDigitalTwinLowerSaxony", t:["开源"]},
+  {c:"tool", n:"Urban digital twins 学术综述", d:"横向对比 Virtual Singapore、赫尔辛基、51World、VU.CITY 的技术与治理差异，写论文/汇报可直接引。", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12317749/", t:["学术"]},
+  {c:"tool", n:"Sketchfab", d:"搜 campus / university，几万个可在线旋转的模型，挑形体参考最方便。", u:"https://sketchfab.com/search?q=campus&type=models", t:["直接打开"]},
+  {c:"tool", n:"glTF Viewer", d:"把 .glb / .gltf 拖进浏览器就能看。导出后自检必备。", u:"https://gltf-viewer.donmccurdy.com/", t:["直接打开"]},
+  {c:"tool", n:"3dviewer.net", d:"obj / stl / ply / 3ds 全支持，本地打开不上传，交付前自检用。", u:"https://3dviewer.net/", t:["直接打开"]}
+];
+
+const ORDER = ["cn","intl","city","plan","village","tool"];
+const TAGCLS = {"直接打开":"hot","开源":"oss","可下载":"dl","需本地":"","需注册":"","学术":"","官方":""};
+
+let active = "all";
+
+// build filter bar
+const bar = document.getElementById("bar");
+const allBtn = document.createElement("button");
+allBtn.className = "chip on";
+allBtn.innerHTML = '全部<span class="n">' + DATA.length + '</span>';
+allBtn.onclick = () => setFilter("all");
+bar.appendChild(allBtn);
+ORDER.forEach(k => {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.dataset.k = k;
+  b.innerHTML = CATS[k].name + '<span class="n">' + DATA.filter(d=>d.c===k).length + '</span>';
+  b.onclick = () => setFilter(k);
+  bar.appendChild(b);
+});
+
+function setFilter(k){
+  active = k;
+  [...bar.children].forEach((el,i)=>{
+    el.classList.toggle("on", (k==="all" && i===0) || el.dataset.k===k);
+  });
+  render();
+}
+
+function render(){
+  const body = document.getElementById("body");
+  body.innerHTML = "";
+  ORDER.forEach(k => {
+    if(active !== "all" && active !== k) return;
+    const items = DATA.filter(d => d.c === k);
+    if(!items.length) return;
+
+    const sec = document.createElement("section");
+    sec.id = k;
+    const head = document.createElement("div");
+    head.className = "sec-head";
+    head.innerHTML =
+      '<span class="sec-dot" style="background:'+CATS[k].color+'"></span>' +
+      '<h2>'+CATS[k].name+'</h2>' +
+      '<p>'+items.length+' 个入口</p>';
+    sec.appendChild(head);
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    items.forEach((d, i) => {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = d.u;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.setProperty("--c", CATS[k].color);
+      const host = d.u.replace(/^https?:\/\//,"").split("/")[0];
+      a.innerHTML =
+        '<span class="idx">'+String(DATA.indexOf(d)+1).padStart(2,"0")+'</span>' +
+        '<h3>'+d.n+'</h3>' +
+        '<p>'+d.d+'</p>' +
+        '<div class="host"><span>'+host+'</span>' +
+          '<span class="tags">'+ d.t.map(x => '<span class="tag '+(TAGCLS[x]||"")+'">'+x+'</span>').join("") +'</span>' +
+        '</div>';
+      grid.appendChild(a);
+    });
+    sec.appendChild(grid);
+    body.appendChild(sec);
+  });
+}
+
+render();
+
+// 统计数字按实际数据写入，避免手写误差
+document.getElementById("s1").textContent = DATA.length;
+document.getElementById("s2").textContent = DATA.filter(d => d.t.includes("开源")).length;
+document.getElementById("ft-count").textContent = DATA.length;
+</script>
+</body>
+</html>

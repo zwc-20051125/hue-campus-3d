@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html data-page-node-id="0b0XhaQoM8hWAGQlLJZTak" lang="zh-CN">
+<head data-page-node-id="9MNvbPTwchGmb7xzunBclD">
+<meta data-page-node-id="4uwBX897AazxcbuOrZCMeV" charset="utf-8">
+<meta data-page-node-id="oifhn4l4zyqY5ZJiZIrfQc" content="width=device-width,initial-scale=1" name="viewport">
+<title data-page-node-id="hv5Iz92F2WWk2TQRsW2szO" data-pnid-children="ngLy6QofeRj9h9JI5micxW">东苑学生餐厅 · 一层 | 三维模型</title>
+<style data-page-node-id="thC0Z4HN9mUmmSjSFcFbfs" data-pnid-children="ozFIzLYJqdtlJcjtAhfHMz">
+  :root{
+    --paper:#f2efe8; --ink:#17191b; --ink2:#5b5f63; --ink3:#8d9194;
+    --line:rgba(23,25,27,.14); --line2:rgba(23,25,27,.07);
+    --red:#a9372b; --card:rgba(252,250,245,.9);
+    --serif:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+    --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#dfe3e8;color:var(--ink);font-family:var(--sans)}
+  #c{position:fixed;left:0;top:0;width:calc(100% - 336px);height:100%;display:block;touch-action:none}
+  .ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .ui > *{pointer-events:auto}
+
+  .title{position:absolute;left:34px;top:26px;max-width:560px;
+    background:linear-gradient(180deg,rgba(252,250,245,.94),rgba(252,250,245,.74));
+    backdrop-filter:blur(10px);border:1px solid var(--line);padding:18px 22px 16px}
+  .title .no{font:400 10px/1 var(--mono);letter-spacing:.22em;color:var(--red);margin-bottom:12px}
+  .title h1{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.18;margin:0 0 5px;letter-spacing:.02em}
+  .title h2{font-family:var(--serif);font-weight:400;font-size:13.5px;color:var(--ink2);margin:0 0 12px;letter-spacing:.05em}
+  .title .en{font:400 8.5px/1.7 var(--mono);letter-spacing:.16em;color:var(--ink3);text-transform:uppercase}
+  .hr{height:1px;background:var(--line);margin:12px 0 11px}
+  .meta{display:flex;gap:22px}
+  .meta b{display:block;font:400 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink3);margin-bottom:5px;text-transform:uppercase}
+  .meta span{font-family:var(--serif);font-size:14px;color:var(--ink)}
+  .meta em{font-style:normal;font-size:9.5px;color:var(--ink3);margin-left:2px}
+
+  .legend{position:absolute;left:34px;bottom:30px;background:var(--card);backdrop-filter:blur(10px);
+    border:1px solid var(--line);padding:12px 14px;font:400 10.5px/1 var(--sans);color:var(--ink2)}
+  .legend .lg-t{font:400 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink3);margin-bottom:9px}
+  .legend ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .legend li{display:flex;align-items:center;gap:8px}
+  .sw{width:14px;height:8px;border:1px solid rgba(23,25,27,.22);border-radius:1px;flex:none}
+
+  .index{position:absolute;right:24px;top:24px;width:296px;max-height:calc(100vh - 110px);
+    display:flex;flex-direction:column;background:var(--card);backdrop-filter:blur(12px);
+    border:1px solid var(--line)}
+  .index header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .index header .k{font:400 8.5px/1 var(--mono);letter-spacing:.18em;color:var(--ink3)}
+  .index header .t{font-family:var(--serif);font-size:15px;margin-top:6px;letter-spacing:.04em}
+  .index header .t small{font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:.1em;margin-left:6px}
+  .list{overflow:auto;flex:1;overscroll-behavior:contain}
+  .list::-webkit-scrollbar{width:5px}
+  .list::-webkit-scrollbar-thumb{background:rgba(23,25,27,.18)}
+  .row{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:center;
+    padding:8px 14px 8px 12px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .12s}
+  .row:hover,.row.on{background:rgba(169,55,43,.08)}
+  .row .n{font:400 11px/1 Georgia,serif;color:var(--red);text-align:center}
+  .row .nm{font-size:12px;line-height:1.25;color:var(--ink)}
+  .row .cd{font:400 8px/1 var(--mono);color:var(--ink3);letter-spacing:.04em;margin-top:3px}
+
+  .card{position:absolute;left:34px;top:50%;transform:translateY(-42%);width:288px;
+    background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);
+    opacity:0;visibility:hidden;transition:.18s ease}
+  .card.show{opacity:1;visibility:visible}
+  .card .hd{padding:15px 17px 12px;border-bottom:1px solid var(--line)}
+  .card .hd .cd{font:400 8.5px/1 var(--mono);letter-spacing:.14em;color:var(--red)}
+  .card .hd h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:7px 0 0;letter-spacing:.02em}
+  .card .hd .loc{font-size:10.5px;color:var(--ink2);margin-top:5px;line-height:1.5}
+  .card .mn{padding:12px 17px 15px}
+  .card .mn .k{font:400 8.5px/1 var(--mono);letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .card .mn ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .card .mn li{display:flex;justify-content:space-between;font-size:11.5px;border-bottom:1px dotted rgba(23,25,27,.14);padding-bottom:5px}
+  .card .mn li i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink2)}
+
+  .views{position:absolute;right:24px;bottom:28px;display:flex;border:1px solid var(--line);
+    background:var(--card);backdrop-filter:blur(12px)}
+  .views button{appearance:none;border:0;background:none;padding:9px 12px;font:400 10.5px/1 var(--sans);
+    color:var(--ink2);cursor:pointer;border-left:1px solid var(--line2);letter-spacing:.04em}
+  .views button:first-child{border-left:0}
+  .views button:hover{background:rgba(169,55,43,.08);color:var(--red)}
+  .views button.on{color:var(--red);font-weight:500}
+  .hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+    font:400 9.5px/1 var(--mono);letter-spacing:.13em;color:#5d6266;white-space:nowrap;
+    background:rgba(252,250,245,.72);padding:7px 12px;border-radius:2px}
+  .load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:#e9ecef;z-index:20;font:400 11px/1 var(--mono);letter-spacing:.2em;color:#6c7175;
+    transition:opacity .5s}
+  .load.off{opacity:0;pointer-events:none}
+
+  @media (max-width:900px){
+    #c{width:100%}
+    .title{left:14px;top:14px;padding:13px 15px;max-width:calc(100% - 28px)}
+    .title h1{font-size:20px}.title h2{font-size:11.5px}.meta{display:none}
+    .index{right:10px;top:auto;bottom:10px;width:calc(100% - 20px);max-height:34vh}
+    .legend{display:none}
+    .card{left:14px;width:calc(100% - 28px);top:auto;bottom:calc(34vh + 62px);transform:none}
+    .views{left:14px;right:auto;bottom:calc(34vh + 16px)}
+    .hint{display:none}
+  }
+</style>
+</head>
+<body data-page-node-id="VlVilPJUJ8InI8R4RTpTRI">
+<div data-page-node-id="j5pLW6HlKiNw2nWXy6VNbk" class="load" id="load"><!--pnid:DBXGtUfM6gOEpUovx4FvYQ-->BUILDING MODEL…</div>
+<canvas data-page-node-id="nprX7ioHLiY71GCltWY2iJ" id="c"></canvas>
+
+<div data-page-node-id="36TQ5QdtyCY385NrK3x40L" class="ui">
+  <div data-page-node-id="cdKHK43UoCnVcHXMeP6QG0" class="title">
+    <div data-page-node-id="d2e5tEaEV6UycLwpxQd03R" class="no"><!--pnid:tcKAHOFPDPFzshH0b8nYCo-->DY–F01 &nbsp;/&nbsp; 三维模型 &nbsp;/&nbsp; 2026</div>
+    <h1 data-page-node-id="6W3zAGk7UFrwtqRuGZZ5D6"><!--pnid:RV6MzV1dzOqeVTbROafHq7-->东苑学生餐厅 · 一层</h1>
+    <h2 data-page-node-id="m0EMtmr2KinnXLd9PDy4IF"><!--pnid:9NYZQ4TYLcY3L3mP1WUJGS-->售卖档口与就餐空间的三维复原</h2>
+    <div data-page-node-id="w3XueDm1A2mIH6K05bUWSd" class="en"><!--pnid:cIgPHUFtPxzuIMegqPKoSz-->Dongyuan Student Canteen · Level 01 · 3D Reconstruction</div>
+    <div data-page-node-id="JHskYrYbkZh4UM8XuIl14S" class="hr"></div>
+    <div data-page-node-id="PQa3IGMizpejN8WlWvZ6T8" class="meta">
+      <div data-page-node-id="mZMripVAUkTmXR2OeLTb9s"><b data-page-node-id="UoahgZVrLZzIFCX5RrW3v5"><!--pnid:bzFqtjKjGww1taognDp03j-->Seats</b><span data-page-node-id="J3pOrQRxx423pcCcQVcVsp"><!--pnid:7H1HMJAKlsw40RNauXxgPw-->480</span><em data-page-node-id="618yW1SzuF27Et75Cwy1h7"><!--pnid:98SKhSQfnjZoAbqt6C95Uh-->位</em></div>
+      <div data-page-node-id="YuOJ9TPq59SFU2q0JdZhot"><b data-page-node-id="wPxsLZJSK1chTPNYl6XIgy"><!--pnid:1oxdHFYcvDhO5qG5CDinFO-->Area</b><span data-page-node-id="6IdNjAegAVY6nGVXIsilli"><!--pnid:JUC2jZSy6QwZIBUhIuG6wJ-->3765</span><em data-page-node-id="D1284DBhLbBFf8LpTTlEYU"><!--pnid:BPo04IyzMPbRJAlIeME7Xp-->㎡</em></div>
+      <div data-page-node-id="zYbXOx1MNvmLt97lTJdBlr"><b data-page-node-id="1PdfzVskLJtzz6dcShfiaR"><!--pnid:2UZYw0soVOwPrXWwrQzWIQ-->Stalls</b><span data-page-node-id="Wcgmkj0fdfiwB5q5BnchTC"><!--pnid:hJtToe0ktSNmkmtmcmsuOu-->19</span><em data-page-node-id="XXHJcO1Xm9QKy19GNHtiQx"><!--pnid:NDTIM8tqgBqGcglfpFguAu-->+1</em></div>
+      <div data-page-node-id="7CeuAUPa444RC6N58A2Q5M"><b data-page-node-id="kIeacd5qmQ5bVOCMaiprgK"><!--pnid:jWHkxVdu8STRITWvu9iwNf-->Envelope</b><span data-page-node-id="Gy2oRIBskQASmkozPCydba"><!--pnid:a7qQwGTFdq96BruDgyOf56-->61.6×37.8</span><em data-page-node-id="2MnrETPIRF86WnNm1zf2am"><!--pnid:k5R9rzXN8ZFkXjLZ7VMAXZ-->m</em></div>
+    </div>
+  </div>
+
+  <div data-page-node-id="fROSzK7jdu6qzgrRZSBXkq" class="legend">
+    <div data-page-node-id="OR7zZDGCVdU6YijxorVpwm" class="lg-t"><!--pnid:k8OsaAS1ZIY70vcr4uV4gg-->MATERIAL</div>
+    <ul data-page-node-id="lRPq5AzwIIasJFMfzyK0AW">
+      <li data-page-node-id="7E6Hst6L2WYoR1Velv8Ffe"><span data-page-node-id="2up62434UoDcd94XgDMMbp" class="sw" style="background:#b98b58"></span><!--pnid:EPtsirTJvdv4F1o42LTmW7-->木质餐桌</li>
+      <li data-page-node-id="M2R9CYh3N4HOJUtCULLKRg"><span data-page-node-id="IJTtYsjFQcId477xPkCUyD" class="sw" style="background:#d9d3c6"></span><!--pnid:yI8WwijFDNqqsugHaEFR2O-->塑钢座椅</li>
+      <li data-page-node-id="QwIrIBWQ5IJzzekG3TMgIu"><span data-page-node-id="cElUL6mtpOtKJdVTZsxRFo" class="sw" style="background:#d9dcde"></span><!--pnid:f7V2uPMNoypwEBOSKUdImW-->不锈钢台面</li>
+      <li data-page-node-id="drQsYg4zLEu4vagxK7S8H2"><span data-page-node-id="xtLhLFO0NCnIg1PhWKEUQL" class="sw" style="background:#d8cfbd"></span><!--pnid:A0PtIbxIAQriZz1FWQq4Zp-->石质地砖</li>
+      <li data-page-node-id="sOusW7H9MHTAqAGCJWA798"><span data-page-node-id="ujkOKaO5DV7klVO9mSIsM6" class="sw" style="background:#dfe9ec"></span><!--pnid:2kWYjsseedjE30XdWqneh3-->玻璃幕墙</li>
+    </ul>
+  </div>
+
+  <aside data-page-node-id="cSZiM5MRPltXCLFeMFS7pm" class="index">
+    <header data-page-node-id="OKOfIBUqiksWM4Tn2frayU">
+      <div data-page-node-id="BKb6PkDqsNcbtN2ttgx2wT" class="k"><!--pnid:1OdnzrBaiIX0QO8BhlVpzT-->STALL INDEX</div>
+      <div data-page-node-id="xy5sMlHAPhNWoqrtq1AN1l" class="t"><!--pnid:zqM7o8Hjc9iW9Fl7wkVkhg-->档口索引 <small data-page-node-id="qPQSkXCmoiigPKbw9bKmPS"><!--pnid:P8RlAT3sMMTpwz22ZeFg9J-->20</small></div>
+    </header>
+    <div data-page-node-id="hzuNrfLy3HCRHqd8bq3owm" class="list" id="list"></div>
+  </aside>
+
+  <div data-page-node-id="Vh33sR0oALeEt45tAvFtsm" class="card" id="card">
+    <div data-page-node-id="sprLlKwM8A74QJbkk8hf2T" class="hd">
+      <div data-page-node-id="tz6J1bhvBytsKttpVTyxu7" class="cd" id="cCode"><!--pnid:eCGMOx60Ka01qqVixuwgc8-->—</div>
+      <h3 data-page-node-id="b047K8NZ6l1fNo7a6DKEub" id="cName"><!--pnid:MFrfgulxymQGc7GewsfXtV-->—</h3>
+      <div data-page-node-id="ggxIOjJEDnjth5TCh9z0GY" class="loc" id="cLoc"></div>
+    </div>
+    <div data-page-node-id="mWydGSYFcydCH450NxHJHq" class="mn">
+      <div data-page-node-id="klna1ppxziYFBYfWrc1tKX" class="k"><!--pnid:1un2UdTBV5i9QCCBS7Y18o-->MENU / 菜单</div>
+      <div data-page-node-id="sDftRHWSEXwsA9fE1MDqh7" id="cMenu"></div>
+    </div>
+  </div>
+
+  <div data-page-node-id="NFvas8FHg3Cy9SRa3p34yr" class="views">
+    <button data-page-node-id="DAQZoz5yTQw7equ2QuHNjw" class="on" data-v="axo"><!--pnid:hur42jlq5d0CiWwZ896pte-->总览</button>
+    <button data-page-node-id="r82qflSymowzM3Mpm7d0ms" data-v="dining"><!--pnid:LJCP2AyjXcS4mlprDKPpe5-->就餐区</button>
+    <button data-page-node-id="SWEL9js9h8X510bLMZCEgo" data-v="stalls"><!--pnid:kRQwJe9gJYuEGC3BsT1JCN-->档口</button>
+    <button data-page-node-id="zExjrQT8Bncy7qqOj6mjej" data-v="top"><!--pnid:Kc2DdDkEqW4Se1WiUiVLtO-->俯视</button>
+  </div>
+  <div data-page-node-id="aggrnEK9GiRhTHG7kM7cZw" class="hint"><!--pnid:Tt4QhpZidzaC9q3fX3jg58-->拖拽旋转 · 滚轮缩放 · 点击档口查看菜单</div>
+</div>
+
+<script data-page-node-id="iJdvz07TM4P7SUd0EQVWYm" src="lib/three.min.js"></script>
+<script data-page-node-id="2ElO0VNFJXuJnjGM0zL4TY" src="lib/OrbitControls.js"></script>
+<script data-page-node-id="IJOUutIzKr2WYlsnl7nTCK" src="lib/GLTFExporter.js"></script>
+<script data-page-node-id="ZemKlLnOg67y0g9Ad1pOkC" src="plan.js"></script>
+<script data-page-node-id="TyMZTe5XHOJqxLzDfBbaLL" src="menu.js"></script>
+<script data-page-node-id="g0TQTljjr3zsAPobeTRkEN" src="scene.js"></script>
+<script data-page-node-id="X3X2qvNiYqCAf8F6B960EU" data-pnid-children="Z3LFVUbzM7WBBX0UG97aLF">
+(function(){
+  if (new URLSearchParams(location.search).get('ui') === '0') {
+    document.querySelector('.ui').style.display = 'none';
+    document.getElementById('c').style.width = '100%';
+    document.getElementById('load').style.display = 'none';
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 60);
+  }
+  const shops = window.PLAN.shops.concat([window.PLAN.kiosk]);
+  const LOC = {
+    'DY-F01-N01':'北侧档口排 · 西起第一间','DY-F01-N02':'北侧档口排 · 第二间',
+    'DY-F01-N03':'北侧档口排 · 近主入口','DY-F01-N04':'北侧档口排 · 中段',
+    'DY-F01-N05':'北侧档口排 · 东段','DY-F01-N06':'北侧档口排 · 东段',
+    'DY-F01-N07':'北侧档口排 · 东起第一间',
+    'DY-F01-E01':'东侧档口排 · 北起第一间','DY-F01-E02':'东侧档口排 · 第二间',
+    'DY-F01-E03':'东侧档口排 · 中段','DY-F01-E04':'东侧档口排 · 中段',
+    'DY-F01-E05':'东侧档口排 · 南段','DY-F01-E06':'东侧档口排 · 南起第一间',
+    'DY-F01-S01':'南侧沿街 · 主入口东侧','DY-F01-S02':'南侧沿街 · 主入口东侧',
+    'DY-F01-S03':'南侧沿街 · 中段','DY-F01-S04':'南侧沿街 · 东段',
+    'DY-F01-S05':'南侧沿街 · 东端','DY-F01-S06':'主入口东侧 · 特色档口 16',
+    'DY-F01-K01':'就餐区 · 独立档位'
+  };
+  const MENU = window.MENU || {};
+  const list = document.getElementById('list');
+
+  shops.forEach((s,i)=>{
+    const r=document.createElement('div');
+    r.className='row'; r.dataset.i=i;
+    r.innerHTML=`<div class="n">${i+1}</div>
+      <div><div class="nm">${s.name}</div><div class="cd">${s.code}</div></div>`;
+    r.addEventListener('click',()=>{ select(i); glowSel(i,true); setTimeout(()=>glowSel(i,false),1500); });
+    r.addEventListener('mouseenter',()=>glowSel(i,true));
+    r.addEventListener('mouseleave',()=>glowSel(i,false));
+    list.appendChild(r);
+  });
+
+  const signOf = i => {
+    const s=window.APP.meshes.find(m=>m.idx===i);
+    if(!s) return null;
+    return s.grp.children.find(c=>c.isMesh && c.material && c.material.emissiveMap)||null;
+  };
+  function glowSel(i,on){
+    const m=signOf(i);
+    if(m) m.material.emissiveIntensity = on ? 2.2 : 0.85;
+  }
+
+  const card=document.getElementById('card');
+  function select(i){
+    document.querySelectorAll('.row').forEach(e=>e.classList.toggle('on', +e.dataset.i===i));
+    if(i<0){ card.classList.remove('show'); return; }
+    const s=shops[i];
+    document.getElementById('cCode').textContent=s.code;
+    document.getElementById('cName').textContent=s.name;
+    document.getElementById('cLoc').textContent=LOC[s.code]||'';
+    const m=MENU[s.code], box=document.getElementById('cMenu');
+    if(m&&m.length){
+      box.innerHTML='<ul>'+m.map(x=>`<li><span>${x[0]}</span><i>${x[1]!=null?x[1]+' 元':''}</i></li>`).join('')+'</ul>';
+    }else{
+      box.innerHTML='<div style="font-size:11px;color:#8d9194;line-height:1.7">菜单待录入 —— 以现场公示价目为准。</div>';
+    }
+    card.classList.add('show');
+  }
+  window.onSelectShop = select;
+
+  document.querySelectorAll('.views button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.views button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      window.APP.setView(b.dataset.v);
+    });
+  });
+
+  const t=setInterval(()=>{
+    if(window.__READY){ clearInterval(t); document.getElementById('load').classList.add('off'); }
+  },120);
+  setTimeout(()=>document.getElementById('load').classList.add('off'), 8000);
+})();
+</script>
+</body>
+</html>

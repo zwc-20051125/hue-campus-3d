@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html data-page-node-id="D8qhiuDdHVQNfWDs3MIJTz" lang="zh-CN">
+<head data-page-node-id="AJTrZWyTT1hgeIouUhYpg2">
+<meta data-page-node-id="GcDWFel7vk6fD2DxmSJofI" charset="utf-8">
+<meta data-page-node-id="Qe0Q11h6tGeOtuLEZNkXhm" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<title data-page-node-id="HFQffZiXmef2UJlucB6III" data-pnid-children="JMF0RvsjRCL8ioDuqdpbeW">对掌 · 手势内力对决</title>
+<style data-page-node-id="D6ecXcXlK5VdASiashver9" data-pnid-children="D9Q7uzv0VsUszYfuKJ7lE8">
+  :root{
+    --paper:#EDE2C9;
+    --paper-2:#E3D6B8;
+    --ink:#14100E;
+    --ink-2:#3E3530;
+    --ink-soft:#8A7E72;
+    --ink-faint:#B3A794;
+    --cinnabar:#C0392B;
+    --cinnabar-lt:#E8503A;
+    --cinnabar-deep:#7E1F16;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  /* 宣纸纤维 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.44'/%3E%3C/svg%3E");
+    opacity:.3;mix-blend-mode:multiply;
+  }
+  /* 纸面暗角 */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(120,100,70,.13) 100%);
+  }
+
+  .app{
+    position:relative;z-index:1;height:100%;
+    display:flex;flex-direction:column;
+    padding:clamp(14px,2.4vw,28px) clamp(16px,3vw,36px) clamp(12px,2vw,22px);
+  }
+
+  /* ── 顶栏 ─────────────────────── */
+  .topbar{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+    flex:none;
+  }
+  .title-wrap{display:flex;align-items:flex-start;gap:12px}
+  h1{
+    font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:.14em;
+    line-height:1;color:var(--ink);
+  }
+  .seal{
+    width:26px;height:26px;flex:none;margin-top:-2px;
+    background:var(--cinnabar);color:#FBF3E4;
+    display:grid;place-items:center;
+    font-size:13px;font-weight:700;line-height:1;
+    border-radius:2px;transform:rotate(-3deg);
+    box-shadow:0 1px 0 rgba(0,0,0,.12);
+    font-family:"Songti SC","SimSun",serif;
+  }
+  .sub{
+    margin-top:9px;font-size:9.5px;letter-spacing:.32em;
+    color:var(--ink-soft);font-weight:600;
+  }
+  .score-wrap{text-align:right;flex:none}
+  .round-label{
+    font-size:9.5px;letter-spacing:.26em;color:var(--ink-soft);font-weight:700;
+  }
+  .score{
+    display:flex;align-items:baseline;justify-content:flex-end;gap:9px;
+    margin-top:5px;font-weight:800;
+  }
+  .score b{font-size:clamp(22px,3.2vw,30px);line-height:1;letter-spacing:-.02em}
+  .score b.me{color:var(--cinnabar)}
+  .score i{font-style:normal;font-size:15px;color:var(--ink-faint)}
+  .timer{
+    margin-top:7px;font-size:10px;letter-spacing:.2em;font-weight:700;
+    color:var(--ink-soft);font-variant-numeric:tabular-nums;
+    transition:color .3s;
+  }
+  .timer.warn{color:var(--cinnabar)}
+
+  /* ── 舞台 ─────────────────────── */
+  .stage{position:relative;flex:1;min-height:0;margin-top:clamp(6px,1.4vw,14px)}
+  #field{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+  /* ── HUD ─────────────────────── */
+  .hud{
+    position:absolute;left:0;right:0;bottom:0;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+    pointer-events:none;padding-bottom:2px;
+  }
+  .cam{
+    width:clamp(74px,9vw,104px);aspect-ratio:1;border-radius:50%;
+    position:relative;flex:none;overflow:hidden;
+    background:#DCD1BB;border:1.5px solid rgba(20,16,14,.28);
+    box-shadow:0 2px 14px rgba(90,70,45,.16),inset 0 0 0 4px var(--paper);
+  }
+  .cam video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scaleX(-1);opacity:0;transition:opacity .6s;
+  }
+  .cam video.live{opacity:1}
+  .cam__fallback{
+    position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+    font-size:9px;line-height:1.6;letter-spacing:.12em;color:var(--ink-soft);
+    padding:8px;font-weight:600;
+  }
+  .cam__fallback.hide{display:none}
+
+  .meters{flex:1;max-width:300px;display:flex;flex-direction:column;gap:7px}
+  .meter-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:9px;letter-spacing:.2em;color:var(--ink-soft);font-weight:700;
+  }
+  .meter-head b{color:var(--ink-2);letter-spacing:.08em;font-size:10px}
+  .bar{
+    height:7px;border-radius:4px;background:rgba(20,16,14,.1);
+    overflow:hidden;position:relative;
+  }
+  .bar--thin{height:3px;border-radius:2px}
+  .bar__fill{
+    position:absolute;inset:0;width:0%;border-radius:inherit;
+    background:var(--cinnabar);transition:width .09s linear;
+  }
+  .bar__fill.warn{background:var(--cinnabar-deep)}
+
+  .hint{
+    flex:none;text-align:right;font-size:10px;line-height:1.8;
+    letter-spacing:.1em;color:var(--ink-soft);font-weight:600;
+    max-width:190px;
+  }
+  .hint b{color:var(--ink);font-weight:700}
+
+  /* ── 遮罩层 ─────────────────────── */
+  .veil{
+    position:absolute;inset:0;z-index:20;
+    display:grid;place-items:center;text-align:center;
+    background:rgba(237,226,201,.66);
+    opacity:1;transition:opacity .55s ease;
+    padding:24px;
+  }
+  .veil.off{opacity:0;pointer-events:none}
+  .veil__inner{max-width:440px}
+  .veil h2{
+    font-size:clamp(44px,7.6vw,76px);font-weight:800;letter-spacing:.16em;
+    line-height:1.1;margin-bottom:6px;text-indent:.16em;
+    text-shadow:0 0 40px var(--paper),0 0 18px var(--paper),0 0 8px var(--paper);
+  }
+  .veil .rule{
+    width:54px;height:2px;background:var(--cinnabar);
+    margin:22px auto 26px;opacity:.85;
+  }
+  .veil p{
+    font-size:13.5px;line-height:2.15;color:var(--ink-2);letter-spacing:.05em;
+    margin-bottom:30px;
+    text-shadow:0 0 22px var(--paper),0 0 10px var(--paper);
+  }
+  .veil p em{
+    font-style:normal;color:var(--cinnabar);font-weight:700;
+  }
+  .btn{
+    -webkit-appearance:none;appearance:none;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.22em;
+    padding:14px 44px;border-radius:2px;
+    border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);
+    transition:transform .12s,background .2s,color .2s;
+  }
+  .btn:hover{background:var(--cinnabar);border-color:var(--cinnabar)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+  .keys{
+    margin-top:24px;font-size:10.5px;letter-spacing:.14em;color:#8A7E72;
+    font-weight:600;
+  }
+  kbd{
+    font-family:inherit;font-size:9.5px;border:1px solid var(--ink-faint);
+    border-radius:3px;padding:1.5px 6px;margin:0 2px;color:var(--ink-2);
+  }
+
+  @media (max-width:680px){
+    .hint{display:none}
+    .meters{max-width:none;flex:1}
+    .cam{width:68px}
+    .score i{font-size:12px}
+    /* 窄屏文字块占满宽度，遮罩要更实，避免轨道线穿过文字 */
+    .veil{background:rgba(237,226,201,.9)}
+    .veil h2{letter-spacing:.12em;text-indent:.12em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body data-page-node-id="xhSPy8VkrDnFF1Clu0TzkQ">
+
+<div data-page-node-id="tB4CbX5ZB9YiVH0CrU790I" class="app">
+  <header data-page-node-id="qY6x9ZdxA4g0lPxe4gV4ho" class="topbar">
+    <div data-page-node-id="kAKqhUg2NVbGxyfMdbi4BB">
+      <div data-page-node-id="1RHYrCq7OxePmP55owoFbz" class="title-wrap">
+        <h1 data-page-node-id="rwHlucbvJvctGo4aaYPYJ1"><!--pnid:aPfp8VFzlxO4sctw3vESjz-->对掌</h1>
+        <div data-page-node-id="nEQr0UVI0YVbvgTrvAv1pj" class="seal"><!--pnid:SR6duOiZ6IZdjn0iJpnbYk-->掌</div>
+      </div>
+      <div data-page-node-id="vDLdZ8ogSY6OUHnJ4CADcT" class="sub"><!--pnid:gcMoKjQmLw4iOapGXHG3Dh-->PALM · DUEL</div>
+    </div>
+    <div data-page-node-id="YlrUvSqaHShAoD4iAGtEXE" class="score-wrap">
+      <div data-page-node-id="DDMdvNKGQhyWkWA3wDBliM" class="round-label" id="roundLabel"><!--pnid:eIaEA3ityjhEkQi8cGGsEP-->第一局</div>
+      <div data-page-node-id="cnJttzkpFBqVEuNByHx3bp" class="score">
+        <b data-page-node-id="lRfeg37JnEguBnKY8fYe1j" class="me" id="scoreMe"><!--pnid:AsbRQWQBAPVCND0Y6iWuWY-->0</b><i data-page-node-id="IVP2QsbHRFhykClOWY6LDF"><!--pnid:IM1eVjQB1hk3WB3GXsbKRh-->:</i><b data-page-node-id="82tgCl0YI350xixaZ2agBQ" id="scoreAi"><!--pnid:1pW9rlcPsDaD3NIku2LvZJ-->0</b>
+      </div>
+      <div data-page-node-id="P35AobsD21RdImpSdy8huB" class="timer" id="timer"><!--pnid:X8XT72vuhKLtHlRrVwIs2R-->35</div>
+    </div>
+  </header>
+
+  <main data-page-node-id="rXxxngFMawJFbvp9A7h6J2" class="stage">
+    <canvas data-page-node-id="EYm8VOUxEZj3luGK84pt2c" id="field"></canvas>
+
+    <div data-page-node-id="DyNJ7pW8JbP9i74Hi4Y7db" class="hud">
+      <div data-page-node-id="qBcgaKcuk9vk9wRMr49UaO" class="cam">
+        <video data-page-node-id="lkdvUtB4M6UWu41uzbZXt4" autoplay id="cam" muted playsinline></video>
+        <div data-page-node-id="bZKQ82nVVaEJ5G6dJ31qHK" class="cam__fallback" id="camFallback"><!--pnid:dsh2bpGyYrkoWlGqTjjqQM-->摄像头<br data-page-node-id="eBUYz2u23ejDsod8CDb1TU"><!--pnid:ptl7FX52N4frG4TFmpCRSz-->未接入</div>
+      </div>
+
+      <div data-page-node-id="U8b5oLg3SojUtzfTH9ClAy" class="meters">
+        <div data-page-node-id="7SmsshIbuilFkJA9OuaBEF" class="meter-head"><span data-page-node-id="zcfXtStINjXIDbrL6sArsl"><!--pnid:GgdZ87hG4xz7x6LLbDPa02-->内力</span><b data-page-node-id="vWKWsqXLk3skDBByDceJGQ" id="chakraVal"><!--pnid:OpS1l5sRTpdPfsVIKoFFEP-->100</b></div>
+        <div data-page-node-id="6LkL91xJKcdRNdaPAc4tLP" class="bar"><div data-page-node-id="ygbeEmUJqhJlt09SkZy40P" class="bar__fill" id="chakraBar" style="width:100%"></div></div>
+        <div data-page-node-id="cPmiRh9LRFyEfPibkG8x1F" class="meter-head" style="margin-top:2px"><span data-page-node-id="YJuroZV1d8XfWGnCfoq4t1"><!--pnid:9ZhyUvoj8BxcdegjkKTZIH-->掌力</span><b data-page-node-id="Vp1VGi0J2k25eamg9zRXIl" id="pushVal"><!--pnid:3CF3zDIqomiqPKInxkmcS0-->0%</b></div>
+        <div data-page-node-id="sU8CobRUyzdHKlLl2nBYcv" class="bar bar--thin"><div data-page-node-id="AtrVCPpuaqbz6lAe9PEawf" class="bar__fill" id="pushBar" style="width:0%"></div></div>
+      </div>
+
+      <div data-page-node-id="6gyuWI7HSvR0dhHH9C3u5m" class="hint" id="hint"><!--pnid:xCU34aALkTJB6kI4RwiEzk-->
+        张开手掌 <b data-page-node-id="eFmUD3SR6uu8npqfLEfW0H"><!--pnid:DWQrhKDwQzzVsq98UZ0H6P-->推</b><br data-page-node-id="o9inORVDtqd9xq6SssxcYP"><!--pnid:iJcJ68wT4QUa0sG7tifjLN-->握拳 <b data-page-node-id="p0SzueYzSdCW5WaulTr87Z"><!--pnid:p16LU6maYl3VgprjTnQW51-->回气</b>
+      </div>
+    </div>
+
+    <div data-page-node-id="dh3ruSje7PFmDlUPTf3DSQ" class="veil" id="veil">
+      <div data-page-node-id="HkEKTMUICQKkW67kdnxNba" class="veil__inner">
+        <h2 data-page-node-id="amMSTsKHJ6mHZKQZOsCUsn" id="veilTitle"><!--pnid:9vZXoHW2PKq2Hf8oGUBo38-->对掌</h2>
+        <div data-page-node-id="EDBwKf4n8wtHajNIdAerzm" class="rule"></div>
+        <p data-page-node-id="0vYxD3zjQjby36QgAQo9ga" id="veilText"><!--pnid:Okwnk6VY7cOE8cgyAqlkFt-->
+          气悬在两人之间，三十五秒内定胜负。<br data-page-node-id="ceksda2HQqYHQDzalx5Dgg">
+          <em data-page-node-id="9T55wL6cn9knLFjgAIZJEg"><!--pnid:e5tKsl5pd9VcH1OdKUBaoE-->张掌为推</em><!--pnid:WRMmTYbOsd58CwSrmM6U8V-->，握拳收势回气。<br data-page-node-id="o4knDIO3ppu89pPbW9p5oY"><!--pnid:PDeAP9FAiPVq6X58vjhsIA-->
+          力竭时推不动分毫——<br data-page-node-id="aL5Y7R8KiCwEpJeRJab1fB"><!--pnid:LVpbiJaLdxLR0vNtamT8l7-->
+          要看准对手喘息的那一下。
+        </p>
+        <button data-page-node-id="z0p19NHQwozoMbFtif3zFN" class="btn" id="startBtn"><!--pnid:KG5bKnSQntatubdpqIaz3n-->起 手</button>
+        <div data-page-node-id="Dtvu8Rw9RihO5UuSIrp127" class="keys" id="keysLine"><!--pnid:NvjSq7woxQpIJvjaWmXyvX-->无摄像头时：按住 <kbd data-page-node-id="s9XOXQnwLPNx0WLfVO7OPB"><!--pnid:iJLv5IvrSGgLl90kZRVXNt-->空格</kbd><!--pnid:fjVUJPh22ECnrn2sDwvOoJ--> 推掌，松开收势</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script data-page-node-id="5S9TjEfLpOnvZkGlcvAVYu" data-pnid-children="uOb9QBENBhvKGecDB80CsN" type="module">
+/* ══════════════════════════════════════════════
+   基础
+   ══════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const ease = t => t * t * (3 - 2 * t);
+const ROUND_TIME = 35;      // 每局限时（秒）
+
+const dom = {
+  field: $('field'), cam: $('cam'), camFallback: $('camFallback'),
+  chakraBar: $('chakraBar'), chakraVal: $('chakraVal'),
+  pushBar: $('pushBar'), pushVal: $('pushVal'),
+  scoreMe: $('scoreMe'), scoreAi: $('scoreAi'), roundLabel: $('roundLabel'), timer: $('timer'),
+  veil: $('veil'), veilTitle: $('veilTitle'), veilText: $('veilText'),
+  startBtn: $('startBtn'), keysLine: $('keysLine'), hint: $('hint'),
+};
+
+const ctx = dom.field.getContext('2d');
+
+/* ══════════════════════════════════════════════
+   状态
+   ══════════════════════════════════════════════ */
+const S = {
+  phase: 'intro',          // intro | playing | resolved | over
+  pos: 0,                  // -1 我败 · 0 中 · +1 我胜
+  push: 0,                 // 平滑后的掌力 0~1
+  chakra: 100,             // 内力
+  aiForce: 0,
+  aiPush: 0,
+  aiChakra: 100,
+  aiPushing: false,
+  aiPower: .6,
+  aiTimer: 0,
+  round: 1,
+  score: { me: 0, ai: 0 },
+  mode: 'manual',          // manual | detect
+  liveOpen: 0,             // 实时识别到的开合度
+  holdKey: false,
+  shake: 0,
+  resolveT: 0,
+  lastWinner: null,
+  qiGrow: 0,               // 气的凝聚进度 0~1
+  timeLeft: ROUND_TIME,
+  hintState: '',
+};
+
+const view = { W: 0, H: 0, dpr: 1 };
+const trail = [];
+const parts = [];
+
+/* ══════════════════════════════════════════════
+   音频
+   ══════════════════════════════════════════════ */
+let actx = null;
+function audio(){
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+  if (actx && actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function beep(freq, dur, type, vol, slideTo){
+  const c = audio(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, c.currentTime);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
+  g.gain.setValueAtTime(.0001, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(vol || .05, c.currentTime + .015);
+  g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(); o.stop(c.currentTime + dur + .03);
+}
+function impact(){
+  const c = audio(); if (!c) return;
+  // 低频冲击
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(160, c.currentTime);
+  o.frequency.exponentialRampToValueAtTime(38, c.currentTime + .42);
+  g.gain.setValueAtTime(.22, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .5);
+  o.connect(g); g.connect(c.destination);
+  o.start(); o.stop(c.currentTime + .55);
+  beep(1200, .09, 'triangle', .05, 400);
+}
+
+let drone = null;
+function startDrone(){
+  const c = audio(); if (!c || drone) return;
+  const o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
+  o.type = 'sawtooth'; o.frequency.value = 55;
+  f.type = 'lowpass'; f.frequency.value = 220;
+  g.gain.value = 0;
+  o.connect(f); f.connect(g); g.connect(c.destination);
+  o.start();
+  drone = { o, g, f };
+}
+function driveDrone(force, active){
+  if (!drone) return;
+  const c = audio(); if (!c) return;
+  const t = c.currentTime;
+  const target = active ? force : 0;
+  drone.o.frequency.setTargetAtTime(52 + target * 52, t, .09);
+  drone.g.gain.setTargetAtTime(target * .055, t, .12);
+  drone.f.frequency.setTargetAtTime(200 + target * 620, t, .12);
+}
+function stopDrone(){
+  if (!drone) return;
+  const c = audio(); if (!c) return;
+  drone.g.gain.setTargetAtTime(0, c.currentTime, .15);
+}
+
+/* ══════════════════════════════════════════════
+   画布尺寸
+   ══════════════════════════════════════════════ */
+function resize(){
+  const r = dom.field.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return;
+  view.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  view.W = r.width; view.H = r.height;
+  const w = Math.round(r.width * view.dpr);
+  const h = Math.round(r.height * view.dpr);
+  if (dom.field.width !== w || dom.field.height !== h){
+    dom.field.width = w;
+    dom.field.height = h;
+  }
+  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+if (window.ResizeObserver){
+  new ResizeObserver(() => resize()).observe(dom.field.parentElement);
+}
+
+/* ══════════════════════════════════════════════
+   轨道几何
+   ══════════════════════════════════════════════ */
+function rail(){
+  const W = view.W, H = view.H;
+  const cy = H * .455;
+  const x0 = W * .105, x1 = W * .895;
+  return { cy, x0, x1, w: x1 - x0 };
+}
+const posToX = (p) => {
+  const r = rail();
+  return r.x0 + r.w * ((p + 1) / 2);
+};
+
+/* ══════════════════════════════════════════════
+   粒子
+   ══════════════════════════════════════════════ */
+function spawn(x, y, n, spread, hue){
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2;
+    const sp = rnd(.3, 1) * spread;
+    parts.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - .3,
+      life: 1,
+      decay: rnd(.012, .032),
+      size: rnd(1.2, 4.2),
+      hue: hue || 'cinnabar',
+    });
+  }
+}
+
+/* ══════════════════════════════════════════════
+   绘制
+   ══════════════════════════════════════════════ */
+let T = 0;
+
+function draw(){
+  const { W, H } = view;
+  const r = rail();
+  ctx.clearRect(0, 0, W, H);
+
+  const shakeX = S.shake ? rnd(-1, 1) * S.shake * 7 : 0;
+  const shakeY = S.shake ? rnd(-1, 1) * S.shake * 7 : 0;
+  ctx.save();
+  ctx.translate(shakeX, shakeY);
+
+  const gx = posToX(S.pos);
+  const gy = r.cy;
+
+  /* ── 轨道 ── */
+  ctx.strokeStyle = 'rgba(20,16,14,.22)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(r.x0, r.cy); ctx.lineTo(r.x1, r.cy);
+  ctx.stroke();
+
+  // 刻度
+  for (let i = 0; i <= 8; i++){
+    const t = i / 8;
+    const x = r.x0 + r.w * t;
+    const mid = Math.abs(t - .5) < .01;
+    ctx.strokeStyle = mid ? 'rgba(20,16,14,.34)' : 'rgba(20,16,14,.14)';
+    ctx.lineWidth = mid ? 1.4 : 1;
+    ctx.beginPath();
+    ctx.moveTo(x, r.cy - (mid ? 9 : 5));
+    ctx.lineTo(x, r.cy + (mid ? 9 : 5));
+    ctx.stroke();
+  }
+
+  /* ── 两端界碑 ── */
+  const edgeGlowMe = clamp(S.pos, 0, 1);       // 我压过去 → 右端亮
+  const edgeGlowAi = clamp(-S.pos, 0, 1);
+
+  drawPost(ctx, r.x0, r.cy, 'you', edgeGlowAi);
+  drawPost(ctx, r.x1, r.cy, 'ai', edgeGlowMe);
+
+  // 标签
+  ctx.font = '700 12px Inter, "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(20,16,14,.5)';
+  ctx.fillText('你', r.x0, r.cy + 50);
+  ctx.fillText('对手', r.x1, r.cy + 50);
+
+  /* ── 两侧气场（谁压过来，谁的地盘就扩张） ── */
+  drawField(ctx, r.x0, gx, r.cy, S.push * (S.chakra < 14 ? .45 : 1), '192,57,43');
+  drawField(ctx, r.x1, gx, r.cy, S.aiForce, '64,52,44');
+
+  /* ── 气劲（从两侧向气汇聚） ── */
+  drawAura(ctx, r.x0, gx, gy, S.push * (S.chakra < 14 ? .45 : 1), '192,57,43', 1);
+  drawAura(ctx, r.x1, gx, gy, S.aiForce, '58,48,42', -1);
+
+  /* ── 拖尾 ── */
+  for (let i = 0; i < trail.length; i++){
+    const t = trail[i];
+    const k = i / trail.length;
+    ctx.globalAlpha = k * .16;
+    ctx.fillStyle = '#C0392B';
+    ctx.beginPath();
+    ctx.arc(t.x, t.y, 6 + k * 16, 0, 7);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* ── 气 ── */
+  const qiA = S.qiGrow;
+  if (qiA > .02){
+  const pulse = 1 + Math.sin(T / 260) * .045;
+  // 气团尺寸随视口缩放，避免窄屏上显得笨重
+  const scaleK = clamp(view.W / 900, .58, 1.05);
+  const rad = (33 + S.push * 12 + S.aiForce * 7) * pulse * qiA * scaleK;
+  const nearEdge = Math.max(
+    clamp((S.pos - .55) / .45, 0, 1),
+    clamp((-S.pos - .55) / .45, 0, 1)
+  );
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  // 三层偏心晕染 —— 模拟墨在纸上洇开的不均匀
+  for (let i = 0; i < 3; i++){
+    const a = i * 2.09 + T / 5200;
+    const ox = Math.cos(a) * rad * .42;
+    const oy = Math.sin(a) * rad * .42;
+    const rr = rad * (2.9 + i * .38);
+    const halo = ctx.createRadialGradient(gx + ox, gy + oy, rad * .25, gx + ox, gy + oy, rr);
+    halo.addColorStop(0, 'rgba(192,57,43,.15)');
+    halo.addColorStop(.42, 'rgba(192,57,43,.062)');
+    halo.addColorStop(1, 'rgba(192,57,43,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(gx + ox, gy + oy, rr, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+
+  // 本体：不规则边缘，避免正圆的塑料感
+  const N = 28;
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++){
+    const a = (i / N) * Math.PI * 2;
+    const wob = 1
+      + Math.sin(a * 3 + T / 1100) * .034
+      + Math.sin(a * 5 - T / 1700) * .022
+      + Math.sin(a * 7 + T / 2300) * .013;
+    const rr = rad * wob;
+    const px = gx + Math.cos(a) * rr;
+    const py = gy + Math.sin(a) * rr;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+
+  const core = ctx.createRadialGradient(gx + rad * .06, gy + rad * .05, rad * .1, gx, gy, rad);
+  core.addColorStop(0, '#D2402C');
+  core.addColorStop(.62, '#C0392B');
+  core.addColorStop(.9, '#9C2A1D');
+  core.addColorStop(1, '#7E2016');
+  ctx.fillStyle = core;
+  ctx.fill();
+
+  // 极弱的高光
+  ctx.fillStyle = 'rgba(255,235,215,.16)';
+  ctx.beginPath();
+  ctx.ellipse(gx - rad * .26, gy - rad * .32, rad * .16, rad * .095, -.7, 0, 7);
+  ctx.fill();
+
+  // 环绕的墨点
+  for (let i = 0; i < 5; i++){
+    const a = T / 1900 + i * 1.26;
+    const d = rad * (1.55 + Math.sin(T / 950 + i) * .16);
+    ctx.fillStyle = 'rgba(192,57,43,.18)';
+    ctx.beginPath();
+    ctx.arc(gx + Math.cos(a) * d, gy + Math.sin(a) * d * .58, 1.7, 0, 7);
+    ctx.fill();
+  }
+
+  // 涟漪
+  for (let i = 1; i <= 3; i++){
+    const rr = rad * (1.55 + i * .5);
+    ctx.strokeStyle = 'rgba(192,57,43,' + (.055 / i).toFixed(3) + ')';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(gx, gy, rr, 0, 7); ctx.stroke();
+  }
+
+  // 临近边界时的警戒环
+  if (nearEdge > .02){
+    ctx.strokeStyle = 'rgba(192,57,43,' + (nearEdge * .5 * (0.6 + 0.4 * Math.sin(T / 90))).toFixed(3) + ')';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(gx, gy, rad + 12 + nearEdge * 8, 0, 7); ctx.stroke();
+  }
+  } /* /qiA */
+
+  /* ── 粒子 ── */
+  for (let i = parts.length - 1; i >= 0; i--){
+    const p = parts[i];
+    p.x += p.vx; p.y += p.vy;
+    p.vx *= .965; p.vy *= .965;
+    p.vy += .012;
+    p.life -= p.decay;
+    if (p.life <= 0) { parts.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life * .8;
+    ctx.fillStyle = p.hue === 'ink' ? '#241C18' : '#C0392B';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, 7);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // 力竭提示：画在轨道下方，各尺寸都看得到
+  if (S.phase === 'playing' && S.chakra <= .5){
+    const a = .4 + .38 * Math.sin(T / 190);
+    ctx.font = '700 13px Inter, "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(192,57,43,' + Math.abs(a).toFixed(3) + ')';
+    ctx.fillText('力 竭 · 松 手 回 气', W / 2, r.cy + 96);
+  }
+
+  ctx.restore();
+}
+
+function drawPost(c, x, cy, who, glow){
+  const isMe = who === 'you';
+  const base = isMe ? '192,57,43' : '58,48,42';
+
+  if (glow > .02){
+    const gl = c.createRadialGradient(x, cy, 0, x, cy, 80);
+    gl.addColorStop(0, 'rgba(' + base + ',' + (glow * .26).toFixed(3) + ')');
+    gl.addColorStop(.5, 'rgba(' + base + ',' + (glow * .09).toFixed(3) + ')');
+    gl.addColorStop(1, 'rgba(' + base + ',0)');
+    c.fillStyle = gl;
+    c.beginPath(); c.arc(x, cy, 80, 0, 7); c.fill();
+  }
+
+  // 界碑：一根向上收细的竖线
+  c.strokeStyle = 'rgba(' + base + ',' + (.34 + glow * .5).toFixed(3) + ')';
+  c.lineWidth = 1.8 + glow * 2.2;
+  c.beginPath();
+  c.moveTo(x, cy - 34 - glow * 12);
+  c.lineTo(x, cy + 34 + glow * 12);
+  c.stroke();
+
+  // 顶端小横
+  c.lineWidth = 1.2;
+  c.beginPath();
+  c.moveTo(x - 5, cy - 34 - glow * 12);
+  c.lineTo(x + 5, cy - 34 - glow * 12);
+  c.stroke();
+}
+
+function drawField(c, fromX, toX, cy, strength, rgb){
+  if (strength < .06) return;
+  const halfW = Math.abs(toX - fromX) / 2;
+  if (halfW < 5) return;
+  const midX = (fromX + toX) / 2;
+  const ry = 44 * clamp(view.W / 900, .62, 1.05);
+  c.save();
+  c.translate(midX, cy);
+  c.scale(1, ry / halfW);
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, halfW);
+  g.addColorStop(0, 'rgba(' + rgb + ',' + (strength * .13).toFixed(3) + ')');
+  g.addColorStop(.5, 'rgba(' + rgb + ',' + (strength * .085).toFixed(3) + ')');
+  g.addColorStop(.82, 'rgba(' + rgb + ',' + (strength * .025).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  c.beginPath();
+  c.arc(0, 0, halfW, 0, Math.PI * 2);
+  c.fillStyle = g;
+  c.fill();
+  c.restore();
+}
+
+function drawAura(c, fromX, toX, toY, strength, rgb, dir){
+  if (strength < .04) return;
+  const k = clamp(view.W / 900, .6, 1.05);
+  const n = 6;
+  for (let i = 0; i < n; i++){
+    const t = i / (n - 1);
+    const off = (t - .5) * 2;
+    const wob = Math.sin(T / 420 + i * 1.7) * 18;
+    const y0 = toY + off * (58 + wob * .4) * k;
+    const cx = fromX + (toX - fromX) * (.44 + wob * .001);
+    const cy2 = toY + off * (96 + wob) * k;
+    c.beginPath();
+    c.moveTo(fromX, y0);
+    c.quadraticCurveTo(cx, cy2, toX, toY);
+    c.strokeStyle = 'rgba(' + rgb + ',' + (.05 + strength * .2).toFixed(3) + ')';
+    c.lineWidth = .8 + strength * 1.3;
+    c.stroke();
+  }
+}
+
+/* ══════════════════════════════════════════════
+   手掌开合度识别
+   ══════════════════════════════════════════════ */
+let handLandmarker = null;
+let lastVideoTime = -1;
+
+const CDN_BASES = [
+  'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
+  'https://unpkg.com/@mediapipe/tasks-vision@0.10.14',
+  'https://fastly.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
+];
+const MODEL_URLS = [
+  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+];
+
+async function loadVision(){
+  let mod = null, base = null;
+  for (const b of CDN_BASES){
+    for (const p of ['/vision_bundle.mjs', '/+esm']){
+      try {
+        const m = await import(b + p);
+        if (m && m.HandLandmarker) { mod = m; base = b; break; }
+      } catch(e){}
+    }
+    if (mod) break;
+  }
+  if (!mod) throw new Error('no module');
+
+  const vision = await mod.FilesetResolver.forVisionTasks(base + '/wasm');
+  for (const url of MODEL_URLS){
+    try {
+      return await mod.HandLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: url, delegate: 'GPU' },
+        runningMode: 'VIDEO', numHands: 2,
+        minHandDetectionConfidence: .5, minTrackingConfidence: .5,
+      });
+    } catch(e){}
+  }
+  throw new Error('no model');
+}
+
+/** 开合度：五指指尖到掌心的平均距离 ÷ 掌宽。握拳≈0.9，张开≈1.7 */
+function opennessOf(L){
+  const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const palm = d(L[5], L[17]) || .0001;
+  const center = L[9];
+  const tips = [4, 8, 12, 16, 20];
+  let sum = 0;
+  for (const t of tips) sum += d(L[t], center);
+  const ratio = (sum / 5) / palm;
+  return clamp((ratio - .82) / (1.52 - .82), 0, 1);
+}
+
+function loop(){
+  if (!handLandmarker) return;
+  const v = dom.cam;
+  if (v.readyState >= 2 && v.videoWidth){
+    const t = performance.now();
+    if (v.currentTime !== lastVideoTime){
+      lastVideoTime = v.currentTime;
+      try {
+        const res = handLandmarker.detectForVideo(v, t);
+        const hands = res?.landmarks || [];
+        if (hands.length){
+          let best = 0;
+          for (const h of hands) best = Math.max(best, opennessOf(h));
+          S.liveOpen = best;
+        } else {
+          S.liveOpen = lerp(S.liveOpen, 0, .02);
+        }
+      } catch(e){}
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ══════════════════════════════════════════════
+   AI
+   ══════════════════════════════════════════════ */
+function aiDifficulty(){
+  return [.90, 1.00, 1.06][Math.min(S.round - 1, 2)] || 1.06;
+}
+
+function updateAI(dt){
+  // AI 与玩家同一套规则：气力耗尽就歇，回满再推
+  if (S.aiChakra <= 0) S.aiPushing = false;
+  if (!S.aiPushing && S.aiChakra > 92){
+    S.aiPushing = true;
+    S.aiPower = rnd(.70, 1.10) * aiDifficulty();
+  }
+  if (S.aiPushing) S.aiChakra -= 33 * dt;
+  else S.aiChakra += 45 * dt;
+  S.aiChakra = clamp(S.aiChakra, 0, 100);
+
+  const target = S.aiPushing ? S.aiPower : .04;
+  S.aiForce = lerp(S.aiForce, target, 1 - Math.pow(.0008, dt));
+}
+
+/* ══════════════════════════════════════════════
+   主循环
+   ══════════════════════════════════════════════ */
+let lastT = performance.now();
+
+function frame(now){
+  const dt = Math.min((now - lastT) / 1000, .05);
+  lastT = now;
+  T = now;
+
+  if (S.phase === 'playing'){
+    updatePlaying(dt);
+  } else if (S.phase === 'resolved'){
+    S.resolveT -= dt;
+    S.push = lerp(S.push, 0, .1);
+    S.aiForce = lerp(S.aiForce, 0, .1);
+    if (S.resolveT <= 0) nextRound();
+  } else {
+    S.push = lerp(S.push, 0, .12);
+    S.aiForce = lerp(S.aiForce, 0, .1);
+  }
+
+  S.shake = Math.max(0, S.shake - dt * 3.4);
+
+  const wantQi = (S.phase === 'playing' || S.phase === 'resolved') ? 1 : 0;
+  S.qiGrow = lerp(S.qiGrow, wantQi, 1 - Math.pow(.004, dt));
+
+  // 拖尾
+  if (S.phase === 'playing'){
+    trail.push({ x: posToX(S.pos), y: rail().cy });
+    if (trail.length > 9) trail.shift();
+  } else if (trail.length) {
+    trail.shift();
+  }
+
+  updateHUD();
+  draw();
+  requestAnimationFrame(frame);
+}
+
+function updatePlaying(dt){
+  /* 掌力输入：体感优先，空格/按住画面作为兜底 */
+  const keyPush = S.holdKey ? .85 : 0;
+  let input = S.mode === 'detect' ? Math.max(S.liveOpen, keyPush) : (S.holdKey ? 1 : 0);
+
+  // 死区 + 平滑，避免抖动
+  if (input < .08) input = 0;
+  S.push = lerp(S.push, input, 1 - Math.pow(.0005, dt));
+
+  /* 气力：推则耗，收则回。耗尽就推不动了 */
+  if (S.push > .35) S.chakra -= 33 * dt;
+  else S.chakra += 45 * dt;
+  S.chakra = clamp(S.chakra, 0, 100);
+
+  updateAI(dt);
+
+  /* 推力 */
+  const myForce = S.chakra > .5 ? S.push : 0;
+
+  /* 气位移：越接近终点阻力越大 */
+  const resist = 1 - S.pos * S.pos * .7;
+  S.pos += (myForce - S.aiForce) * .42 * dt * resist;
+  S.pos = clamp(S.pos, -1.05, 1.05);
+
+  driveDrone(myForce, true);
+
+  // 推进时喷墨
+  if (Math.abs(myForce - S.aiForce) > .45 && Math.random() < .4){
+    spawn(posToX(S.pos), rail().cy, 1, 1.6, myForce > S.aiForce ? 'ink' : 'cinnabar');
+  }
+
+  /* 时限 */
+  S.timeLeft -= dt;
+  if (S.timeLeft <= 0){
+    endRound(S.pos > 0 ? 'me' : 'ai', true);
+    return;
+  }
+
+  /* 胜负 */
+  if (S.pos >= 1) endRound('me');
+  else if (S.pos <= -1) endRound('ai');
+}
+
+function updateHUD(){
+  const c = Math.round(S.chakra);
+  dom.chakraBar.style.width = c + '%';
+  dom.chakraBar.classList.toggle('warn', c < 15);
+  dom.chakraVal.textContent = c;
+
+  const p = Math.round(S.push * 100);
+  dom.pushBar.style.width = p + '%';
+  dom.pushVal.textContent = p + '%';
+
+  const sec = Math.ceil(Math.max(0, S.timeLeft));
+  dom.timer.textContent = sec + '″';
+  dom.timer.classList.toggle('warn', sec <= 8 && S.phase === 'playing');
+
+  dom.scoreMe.textContent = S.score.me;
+  dom.scoreAi.textContent = S.score.ai;
+  dom.roundLabel.textContent = ['第一局', '第二局', '第三局'][Math.min(S.round - 1, 2)];
+}
+
+/* ══════════════════════════════════════════════
+   回合
+   ══════════════════════════════════════════════ */
+function startMatch(){
+  S.score = { me: 0, ai: 0 };
+  S.round = 1;
+  startRound();
+  dom.veil.classList.add('off');
+  audio();
+  startDrone();
+}
+
+function startRound(){
+  S.phase = 'playing';
+  S.pos = 0;
+  S.push = 0;
+  S.chakra = 100;
+  S.aiForce = 0;
+  S.aiChakra = 100;
+  S.aiPushing = false;
+  S.aiTimer = rnd(.6, 1.1);
+  S.resolveT = 0;
+  S.timeLeft = ROUND_TIME;
+  S.hintState = '';
+  S.qiGrow = 0;          // 每局起手，气重新凝聚
+  trail.length = 0;
+  parts.length = 0;
+}
+
+function endRound(who, byTime){
+  if (S.phase !== 'playing') return;
+  S.phase = 'resolved';
+  S.resolveT = 2.0;
+  S.lastWinner = who;
+
+  if (who === 'me') S.score.me++; else S.score.ai++;
+
+  const gx = posToX(S.pos), gy = rail().cy;
+  spawn(gx, gy, 26, 5, 'cinnabar');
+  spawn(gx, gy, 14, 3.4, 'ink');
+  S.shake = 1;
+  impact();
+  driveDrone(0, false);
+
+  const done = S.score.me >= 2 || S.score.ai >= 2;
+  let t;
+  if (byTime) t = who === 'me' ? '时辰已到 · 你占上风' : '时辰已到 · 被压一头';
+  else t = who === 'me' ? '这一掌，胜' : '气被逼回，负';
+  dom.hint.innerHTML = done ? '' : t;
+}
+
+function nextRound(){
+  const done = S.score.me >= 2 || S.score.ai >= 2;
+  if (done) return finishMatch();
+  S.round++;
+  startRound();
+  dom.hint.innerHTML = '张开手掌 <b>推</b><br>握拳 <b>回气</b>';
+}
+
+function finishMatch(){
+  S.phase = 'over';
+  stopDrone();
+  const win = S.score.me > S.score.ai;
+  dom.veilTitle.textContent = win ? '承让' : '不敌';
+  dom.veilText.innerHTML = win
+    ? '气随掌走，收放之间见分寸。<br>再来一局？'
+    : '力竭之时最忌硬撑。<br>该收的时候收，才推得动下一掌。';
+  dom.startBtn.textContent = '再 来';
+  dom.keysLine.textContent = '最终 ' + S.score.me + ' : ' + S.score.ai;
+  dom.veil.classList.remove('off');
+  dom.hint.innerHTML = '';
+}
+
+/* ══════════════════════════════════════════════
+   交互
+   ══════════════════════════════════════════════ */
+dom.startBtn.addEventListener('click', () => {
+  audio();
+  dom.veil.classList.add('off');
+  S.phase = 'playing';
+  startMatch();
+});
+
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space'){
+    e.preventDefault();
+    S.holdKey = true;
+    if (S.phase === 'intro' || S.phase === 'over'){ /* 需点击按钮 */ }
+  }
+});
+window.addEventListener('keyup', e => {
+  if (e.code === 'Space') S.holdKey = false;
+});
+window.addEventListener('blur', () => { S.holdKey = false; });
+
+// 触屏 / 鼠标按住也能推
+dom.field.addEventListener('pointerdown', e => { e.preventDefault(); S.holdKey = true; });
+window.addEventListener('pointerup', () => { S.holdKey = false; });
+window.addEventListener('pointercancel', () => { S.holdKey = false; });
+
+/* ══════════════════════════════════════════════
+   启动
+   ══════════════════════════════════════════════ */
+async function boot(){
+  resize();
+  requestAnimationFrame(frame);
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false,
+    });
+    dom.cam.srcObject = stream;
+    await new Promise(res => {
+      if (dom.cam.readyState >= 2) return res();
+      dom.cam.onloadedmetadata = () => res();
+    });
+    await dom.cam.play().catch(() => {});
+    dom.cam.classList.add('live');
+    dom.camFallback.classList.add('hide');
+
+    handLandmarker = await Promise.race([
+      loadVision(),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000)),
+    ]);
+    S.mode = 'detect';
+    dom.hint.innerHTML = '张开手掌 <b>推</b><br>握拳 <b>回气</b>';
+    loop();
+  } catch(err){
+    S.mode = 'manual';
+    dom.cam.classList.remove('live');
+    dom.camFallback.innerHTML = '键鼠<br>模式';
+    dom.camFallback.classList.remove('hide');
+    dom.hint.innerHTML = '按住屏幕 / <b>空格</b><br>推掌';
+    dom.keysLine.textContent = '按住 空格 或按住画面推掌，松开收势';
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

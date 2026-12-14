@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海口经济学院 · 三维场景合集</title>
+<meta name="description" content="海口经济学院校园三维复原合集：总平面立体沙盘、六张可旋转全景、东苑食堂一层多版本模型、南洋小街与采集工具。全部为单文件静态页面，离线可看。">
+<meta name="theme-color" content="#0c0e11">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230c0e11'/><path d='M7 22V13l9-5 9 5v9' fill='none' stroke='%23c9703f' stroke-width='2'/></svg>">
+<style>
+  :root{
+    --bg:#0c0e11; --panel:#12151a; --panel-2:#171b21;
+    --line:rgba(255,255,255,.085); --line-strong:rgba(255,255,255,.16);
+    --ink:#e9e7e2; --ink-2:#b6b2aa; --muted:#7e7b74;
+    --accent:#c9703f; --accent-soft:rgba(201,112,63,.14);
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(60rem 32rem at 78% -8%, rgba(201,112,63,.10), transparent 62%),
+      radial-gradient(48rem 30rem at 8% 6%, rgba(120,150,170,.07), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  ::selection{background:rgba(201,112,63,.32)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:76px 0 34px; border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--muted); margin:0 0 22px;
+  }
+  .eyebrow b{color:var(--accent); font-weight:600; letter-spacing:.16em}
+  .eyebrow .dot{width:4px;height:4px;background:var(--line-strong);border-radius:50%}
+  h1{
+    margin:0; font-size:clamp(30px,5.2vw,50px); line-height:1.14; font-weight:640;
+    letter-spacing:-.022em;
+  }
+  h1 em{font-style:normal; color:var(--accent)}
+  .lede{
+    margin:20px 0 0; max-width:56ch; color:var(--ink-2); font-size:15.5px; line-height:1.78;
+  }
+  .stats{
+    display:flex; flex-wrap:wrap; gap:0 34px; margin:34px 0 0; padding:0; list-style:none;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+  }
+  .stats li{display:flex; align-items:baseline; gap:7px; padding:4px 0}
+  .stats b{font-size:17px; font-weight:600; color:var(--ink); letter-spacing:-.01em; font-family:-apple-system,"PingFang SC",sans-serif}
+
+  /* ---------- groups ---------- */
+  main{padding:14px 0 0}
+  .group{padding:38px 0 6px}
+  .gh{display:flex; align-items:baseline; gap:12px; margin:0 0 18px; flex-wrap:wrap}
+  .gno{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.1em;
+       border:1px solid rgba(201,112,63,.35); border-radius:3px; padding:1px 6px; line-height:1.5}
+  .gh h2{margin:0; font-size:16px; font-weight:620; letter-spacing:.01em}
+  .gen{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px}
+
+  .card{
+    position:relative; display:flex; flex-direction:column; min-height:186px;
+    padding:20px 20px 16px; text-decoration:none; color:inherit;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line); border-radius:4px;
+    transition:border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  .card::after{
+    content:""; position:absolute; inset:0; border-radius:4px; pointer-events:none;
+    background:radial-gradient(28rem 12rem at 50% -30%, var(--accent-soft), transparent 70%);
+    opacity:0; transition:opacity .2s ease;
+  }
+  .card:hover,.card:focus-visible{border-color:var(--line-strong); transform:translateY(-2px); outline:none}
+  .card:hover::after,.card:focus-visible::after{opacity:1}
+  .card-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+  .no{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--muted)}
+  .tag{
+    font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--ink-2);
+    border:1px solid var(--line); border-radius:2px; padding:2px 6px; white-space:nowrap;
+    max-width:62%; overflow:hidden; text-overflow:ellipsis;
+  }
+  .card h3{
+    margin:0 0 8px; font-size:16.5px; font-weight:600; letter-spacing:-.005em; line-height:1.42;
+  }
+  .card p{margin:0; color:var(--ink-2); font-size:13px; line-height:1.72; flex:1}
+  .go{
+    margin-top:16px; font-family:var(--mono); font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); opacity:.72; transition:opacity .18s
+  }
+  .go i{font-style:normal; display:inline-block; transition:transform .18s}
+  .card:hover .go{opacity:1}
+  .card:hover .go i{transform:translateX(3px)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:44px; padding:26px 0 60px; border-top:1px solid var(--line)}
+  footer .frow{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--muted)}
+  footer a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--line-strong)}
+  footer a:hover{color:var(--accent); border-color:var(--accent)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    header.hero{padding:52px 0 26px}
+    .stats{gap:0 22px}
+    .grid{grid-template-columns:1fr}
+    .card{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">
+      <b>海口经济学院</b><span class="dot"></span>
+      <span>Haikou University of Economics</span><span class="dot"></span>
+      <span>3D Scenes</span>
+    </p>
+    <h1>校园三维场景<em>合集</em></h1>
+    <p class="lede">
+      总平面立体沙盘、六张可旋转全景、东苑食堂一层的多轮复原，以及南洋小街与采集工具。
+      每个场景都是独立的单文件页面——不联网、不要服务器，拷到任何电脑都能打开拖动。
+    </p>
+    <ul class="stats">
+      <li><b>13</b> 个场景</li>
+      <li><b>04</b> 组分类</li>
+      <li><b>6</b> 张全景</li>
+      <li><b>0</b> 个外部依赖</li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="group">
+      <header class="gh"><span class="gno">01</span><h2>校园总览</h2><span class="gen">CAMPUS / OVERVIEW</span></header>
+      <div class="grid">
+      <a class="card" href="scene/master-plan/">
+        <div class="card-top"><span class="no">01</span><span class="tag">实时三维 · WebGL</span></div>
+        <h3>总平面 · 立体沙盘</h3>
+        <p>把总平面图拉起来：生长动画、昼夜切换、按功能分层剖切，体量依总平面轮廓生成。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="scene/panorama/">
+        <div class="card-top"><span class="no">02</span><span class="tag">360° 全景 ×6</span></div>
+        <h3>六张可旋转全景</h3>
+        <p>鸟瞰、南苑、西苑、东苑、东大门、运动场夜景——每张独立成文件，拖动即转，断网可看。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      </div>
+    </section>
+    <section class="group">
+      <header class="gh"><span class="gno">02</span><h2>东苑食堂 · 一层</h2><span class="gen">CANTEEN / LEVEL 01</span></header>
+      <div class="grid">
+      <a class="card" href="scene/canteen-1f-space/">
+        <div class="card-top"><span class="no">03</span><span class="tag">轴测 / 剖切 · 分区</span></div>
+        <h3>食堂一层 · 空间三维模型</h3>
+        <p>依 02-1F 平面布置图还原：北侧制餐备餐带、中部就餐大厅、东／南 L 形档口街。430 座。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="scene/canteen-east-layer/">
+        <div class="card-top"><span class="no">04</span><span class="tag">构件分层 · 日照方位</span></div>
+        <h3>东苑食堂 · 一层三维模型</h3>
+        <p>47.40 × 38.37 m、层高 4.20 m、1701 ㎡。墙体楼板柱梯、家具吊顶逐层可开关。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="scene/canteen-east-1f/">
+        <div class="card-top"><span class="no">05</span><span class="tag">构件拾取 · 出图</span></div>
+        <h3>东苑食堂 · 一层餐厅</h3>
+        <p>拖拽旋转、滚轮缩放，点任一构件查看其归属，可导出当前视角图片。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="scene/dongyuan-1f/">
+        <div class="card-top"><span class="no">06</span><span class="tag">DWG 提取 · 交互档口</span></div>
+        <h3>东苑学生餐厅 1F · 三维空间</h3>
+        <p>墙体与档口位置取自 DWG，点任意橙色档口调出信息面板与菜单卡片位。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="scene/dongyuan-dwg/">
+        <div class="card-top"><span class="no">07</span><span class="tag">多文件工程 · 图层</span></div>
+        <h3>东苑食堂 · 一层（DWG 矢量重建）</h3>
+        <p>墙线取自 DWG 施工图，墙高 4.2 m、吊顶 3.2 m 为设定值；窗洞门洞按原图开口保留。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="scene/canteen-eastfull/">
+        <div class="card-top"><span class="no">08</span><span class="tag">档口索引 · 菜单</span></div>
+        <h3>东苑学生餐厅 · 一层</h3>
+        <p>480 座、3765 ㎡、19+1 档口、61.6 × 37.8 m；附材料表与档口索引，点击档口看菜单。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      </div>
+    </section>
+    <section class="group">
+      <header class="gh"><span class="gno">03</span><h2>街区与工具</h2><span class="gen">STREET / TOOLKIT</span></header>
+      <div class="grid">
+      <a class="card" href="scene/nanyang-street/">
+        <div class="card-top"><span class="no">09</span><span class="tag">实地采集 · 参数化</span></div>
+        <h3>南洋小街 · 三维模型</h3>
+        <p>依 2026-12-07 实地采集表重建；原表无尺寸，长宽高为可拖拽的假设值，模型实时重建。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="tool/survey-kit/">
+        <div class="card-top"><span class="no">10</span><span class="tag">离线工具 · 进度看板</span></div>
+        <h3>东苑食堂 · 数据采集工具</h3>
+        <p>采集进度、待办、完整度评分与资产包清单——模型背后的那张采集表。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      </div>
+    </section>
+    <section class="group">
+      <header class="gh"><span class="gno">04</span><h2>参考与实验</h2><span class="gen">REFERENCE / LAB</span></header>
+      <div class="grid">
+      <a class="card" href="ref/scene-index/">
+        <div class="card-top"><span class="no">11</span><span class="tag">52 入口 · 可筛选</span></div>
+        <h3>三维场景案例索引</h3>
+        <p>校园、城市、村落三条线的公开案例与开源项目，52 个入口、6 个类别，可筛可跳。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="lab/m4-racer/">
+        <div class="card-top"><span class="no">12</span><span class="tag">单文件 · 键盘操控</span></div>
+        <h3>M4 赛道 · 三维赛车</h3>
+        <p>单文件 Three.js 赛车：圈速计时、追尾视角、手刹与音效。渲染练手。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      <a class="card" href="lab/duizhang/">
+        <div class="card-top"><span class="no">13</span><span class="tag">手势交互 · 小游戏</span></div>
+        <h3>对掌 · 手势内力对决</h3>
+        <p>气悬两人之间，三十五秒定胜负；张掌为推、握拳回气，无摄像头时空格代打。</p>
+        <span class="go">进入 <i>→</i></span>
+      </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frow">
+      <span>课程作业与场地研究产出 · 中国 · 海南 海口</span>
+      <span>Three.js / WebGL · 静态托管于 GitHub Pages</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
